@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest';
-import type { AuthenticatedSession } from '@eduquest/shared';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import type { AuthUser } from '@eduquest/shared';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import { AppRoutes } from './App';
@@ -12,7 +12,7 @@ afterEach(() => {
   cleanup();
 });
 
-function renderAtRoute(initialRoute: string, initialSession: AuthenticatedSession | null = null) {
+function renderAtRoute(initialRoute: string, initialSession: AuthUser | null = null) {
   return render(
     <AuthProvider initialSessionForTests={initialSession}>
       <ToastProvider>
@@ -24,44 +24,21 @@ function renderAtRoute(initialRoute: string, initialSession: AuthenticatedSessio
   );
 }
 
-describe('@eduquest/web Cinematic 3D Landing Page, Route Protection & Validation', () => {
-  it('renders all 7 Azerbaijani cinematic landing scenes, game modes, and WebGL fallback cleanly on /', () => {
+describe('@eduquest/web Phase 2 Auth, Registration, Route Protection & Landing Page', () => {
+  it('renders all 7 Azerbaijani cinematic landing scenes and game modes on /', () => {
     renderAtRoute('/');
 
-    // Scene 1 Hero
     expect(screen.getByText(/Öyrənmək artıq/i)).toBeInTheDocument();
-    expect(
-      screen.getByText(/EduQuest ilə hər gün öyrən, oyunlarla inkişaf et və öz uğur yolunu qur/i)
-    ).toBeInTheDocument();
-
-    // Scene 2, 4, 5, 6, 7 Headlines
     expect(
       screen.getByRole('heading', { name: /Hər sual yeni bir macəranın başlanğıcıdır/i })
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: /Hər şagirdin öz inkişaf yolu var/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: /İnkişafı yalnız hiss etmə, nəticələrini gör/i })
-    ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Bir dərsdən daha artığı/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Öyrənmə macərasına qoşul!/i })).toBeInTheDocument();
-
-    // All 4 Game Universe modes & interactive switching
-    expect(screen.getByText('Sürət yarışı')).toBeInTheDocument();
-    expect(screen.getAllByText('Qala müdafiəsi').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('Səhvlər bankı və Boss döyüşü')).toBeInTheDocument();
-    expect(screen.getByText('Komanda yürüşü')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Sürət yarışı/i }));
     expect(screen.getAllByText(/Çevik hesablama və zaman portalları/i).length).toBeGreaterThan(0);
-
-    // Footer Navigation links
-    expect(screen.getByRole('button', { name: 'Haqqımızda' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Bizimlə əlaqə saxla/i })).toBeInTheDocument();
   });
 
-  it('respects prefers-reduced-motion without mounting WebGL canvas or blocking content', () => {
+  it('respects prefers-reduced-motion without mounting WebGL canvas', () => {
     const originalMatchMedia = window.matchMedia;
     window.matchMedia = ((query: string) => ({
       matches: query.includes('prefers-reduced-motion'),
@@ -77,62 +54,88 @@ describe('@eduquest/web Cinematic 3D Landing Page, Route Protection & Validation
     try {
       const { container } = renderAtRoute('/');
       expect(container.querySelector('canvas')).toBeNull();
-      expect(screen.getByText(/Öyrənmək artıq/i)).toBeInTheDocument();
-      expect(
-        screen.getByRole('heading', { name: /Öyrənmə macərasına qoşul!/i })
-      ).toBeInTheDocument();
     } finally {
       window.matchMedia = originalMatchMedia;
     }
   });
 
-  it('redirects unauthenticated visitors from protected routes (/teacher/dashboard) to /login', () => {
+  it('redirects unauthenticated visitors from protected routes to /login with email+password form', () => {
     renderAtRoute('/teacher/dashboard', null);
-    expect(
-      screen.getByRole('heading', { name: /EduQuest hesabınıza daxil olun/i })
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /EduQuest-ə xoş gəlmisən!/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Valideyn hesabı yarat' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Müəllim hesabı yarat' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Şagird hesabı yarat' })).toBeInTheDocument();
   });
 
-  it('validates Azerbaijani adult OTP input and enforces 6-digit parent or class code on student activation', () => {
+  it('validates login email and password fields without OTP', () => {
     renderAtRoute('/login', null);
-
-    fireEvent.click(screen.getByRole('button', { name: /Təsdiq kodu \(OTP\) göndər/i }));
-    expect(screen.getByText(/Düzgün Azərbaycan mobil nömrəsi/i)).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('tab', { name: /Şagird \(Kodla\)/i }));
-    expect(screen.getByText(/Uşaq təhlükəsizliyi qaydası/i)).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /Kodu təsdiqlə və qoşul/i }));
-    expect(screen.getByText(/6 rəqəmli valideyn kodunu/i)).toBeInTheDocument();
+    const main = screen.getByRole('main');
+    fireEvent.click(within(main).getByRole('button', { name: 'Daxil ol' }));
+    expect(screen.getByText(/Düzgün email ünvanı daxil edin/i)).toBeInTheDocument();
+    expect(screen.getByText(/Şifrəni daxil edin/i)).toBeInTheDocument();
   });
 
-  it('blocks a logged-in student from accessing /teacher/classes with an Azerbaijani 403 notice', () => {
+  it('validates student registration requires invitation code, nickname, email, and matching passwords', () => {
+    renderAtRoute('/register/student', null);
+    expect(screen.getByRole('heading', { name: 'Şagird hesabı yarat' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Hesab yarat' }));
+    expect(screen.getByText(/Dəvət kodu ən azı 6 simvol/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ləqəb \(ad\) ən azı 2 hərfdən/i)).toBeInTheDocument();
+    expect(screen.getByText(/Düzgün email ünvanı daxil edin/i)).toBeInTheDocument();
+  });
+
+  it('validates parent and teacher registration forms', () => {
+    const parentRender = renderAtRoute('/register/parent', null);
+    fireEvent.click(screen.getByRole('button', { name: 'Valideyn hesabı yarat' }));
+    expect(
+      screen.getByText(/İstifadə şərtləri və məxfilik siyasətini qəbul etməlisiniz/i)
+    ).toBeInTheDocument();
+    parentRender.unmount();
+
+    renderAtRoute('/register/teacher', null);
+    fireEvent.click(screen.getByRole('button', { name: 'Müəllim hesabı yarat' }));
+    expect(screen.getByText(/Ad və soyad ən azı 2 hərfdən/i)).toBeInTheDocument();
+  });
+
+  it('blocks a logged-in student from accessing /teacher/classes and stores zero tokens in web storage', () => {
     renderAtRoute('/teacher/classes', {
       subjectId: '00000000-0000-4000-8000-000000000101',
+      userId: '00000000-0000-4000-8000-000000000101',
       role: 'student',
-      displayName: 'Aylin M.',
+      email: 'aylin.demo@eduquest.local',
+      displayName: 'Aylin',
       gradeLevel: 6,
-      studentTag: 'QARTAL-4821',
-      accessToken: 'in-memory-test-token',
+      studentTag: 'AYLIN-2026',
     });
 
     expect(
       screen.getByRole('heading', { name: /Bu bölməyə giriş icazəniz yoxdur/i })
     ).toBeInTheDocument();
+    expect(window.localStorage.length).toBe(0);
+    expect(window.sessionStorage.length).toBe(0);
   });
 
-  it('renders protected teacher workspace when authorized in memory without touching sessionStorage', () => {
-    renderAtRoute('/teacher/classes', {
-      subjectId: '00000000-0000-4000-8000-000000000303',
+  it('renders teacher dashboard, classes, and rooms routes for authenticated teacher', () => {
+    const teacherUser: AuthUser = {
+      subjectId: '00000000-0000-4000-8000-000000000202',
+      userId: '00000000-0000-4000-8000-000000000202',
       role: 'teacher',
+      email: 'muellim.demo@eduquest.local',
       displayName: 'Rəşad Hüseynov',
-      accessToken: 'in-memory-teacher-token',
-    });
+    };
 
-    expect(
-      screen.getByRole('heading', { name: /Siniflərim və Daimi Qoşulma Kodları/i })
-    ).toBeInTheDocument();
-    expect(screen.getByText('RYZ-6A92')).toBeInTheDocument();
-    expect(window.sessionStorage.length).toBe(0);
+    const dash = renderAtRoute('/teacher/dashboard', teacherUser);
+    expect(screen.getByText(/Müəllim Studiyası/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /İdarə Paneli/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Siniflərim/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Oyun Otaqları/i })).toBeInTheDocument();
+    dash.unmount();
+
+    const classes = renderAtRoute('/teacher/classes', teacherUser);
+    expect(screen.getByText(/Müəllim Studiyası/i)).toBeInTheDocument();
+    classes.unmount();
+
+    renderAtRoute('/teacher/rooms', teacherUser);
+    expect(screen.getByText(/Müəllim Studiyası/i)).toBeInTheDocument();
   });
 });

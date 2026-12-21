@@ -7,6 +7,7 @@ export * from './Input';
 export * from './LoadingSkeleton';
 export * from './Modal';
 export * from './Navigation';
+export * from './PasswordInput';
 export * from './ProgressBar';
 export * from './Sidebar';
 export * from './Toast';

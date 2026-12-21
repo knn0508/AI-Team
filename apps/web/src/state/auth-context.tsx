@@ -7,13 +7,23 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type { AuthenticatedSession, UserRole } from '@eduquest/shared';
+import type {
+  AuthUser,
+  LoginInput,
+  RegisterParentInput,
+  RegisterStudentInput,
+  RegisterTeacherInput,
+} from '@eduquest/shared';
 import { eduquestApi } from '../services/api-client';
 
 export interface AuthContextValue {
-  session: AuthenticatedSession | null;
+  session: AuthUser | null;
   isHydrating: boolean;
-  signInAsRole: (role: UserRole, customDisplayName?: string) => Promise<AuthenticatedSession>;
+  login: (input: LoginInput) => Promise<AuthUser>;
+  registerParent: (input: RegisterParentInput) => Promise<AuthUser>;
+  registerTeacher: (input: RegisterTeacherInput) => Promise<AuthUser>;
+  registerStudent: (input: RegisterStudentInput) => Promise<AuthUser>;
+  refreshUser: () => Promise<AuthUser | null>;
   signOut: () => Promise<void>;
 }
 
@@ -21,14 +31,13 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 export interface AuthProviderProps {
   children: ReactNode;
-  initialSessionForTests?: AuthenticatedSession | null;
+  initialSessionForTests?: AuthUser | null;
 }
 
 export function AuthProvider({ children, initialSessionForTests }: AuthProviderProps) {
-  // Access token lives strictly in React memory (never persisted to localStorage or sessionStorage)
-  const [session, setSession] = useState<AuthenticatedSession | null>(
-    initialSessionForTests ?? null
-  );
+  // Zero tokens stored in React state, localStorage, or sessionStorage.
+  // Authentication is maintained strictly via HttpOnly cookies verified on the backend.
+  const [session, setSession] = useState<AuthUser | null>(initialSessionForTests ?? null);
   const [isHydrating, setIsHydrating] = useState(initialSessionForTests === undefined);
 
   useEffect(() => {
@@ -37,48 +46,94 @@ export function AuthProvider({ children, initialSessionForTests }: AuthProviderP
     }
 
     const controller = new AbortController();
-    eduquestApi
-      .refreshCookieSession(controller.signal)
-      .then((restored) => {
-        setSession(restored);
-      })
-      .catch(() => {
-        setSession(null);
-      })
-      .finally(() => {
-        setIsHydrating(false);
-      });
 
+    async function hydrate() {
+      try {
+        const res = await eduquestApi.getMe(controller.signal);
+        setSession(res.user);
+      } catch {
+        // Access cookie may be expired; attempt silent HttpOnly refresh rotation once.
+        try {
+          const refreshed = await eduquestApi.refreshCookieSession(controller.signal);
+          setSession(refreshed.user);
+        } catch {
+          setSession(null);
+        }
+      } finally {
+        setIsHydrating(false);
+      }
+    }
+
+    void hydrate();
     return () => controller.abort();
   }, [initialSessionForTests]);
 
-  const signInAsRole = useCallback(
-    async (role: UserRole, customDisplayName?: string): Promise<AuthenticatedSession> => {
-      // No silent offline auth fallback: server verification + HttpOnly cookie issuance is mandatory
-      const resolved = await eduquestApi.requestDemoSession(role);
-      const finalSession: AuthenticatedSession = customDisplayName
-        ? { ...resolved, displayName: customDisplayName }
-        : resolved;
+  const login = useCallback(async (input: LoginInput): Promise<AuthUser> => {
+    const res = await eduquestApi.login(input);
+    setSession(res.user);
+    return res.user;
+  }, []);
 
-      setSession(finalSession);
-      return finalSession;
-    },
-    []
-  );
+  const registerParent = useCallback(async (input: RegisterParentInput): Promise<AuthUser> => {
+    const res = await eduquestApi.registerParent(input);
+    setSession(res.user);
+    return res.user;
+  }, []);
+
+  const registerTeacher = useCallback(async (input: RegisterTeacherInput): Promise<AuthUser> => {
+    const res = await eduquestApi.registerTeacher(input);
+    setSession(res.user);
+    return res.user;
+  }, []);
+
+  const registerStudent = useCallback(async (input: RegisterStudentInput): Promise<AuthUser> => {
+    const res = await eduquestApi.registerStudent(input);
+    setSession(res.user);
+    return res.user;
+  }, []);
+
+  const refreshUser = useCallback(async (): Promise<AuthUser | null> => {
+    try {
+      const res = await eduquestApi.getMe();
+      setSession(res.user);
+      return res.user;
+    } catch {
+      setSession(null);
+      return null;
+    }
+  }, []);
 
   const signOut = useCallback(async () => {
     try {
       await eduquestApi.logoutSession();
     } catch {
-      // Clear in-memory client session even if network is unreachable during logout
+      // Always clear in-memory user profile on logout even if network drops
     } finally {
       setSession(null);
     }
   }, []);
 
   const value = useMemo<AuthContextValue>(
-    () => ({ session, isHydrating, signInAsRole, signOut }),
-    [session, isHydrating, signInAsRole, signOut]
+    () => ({
+      session,
+      isHydrating,
+      login,
+      registerParent,
+      registerTeacher,
+      registerStudent,
+      refreshUser,
+      signOut,
+    }),
+    [
+      session,
+      isHydrating,
+      login,
+      registerParent,
+      registerTeacher,
+      registerStudent,
+      refreshUser,
+      signOut,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

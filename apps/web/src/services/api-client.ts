@@ -3,13 +3,34 @@ import {
   type ApiErrorDetail,
   type ApiResponse,
   type AppErrorCode,
-  type AuthenticatedSession,
+  type AuthUser,
+  type CreatedParentInvitation,
+  type CreateClassInput,
+  type CreateParentInvitationInput,
+  type CreateRoomInput,
+  type CurriculumTopicDto,
+  type EnrolledStudentProfileDto,
   type HealthStatusDto,
-  type UserRole,
+  type InvitationValidationResult,
+  type LoginInput,
+  type ParentChildSummary,
+  type ParentInvitationSummary,
+  type RegisterParentInput,
+  type RegisterStudentInput,
+  type RegisterTeacherInput,
+  type RoomStatus,
+  type StudentSelfProfile,
+  type TeacherClassDetailDto,
+  type TeacherClassSummary,
+  type TeacherDashboardOverviewDto,
+  type TeacherRoomDetailDto,
+  type TeacherRoomSummaryDto,
+  type UpdateClassInput,
 } from '@eduquest/shared';
 
 const API_BASE_URL =
-  (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? (import.meta.env.DEV ? 'http://localhost:4000/api/v1' : '/api/v1');
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ??
+  (import.meta.env.DEV ? 'http://localhost:4000/api/v1' : '/api/v1');
 
 export class ApiClientError extends Error {
   public readonly code: AppErrorCode;
@@ -33,7 +54,6 @@ export class ApiClientError extends Error {
 export interface RequestOptions {
   method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
   body?: unknown;
-  accessToken?: string;
   signal?: AbortSignal;
 }
 
@@ -45,9 +65,6 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
 
   if (options.body !== undefined) {
     headers['Content-Type'] = 'application/json';
-  }
-  if (options.accessToken) {
-    headers.Authorization = `Bearer ${options.accessToken}`;
   }
 
   let response: Response;
@@ -87,14 +104,43 @@ export const eduquestApi = {
   getHealth(signal?: AbortSignal): Promise<HealthStatusDto> {
     return apiRequest<HealthStatusDto>('/health', { signal });
   },
-  requestDemoSession(role: UserRole): Promise<AuthenticatedSession> {
-    return apiRequest<AuthenticatedSession>('/auth/demo-session', {
+
+  // Email + Password Auth (HttpOnly cookie session, zero tokens in JS responses)
+  login(input: LoginInput): Promise<{ user: AuthUser }> {
+    return apiRequest<{ user: AuthUser }>('/auth/login', {
       method: 'POST',
-      body: { role },
+      body: input,
     });
   },
-  refreshCookieSession(signal?: AbortSignal): Promise<AuthenticatedSession> {
-    return apiRequest<AuthenticatedSession>('/auth/token/refresh', {
+  registerParent(input: RegisterParentInput): Promise<{ user: AuthUser }> {
+    return apiRequest<{ user: AuthUser }>('/auth/register/parent', {
+      method: 'POST',
+      body: input,
+    });
+  },
+  registerTeacher(input: RegisterTeacherInput): Promise<{ user: AuthUser }> {
+    return apiRequest<{ user: AuthUser }>('/auth/register/teacher', {
+      method: 'POST',
+      body: input,
+    });
+  },
+  registerStudent(input: RegisterStudentInput): Promise<{ user: AuthUser }> {
+    return apiRequest<{ user: AuthUser }>('/auth/register/student', {
+      method: 'POST',
+      body: input,
+    });
+  },
+  validateInvitationCode(invitationCode: string): Promise<InvitationValidationResult> {
+    return apiRequest<InvitationValidationResult>('/auth/invitations/validate', {
+      method: 'POST',
+      body: { invitationCode },
+    });
+  },
+  getMe(signal?: AbortSignal): Promise<{ user: AuthUser }> {
+    return apiRequest<{ user: AuthUser }>('/auth/me', { signal });
+  },
+  refreshCookieSession(signal?: AbortSignal): Promise<{ user: AuthUser }> {
+    return apiRequest<{ user: AuthUser }>('/auth/token/refresh', {
       method: 'POST',
       signal,
     });
@@ -102,6 +148,105 @@ export const eduquestApi = {
   logoutSession(): Promise<{ loggedOut: boolean }> {
     return apiRequest<{ loggedOut: boolean }>('/auth/logout', {
       method: 'POST',
+    });
+  },
+
+  // Parent Invitation Management
+  createParentInvitation(input: CreateParentInvitationInput): Promise<CreatedParentInvitation> {
+    return apiRequest<CreatedParentInvitation>('/parent/invitations', {
+      method: 'POST',
+      body: input,
+    });
+  },
+  listParentInvitations(signal?: AbortSignal): Promise<ParentInvitationSummary[]> {
+    return apiRequest<ParentInvitationSummary[]>('/parent/invitations', { signal });
+  },
+  revokeParentInvitation(inviteId: string): Promise<{ revoked: boolean }> {
+    return apiRequest<{ revoked: boolean }>(`/parent/invitations/${inviteId}/revoke`, {
+      method: 'POST',
+    });
+  },
+  listParentChildren(signal?: AbortSignal): Promise<ParentChildSummary[]> {
+    return apiRequest<ParentChildSummary[]>('/parent/children', { signal });
+  },
+
+  // Curriculum & Teacher Classroom / Room Management (Phase 3)
+  listCurriculumTopics(grade?: number, signal?: AbortSignal): Promise<CurriculumTopicDto[]> {
+    const query = grade !== undefined ? `?grade=${grade}` : '';
+    return apiRequest<CurriculumTopicDto[]>(`/curriculum/topics${query}`, { signal });
+  },
+  getTeacherDashboard(signal?: AbortSignal): Promise<TeacherDashboardOverviewDto> {
+    return apiRequest<TeacherDashboardOverviewDto>('/teacher/dashboard', { signal });
+  },
+  listTeacherClasses(signal?: AbortSignal): Promise<TeacherClassSummary[]> {
+    return apiRequest<TeacherClassSummary[]>('/teacher/classes', { signal });
+  },
+  createTeacherClass(input: CreateClassInput): Promise<TeacherClassSummary> {
+    return apiRequest<TeacherClassSummary>('/teacher/classes', {
+      method: 'POST',
+      body: input,
+    });
+  },
+  getTeacherClassDetail(classId: string, signal?: AbortSignal): Promise<TeacherClassDetailDto> {
+    return apiRequest<TeacherClassDetailDto>(`/teacher/classes/${classId}`, { signal });
+  },
+  updateTeacherClass(classId: string, input: UpdateClassInput): Promise<TeacherClassSummary> {
+    return apiRequest<TeacherClassSummary>(`/teacher/classes/${classId}`, {
+      method: 'PATCH',
+      body: input,
+    });
+  },
+  regenerateTeacherClassCode(classId: string): Promise<TeacherClassSummary> {
+    return apiRequest<TeacherClassSummary>(`/teacher/classes/${classId}/code/regenerate`, {
+      method: 'POST',
+    });
+  },
+  revokeTeacherClassCode(classId: string): Promise<TeacherClassSummary> {
+    return apiRequest<TeacherClassSummary>(`/teacher/classes/${classId}/code/revoke`, {
+      method: 'POST',
+    });
+  },
+  removeStudentFromClass(classId: string, studentId: string): Promise<{ removed: boolean }> {
+    return apiRequest<{ removed: boolean }>(`/teacher/classes/${classId}/students/${studentId}`, {
+      method: 'DELETE',
+    });
+  },
+  getTeacherStudentProfile(
+    studentId: string,
+    signal?: AbortSignal
+  ): Promise<EnrolledStudentProfileDto> {
+    return apiRequest<EnrolledStudentProfileDto>(`/teacher/students/${studentId}`, { signal });
+  },
+  listTeacherRooms(signal?: AbortSignal): Promise<TeacherRoomSummaryDto[]> {
+    return apiRequest<TeacherRoomSummaryDto[]>('/teacher/rooms', { signal });
+  },
+  createTeacherRoom(input: CreateRoomInput): Promise<TeacherRoomDetailDto> {
+    return apiRequest<TeacherRoomDetailDto>('/teacher/rooms', {
+      method: 'POST',
+      body: input,
+    });
+  },
+  getTeacherRoomDetail(roomId: string, signal?: AbortSignal): Promise<TeacherRoomDetailDto> {
+    return apiRequest<TeacherRoomDetailDto>(`/teacher/rooms/${roomId}`, { signal });
+  },
+  transitionTeacherRoomStatus(
+    roomId: string,
+    nextStatus: RoomStatus
+  ): Promise<TeacherRoomDetailDto> {
+    return apiRequest<TeacherRoomDetailDto>(`/teacher/rooms/${roomId}/transition`, {
+      method: 'POST',
+      body: { nextStatus },
+    });
+  },
+
+  // Student Self-Only Profile & Class Enrollment
+  getStudentProfile(signal?: AbortSignal): Promise<StudentSelfProfile> {
+    return apiRequest<StudentSelfProfile>('/student/profile', { signal });
+  },
+  enrollStudentClass(classCode: string): Promise<StudentSelfProfile> {
+    return apiRequest<StudentSelfProfile>('/student/enroll', {
+      method: 'POST',
+      body: { classCode },
     });
   },
 };

@@ -2,6 +2,8 @@
 
 ## 1. Architectural Philosophy: Modular Monolith First
 
+> **Phase 2 Authentication Decision (2026-12-21):** **EduQuest does not use OTP for parent, teacher, or student authentication.** All users authenticate using **email and password** (Argon2id + revocable `HttpOnly` cookies `eq_access`/`eq_refresh`, zero tokens exposed in API JSON or browser storage). Student invitation codes (stored as HMAC-SHA256 hashes) are required **only** during student registration.
+
 EduQuest adopts a **TypeScript Modular Monolith** inside a single `pnpm` workspace monorepo, backed by **PostgreSQL 16** (system of record), **Redis 7** (ephemeral live-room state, pub/sub, rate limits, and background job queues), and **S3-compatible Object Storage** (static diagrams and game sprite atlases).
 
 ### Why Not Microservices?

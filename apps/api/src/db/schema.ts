@@ -31,8 +31,10 @@ export const users = pgTable('users', {
   role: text('role').notNull(),
   phoneE164: text('phone_e164').unique(),
   email: text('email').unique(),
+  passwordHash: text('password_hash'),
   fullName: text('full_name').notNull(),
   preferredLocale: text('preferred_locale').notNull().default('az'),
+  termsAcceptedAt: timestamp('terms_accepted_at', { withTimezone: true }),
   isActive: boolean('is_active').notNull().default(true),
   lastLoginAt: timestamp('last_login_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -80,6 +82,9 @@ export const parentProfiles = pgTable('parent_profiles', {
 
 export const studentProfiles = pgTable('student_profiles', {
   studentId: uuid('student_id').primaryKey().defaultRandom(),
+  userId: uuid('user_id')
+    .unique()
+    .references(() => users.userId, { onDelete: 'cascade' }),
   studentTag: text('student_tag').notNull().unique(),
   pinHash: text('pin_hash'),
   activationStatus: text('activation_status').notNull().default('active'),
@@ -123,9 +128,14 @@ export const studentInviteCodes = pgTable('student_invite_codes', {
     onDelete: 'cascade',
   }),
   intendedGrade: smallint('intended_grade'),
+  labelHint: text('label_hint'),
+  status: text('status').notNull().default('active'),
   failedAttempts: smallint('failed_attempts').notNull().default(0),
   expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
   consumedAt: timestamp('consumed_at', { withTimezone: true }),
+  consumedByStudentId: uuid('consumed_by_student_id').references(() => studentProfiles.studentId, {
+    onDelete: 'set null',
+  }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -143,6 +153,7 @@ export const classes = pgTable('classes', {
     .default('mathematics')
     .references(() => curriculumSubjects.subjectSlug),
   permanentClassCode: text('permanent_class_code').notNull().unique(),
+  inviteCodeHash: text('invite_code_hash').unique(),
   isJoinLocked: boolean('is_join_locked').notNull().default(false),
   archivedAt: timestamp('archived_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -258,15 +269,18 @@ export const questionSetItems = pgTable(
 // 5. Rooms (Game Sessions) & Participants
 export const gameSessions = pgTable('game_sessions', {
   sessionId: uuid('session_id').primaryKey().defaultRandom(),
+  title: text('title').notNull().default('Riyaziyyat Oyun Sessiyası'),
   mode: text('mode').notNull(),
   gameSkin: text('game_skin').notNull().default('tower_defense'),
   hostTeacherId: uuid('host_teacher_id').references(() => teacherProfiles.userId),
   classId: uuid('class_id').references(() => classes.classId, { onDelete: 'set null' }),
   questionSetId: uuid('question_set_id').references(() => questionSets.questionSetId),
   roomPin: text('room_pin'),
-  status: text('status').notNull().default('lobby'),
+  status: text('status').notNull().default('WAITING'),
   config: jsonb('config').notNull().default({}),
   startedAt: timestamp('started_at', { withTimezone: true }),
+  pausedAt: timestamp('paused_at', { withTimezone: true }),
+  finishedAt: timestamp('finished_at', { withTimezone: true }),
   endedAt: timestamp('ended_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });

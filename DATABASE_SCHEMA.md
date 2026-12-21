@@ -2,6 +2,8 @@
 
 ## 1. Data Modeling Principles
 
+> **Phase 2 Authentication Update (2026-12-21):** **EduQuest does not use OTP for parent, teacher, or student authentication.** All three roles authenticate with **email + password** (Argon2id) backed by revocable `HttpOnly` cookie sessions (`auth_sessions`). Migration `003_phase2_email_password_auth.sql` adds `users.password_hash`, `users.terms_accepted_at`, extends `users.role` to include `'student'`, adds `student_profiles.user_id` (1:1 link to `users`), adds `student_invite_codes.status` / `label_hint` / `consumed_by_student_id`, and adds `classes.invite_code_hash` so raw invitation codes are never queried or stored in plaintext.
+
 1. **PostgreSQL 16+ as Single Relational Source of Truth:** Enforces multi-role guardianship (`Parent <-> Student <-> Class <-> Teacher`), curriculum integrity, and financial/audit consistency via foreign keys and `CHECK` constraints.
 2. **Data Minimization for Minors:** The `student_profiles` table stores **zero mandatory PII** (no student phone number, email, national FIN/ID, home address, or birth date—only `display_name`, `grade_level`, non-identifying `student_tag`, `avatar_key`, and hashed PIN).
 3. **Quarantine Between AI Drafts and Approved Questions:** `ai_question_drafts` and `questions` are separate tables. A draft must be explicitly approved by a `teacher` or `admin` to create an immutable versioned record in `questions`.

@@ -3,17 +3,21 @@ import { USER_ROLES, type UserRole } from '@eduquest/shared';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { jwtVerify, SignJWT } from 'jose';
 import { z } from 'zod';
+import type { DbAdapter } from '../db/client.js';
 import { AppError } from '../errors/app-error.js';
 
 export const JWT_ISSUER = 'eduquest-api';
 export const JWT_AUDIENCE = 'eduquest-client';
+export const ACCESS_COOKIE_NAME = 'eq_access';
 export const REFRESH_COOKIE_NAME = 'eq_refresh';
+export const ACCESS_TOKEN_TTL_SEC = 15 * 60; // 15 minutes
+export const REFRESH_TOKEN_TTL_SEC = 14 * 24 * 3600; // 14 days
 
 const verifiedClaimsSchema = z.object({
   sub: z.string().uuid(),
   principalType: z.enum(['adult', 'student']),
   role: z.enum(USER_ROLES),
-  sid: z.string().uuid().optional(),
+  sid: z.string().uuid(),
   jti: z.string().min(8),
   iat: z.number().int(),
   exp: z.number().int(),
@@ -31,16 +35,16 @@ export interface IssueAccessTokenInput {
   sub: string;
   principalType: 'adult' | 'student';
   role: UserRole;
-  sessionId?: string;
+  sessionId: string;
 }
 
 export async function signAccessToken(
   input: IssueAccessTokenInput,
   secret: string,
-  ttlSeconds = 900
+  ttlSeconds = ACCESS_TOKEN_TTL_SEC
 ): Promise<string> {
   const key = new TextEncoder().encode(secret);
-  // Zero child PII (no displayName or studentTag) inside unencrypted base64 JWT claims
+  // Zero PII inside JWT claims: only opaque IDs, role, and session ID.
   return new SignJWT({
     principalType: input.principalType,
     role: input.role,
@@ -80,19 +84,50 @@ export async function verifyAccessToken(
   }
 }
 
-export function requireAuth(secret: string) {
+function extractAccessToken(request: FastifyRequest): string | null {
+  const cookieToken = request.cookies?.[ACCESS_COOKIE_NAME];
+  if (cookieToken && cookieToken.trim().length > 0) {
+    return cookieToken.trim();
+  }
+  const header = request.headers.authorization;
+  if (header?.startsWith('Bearer ')) {
+    const token = header.slice('Bearer '.length).trim();
+    if (token.length > 0) return token;
+  }
+  return null;
+}
+
+/**
+ * Verifies the access token signature, issuer, audience, expiration, AND confirms
+ * the backing server-side session in auth_sessions has not been revoked or expired.
+ */
+export function requireAuth(secret: string, db: DbAdapter) {
   return async (request: FastifyRequest, _reply: FastifyReply): Promise<void> => {
-    const header = request.headers.authorization;
-    if (!header?.startsWith('Bearer ')) {
+    const token = extractAccessToken(request);
+    if (!token) {
       throw new AppError('ERR_UNAUTHORIZED', 401);
     }
-    const token = header.slice('Bearer '.length).trim();
-    request.authActor = await verifyAccessToken(token, secret);
+    const claims = await verifyAccessToken(token, secret);
+
+    const activeSession = await db.query<{ session_id: string }>(
+      `SELECT session_id
+       FROM auth_sessions
+       WHERE session_id = $1
+         AND revoked_at IS NULL
+         AND expires_at > NOW()`,
+      [claims.sid]
+    );
+
+    if (activeSession.rows.length === 0) {
+      throw new AppError('ERR_UNAUTHORIZED', 401, 'Sessiya ləğv edilib və ya müddəti bitib.');
+    }
+
+    request.authActor = claims;
   };
 }
 
-export function requireRoles(secret: string, allowedRoles: readonly UserRole[]) {
-  const authHook = requireAuth(secret);
+export function requireRoles(secret: string, db: DbAdapter, allowedRoles: readonly UserRole[]) {
+  const authHook = requireAuth(secret, db);
   return async (request: FastifyRequest, reply: FastifyReply): Promise<void> => {
     await authHook(request, reply);
     if (!request.authActor || !allowedRoles.includes(request.authActor.role)) {
@@ -122,26 +157,40 @@ export function assertCsrfHeaders(
   }
 }
 
-export function setRefreshCookie(
+export function setAuthCookies(
   reply: FastifyReply,
+  accessToken: string,
   rawRefreshToken: string,
-  isProduction: boolean,
-  maxAgeSec = 14 * 24 * 3600
+  isProduction: boolean
 ): void {
+  reply.setCookie(ACCESS_COOKIE_NAME, accessToken, {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: 'lax',
+    path: '/api/v1',
+    maxAge: ACCESS_TOKEN_TTL_SEC,
+  });
+
   reply.setCookie(REFRESH_COOKIE_NAME, rawRefreshToken, {
     httpOnly: true,
     secure: isProduction,
-    sameSite: 'strict',
+    sameSite: 'lax',
     path: '/api/v1/auth',
-    maxAge: maxAgeSec,
+    maxAge: REFRESH_TOKEN_TTL_SEC,
   });
 }
 
-export function clearRefreshCookie(reply: FastifyReply, isProduction: boolean): void {
+export function clearAuthCookies(reply: FastifyReply, isProduction: boolean): void {
+  reply.clearCookie(ACCESS_COOKIE_NAME, {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: 'lax',
+    path: '/api/v1',
+  });
   reply.clearCookie(REFRESH_COOKIE_NAME, {
     httpOnly: true,
     secure: isProduction,
-    sameSite: 'strict',
+    sameSite: 'lax',
     path: '/api/v1/auth',
   });
 }

@@ -7,19 +7,24 @@ import {
   ParentOverviewPage,
   ParentWorkspaceLayout,
 } from './pages/ParentPages';
+import { RegisterParentPage } from './pages/RegisterParentPage';
+import { RegisterStudentPage } from './pages/RegisterStudentPage';
+import { RegisterTeacherPage } from './pages/RegisterTeacherPage';
 import {
   StudentEntryPage,
   StudentGamesPage,
   StudentHomePage,
   StudentWorkspaceLayout,
 } from './pages/StudentPages';
+import { TeacherClassDetailPage } from './pages/TeacherClassDetailPage';
 import {
   TeacherClassesPage,
   TeacherDashboardPage,
   TeacherEntryPage,
-  TeacherRoomsPage,
   TeacherWorkspaceLayout,
 } from './pages/TeacherPages';
+import { TeacherRoomDetailPage, TeacherRoomsPage } from './pages/TeacherRoomsPage';
+import { UnauthorizedPage } from './pages/UnauthorizedPage';
 import { AuthProvider } from './state/auth-context';
 
 export function AppRoutes() {
@@ -27,6 +32,10 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/register/parent" element={<RegisterParentPage />} />
+      <Route path="/register/teacher" element={<RegisterTeacherPage />} />
+      <Route path="/register/student" element={<RegisterStudentPage />} />
+      <Route path="/unauthorized" element={<UnauthorizedPage />} />
 
       {/* Parent Protected Routes */}
       <Route path="/parent" element={<ParentWorkspaceLayout />}>
@@ -46,7 +55,9 @@ export function AppRoutes() {
         <Route index element={<TeacherEntryPage />} />
         <Route path="dashboard" element={<TeacherDashboardPage />} />
         <Route path="classes" element={<TeacherClassesPage />} />
+        <Route path="classes/:classId" element={<TeacherClassDetailPage />} />
         <Route path="rooms" element={<TeacherRoomsPage />} />
+        <Route path="rooms/:roomId" element={<TeacherRoomDetailPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

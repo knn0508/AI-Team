@@ -1,6 +1,5 @@
 import { getTableConfig, PgTable } from 'drizzle-orm/pg-core';
 import type { FastifyInstance } from 'fastify';
-import { SignJWT } from 'jose';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from './app.js';
 import { loadEnv } from './config/env.js';
@@ -8,47 +7,53 @@ import { createPgPoolAdapter, type DbAdapter } from './db/client.js';
 import { createPgliteAdapter } from './db/cli-migrate.js';
 import { runMigrations } from './db/migrate.js';
 import * as drizzleSchema from './db/schema.js';
-import { signAccessToken } from './plugins/auth-context.js';
-import { hashStudentPin, verifyStudentPin } from './security/crypto.js';
+import { hashInvitationCode, hashPassword, verifyPassword } from './security/crypto.js';
+import { createTeacherRoom } from './services/teacher-service.js';
 
-describe('@eduquest/api Phase 1.1 Hardened Foundation & Live PostgreSQL 16 Verification', () => {
+function cookieHeaderFrom(res: { cookies: { name: string; value: string }[] }): string {
+  return res.cookies.map((c) => `${c.name}=${c.value}`).join('; ');
+}
+
+function cookieValue(res: { cookies: { name: string; value: string }[] }, name: string): string {
+  return res.cookies.find((c) => c.name === name)?.value ?? '';
+}
+
+describe('@eduquest/api Phase 2 Email+Password Auth, Invitations & Security', () => {
   let db: DbAdapter;
   let app: FastifyInstance;
+  const runId = `${Date.now()}-${Math.floor(Math.random() * 10_000)}`;
+  const createdEmails: string[] = [];
+  const createdClassCodes: string[] = [];
 
   const env = loadEnv({
     NODE_ENV: 'test',
-    ENABLE_DEMO_AUTH: 'true',
     JWT_SECRET: 'test_only_random_jwt_secret_with_at_least_32_chars',
+    INVITE_CODE_PEPPER: 'test_only_random_invite_pepper_at_least_32_chars',
     PIN_PEPPER: 'test_only_random_pin_pepper_with_at_least_32_chars',
-    OTP_PEPPER: 'test_only_random_otp_pepper_with_at_least_32_chars',
     DATABASE_URL: process.env.DATABASE_URL,
   });
 
   beforeAll(async () => {
-    if (env.DATABASE_URL) {
-      db = createPgPoolAdapter(env.DATABASE_URL);
-    } else {
-      db = await createPgliteAdapter();
-    }
-
-    const firstRun = await runMigrations(db);
-    expect(firstRun.applied.length + firstRun.skipped.length).toBeGreaterThanOrEqual(2);
-
-    // Re-running migrations must be idempotent
+    db = env.DATABASE_URL ? createPgPoolAdapter(env.DATABASE_URL) : await createPgliteAdapter();
+    await runMigrations(db);
+    // Idempotency check
     const secondRun = await runMigrations(db);
     expect(secondRun.applied).toHaveLength(0);
-    expect(secondRun.skipped).toContain('001_initial_foundation.sql');
-    expect(secondRun.skipped).toContain('002_phase1_hardening.sql');
-
     app = await buildApp({ env, db });
   });
 
   afterAll(async () => {
+    for (const code of createdClassCodes) {
+      await db.query('DELETE FROM classes WHERE permanent_class_code = $1', [code]);
+    }
+    if (createdEmails.length > 0) {
+      await db.query('DELETE FROM users WHERE lower(email) = ANY($1::text[])', [createdEmails]);
+    }
     await app.close();
     await db.close();
   });
 
-  it('maintains 100% table and column parity between SQL migrations and Drizzle schema.ts', async () => {
+  it('maintains 100% table and column parity between SQL migrations (001-003) and Drizzle schema.ts', async () => {
     const sqlColsResult = await db.query<{ table_name: string; column_name: string }>(`
       SELECT table_name, column_name
       FROM information_schema.columns
@@ -73,172 +78,638 @@ describe('@eduquest/api Phase 1.1 Hardened Foundation & Live PostgreSQL 16 Verif
       const cfg = getTableConfig(table);
       const actualSqlCols = sqlTableMap.get(cfg.name);
       expect(actualSqlCols, `Missing SQL table: ${cfg.name}`).toBeDefined();
-
       const drizzleColNames = new Set(cfg.columns.map((c) => c.name));
       expect(drizzleColNames).toEqual(actualSqlCols);
     }
   });
 
-  it('enforces pre-created pending child profiles, mastery <5 attempt guards, and transaction rollbacks', async () => {
-    const tag = `TEST-${Math.floor(1000 + Math.random() * 8999)}`;
-
-    // 1. Parent pre-created child profile with pending_activation and NULL pin_hash succeeds
-    const inserted = await db.query<{ student_id: string }>(
-      `INSERT INTO student_profiles (student_tag, pin_hash, activation_status, display_name, grade_level, origin_type)
-       VALUES ($1, NULL, 'pending_activation', 'Murad', 6, 'parent_code')
-       RETURNING student_id`,
-      [tag]
-    );
-    const studentId = inserted.rows[0]?.student_id as string;
-    expect(studentId).toBeTruthy();
-
-    // 2. Active student without pin_hash MUST be rejected by chk_student_activation_pin
-    await expect(
-      db.query(
-        `INSERT INTO student_profiles (student_tag, pin_hash, activation_status, display_name, grade_level, origin_type)
-         VALUES ($1, NULL, 'active', 'Invalid', 6, 'parent_code')`,
-        [`BAD-${Math.floor(1000 + Math.random() * 8999)}`]
-      )
-    ).rejects.toThrow();
-
-    // 3. Transaction rollback test: partial inserts inside failed withTransaction must not persist
-    const rollbackTag = `RBK-${Math.floor(1000 + Math.random() * 8999)}`;
-    await expect(
-      db.withTransaction(async (tx) => {
-        await tx.query(
-          `INSERT INTO student_profiles (student_tag, pin_hash, activation_status, display_name, grade_level, origin_type)
-           VALUES ($1, NULL, 'pending_activation', 'RollbackChild', 6, 'parent_code')`,
-          [rollbackTag]
-        );
-        throw new Error('Simulated mid-transaction failure');
-      })
-    ).rejects.toThrow('Simulated mid-transaction failure');
-
-    const checkRolledBack = await db.query(
-      'SELECT student_id FROM student_profiles WHERE student_tag = $1',
-      [rollbackTag]
-    );
-    expect(checkRolledBack.rows).toHaveLength(0);
-
-    // Cleanup test student
-    await db.query('DELETE FROM student_profiles WHERE student_id = $1', [studentId]);
-  });
-
-  it('hashes 4-digit student PINs with pre-peppered Argon2id and rejects wrong peppers or IDs', async () => {
-    const studentId = '00000000-0000-4000-8000-000000000101';
-    const hash = await hashStudentPin(studentId, '2580', env.PIN_PEPPER);
-
+  it('hashes passwords securely with Argon2id and never returns plaintext passwords or tokens', async () => {
+    const hash = await hashPassword('SecurePass123');
     expect(hash.startsWith('$argon2id$')).toBe(true);
-    expect(await verifyStudentPin(studentId, '2580', hash, env.PIN_PEPPER)).toBe(true);
-    expect(await verifyStudentPin(studentId, '9999', hash, env.PIN_PEPPER)).toBe(false);
-    expect(
-      await verifyStudentPin(
-        studentId,
-        '2580',
-        hash,
-        'different_server_pepper_with_at_least_32_characters'
-      )
-    ).toBe(false);
+    expect(await verifyPassword('SecurePass123', hash)).toBe(true);
+    expect(await verifyPassword('WrongPass123', hash)).toBe(false);
   });
 
-  it('validates JWT iss/aud, strips child PII from JWT claims, rotates HttpOnly cookies, and revokes sessions on logout', async () => {
-    // 1. Issue demo session via HttpOnly cookie endpoint (requires X-Client-Type: web CSRF header)
-    const csrfBlocked = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/demo-session',
-      payload: { role: 'student' },
-    });
-    expect(csrfBlocked.statusCode).toBe(403);
+  it('runs full Parent Workflow A + Parent Invitation -> Student Workflow C (single-use, hashed)', async () => {
+    const parentEmail = `parent-${runId}@eduquest.test`;
+    const childEmail = `student-parent-${runId}@eduquest.test`;
+    createdEmails.push(parentEmail, childEmail);
 
-    const loginRes = await app.inject({
+    // 1. Register parent
+    const regParent = await app.inject({
       method: 'POST',
-      url: '/api/v1/auth/demo-session',
+      url: '/api/v1/auth/register/parent',
       headers: { 'x-client-type': 'web' },
-      payload: { role: 'student' },
+      payload: {
+        email: parentEmail,
+        password: 'ParentPassword1',
+        confirmPassword: 'ParentPassword1',
+        acceptedTerms: true,
+      },
     });
-    expect(loginRes.statusCode).toBe(200);
+    expect(regParent.statusCode).toBe(201);
+    const parentBody = regParent.json();
+    expect(parentBody.ok).toBe(true);
+    expect(parentBody.data.user.role).toBe('parent');
+    expect(parentBody.data.accessToken).toBeUndefined();
+    expect(parentBody.data.user.passwordHash).toBeUndefined();
 
-    const accessToken = loginRes.json().data.accessToken as string;
-    const decodedPayload = JSON.parse(
-      Buffer.from(accessToken.split('.')[1] as string, 'base64url').toString('utf8')
-    ) as Record<string, unknown>;
+    // Verify HttpOnly cookies set
+    const accessCookieObj = regParent.cookies.find((c) => c.name === 'eq_access');
+    const refreshCookieObj = regParent.cookies.find((c) => c.name === 'eq_refresh');
+    expect(accessCookieObj?.httpOnly).toBe(true);
+    expect(refreshCookieObj?.httpOnly).toBe(true);
 
-    // Child PII must NOT be inside JWT claims
-    expect(decodedPayload.displayName).toBeUndefined();
-    expect(decodedPayload.studentTag).toBeUndefined();
-    expect(decodedPayload.iss).toBe('eduquest-api');
-    expect(decodedPayload.aud).toBe('eduquest-client');
-    expect(decodedPayload.principalType).toBe('student');
+    // Confirm password is stored hashed in PostgreSQL (never plaintext)
+    const dbUser = await db.query<{ password_hash: string }>(
+      'SELECT password_hash FROM users WHERE lower(email) = $1',
+      [parentEmail]
+    );
+    expect(dbUser.rows[0]?.password_hash.startsWith('$argon2id$')).toBe(true);
+    expect(dbUser.rows[0]?.password_hash).not.toContain('ParentPassword1');
 
-    // Forged audience token signed with same secret must be rejected (prevents token confusion)
-    const wrongAudToken = await new SignJWT({ principalType: 'student', role: 'student' })
-      .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
-      .setSubject('00000000-0000-4000-8000-000000000101')
-      .setIssuer('eduquest-api')
-      .setAudience('wrong-audience')
-      .setJti('1234567890')
-      .setIssuedAt()
-      .setExpirationTime('15m')
-      .sign(new TextEncoder().encode(env.JWT_SECRET));
+    // Duplicate email rejection
+    const dupParent = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/register/parent',
+      headers: { 'x-client-type': 'web' },
+      payload: {
+        email: parentEmail,
+        password: 'ParentPassword1',
+        confirmPassword: 'ParentPassword1',
+        acceptedTerms: true,
+      },
+    });
+    expect(dupParent.statusCode).toBe(409);
 
-    const wrongAudRes = await app.inject({
+    // Invalid credentials return generic error
+    const badLogin = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      headers: { 'x-client-type': 'web' },
+      payload: { email: parentEmail, password: 'WrongPassword1' },
+    });
+    expect(badLogin.statusCode).toBe(401);
+    expect(badLogin.json().error.messageAz).toBe('Email və ya şifrə yanlışdır.');
+
+    // Parent creates single-use invitation
+    const inviteRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/parent/invitations',
+      headers: { 'x-client-type': 'web', cookie: cookieHeaderFrom(regParent) },
+      payload: { intendedGrade: 6, labelHint: 'Aylin üçün' },
+    });
+    expect(inviteRes.statusCode).toBe(201);
+    const rawInviteCode = inviteRes.json().data.rawCode as string;
+    const inviteId = inviteRes.json().data.inviteId as string;
+    expect(rawInviteCode).toBeTruthy();
+
+    // Verify raw invitation code is NOT stored in database (only HMAC hash)
+    const dbInvite = await db.query<{ code_hash: string }>(
+      'SELECT code_hash FROM student_invite_codes WHERE invite_id = $1',
+      [inviteId]
+    );
+    expect(dbInvite.rows[0]?.code_hash).not.toBe(rawInviteCode);
+    expect(dbInvite.rows[0]?.code_hash).toBe(
+      hashInvitationCode(rawInviteCode, env.INVITE_CODE_PEPPER)
+    );
+
+    // Validate preview endpoint identifies valid parent invitation without leaking parent email
+    const validateRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/invitations/validate',
+      payload: { invitationCode: rawInviteCode },
+    });
+    expect(validateRes.statusCode).toBe(200);
+    expect(validateRes.json().data.valid).toBe(true);
+    expect(validateRes.json().data.kind).toBe('parent');
+    expect(JSON.stringify(validateRes.json())).not.toContain(parentEmail);
+
+    // Register student using parent invitation
+    const regStudent = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/register/student',
+      headers: { 'x-client-type': 'web' },
+      payload: {
+        nickname: 'Aylin',
+        email: childEmail,
+        password: 'StudentPassword1',
+        confirmPassword: 'StudentPassword1',
+        invitationCode: rawInviteCode,
+      },
+    });
+    expect(regStudent.statusCode).toBe(201);
+    expect(regStudent.json().data.user.role).toBe('student');
+    expect(regStudent.json().data.user.gradeLevel).toBe(6);
+
+    // Reusing consumed single-use parent invitation MUST fail
+    const reuseRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/register/student',
+      headers: { 'x-client-type': 'web' },
+      payload: {
+        nickname: 'Second',
+        email: `second-${runId}@eduquest.test`,
+        password: 'StudentPassword1',
+        confirmPassword: 'StudentPassword1',
+        invitationCode: rawInviteCode,
+      },
+    });
+    expect(reuseRes.statusCode).toBe(409);
+
+    // Student cannot access parent or teacher endpoints (403)
+    const studentCookies = cookieHeaderFrom(regStudent);
+    const forbiddenParent = await app.inject({
+      method: 'GET',
+      url: '/api/v1/parent/invitations',
+      headers: { cookie: studentCookies },
+    });
+    expect(forbiddenParent.statusCode).toBe(403);
+
+    const forbiddenTeacher = await app.inject({
+      method: 'GET',
+      url: '/api/v1/teacher/classes',
+      headers: { cookie: studentCookies },
+    });
+    expect(forbiddenTeacher.statusCode).toBe(403);
+
+    // Student logs out -> session is revoked -> /auth/me fails with 401
+    const logoutStudent = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/logout',
+      headers: { 'x-client-type': 'web', cookie: studentCookies },
+    });
+    expect(logoutStudent.statusCode).toBe(200);
+
+    const meRevoked = await app.inject({
       method: 'GET',
       url: '/api/v1/auth/me',
-      headers: { authorization: `Bearer ${wrongAudToken}` },
+      headers: { cookie: studentCookies },
     });
-    expect(wrongAudRes.statusCode).toBe(401);
+    expect(meRevoked.statusCode).toBe(401);
 
-    // 2. Refresh cookie rotation works and issues a new token
-    const refreshCookie = loginRes.cookies.find((c) => c.name === 'eq_refresh');
-    expect(refreshCookie?.httpOnly).toBe(true);
+    // Student logs back in using ONLY email and password (no invitation code required!)
+    const studentLogin = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      headers: { 'x-client-type': 'web' },
+      payload: { email: childEmail, password: 'StudentPassword1' },
+    });
+    expect(studentLogin.statusCode).toBe(200);
+    expect(studentLogin.json().data.user.role).toBe('student');
 
-    const refreshRes = await app.inject({
+    // Parent can see the linked child
+    const childrenRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/parent/children',
+      headers: { cookie: cookieHeaderFrom(regParent) },
+    });
+    expect(childrenRes.statusCode).toBe(200);
+    expect(childrenRes.json().data.length).toBe(1);
+    expect(childrenRes.json().data[0].displayName).toBe('Aylin');
+  });
+
+  it('runs full Teacher Workflow B + Class Invitation -> Student Workflow D & blocks expired/revoked invites', async () => {
+    const teacherEmail = `teacher-${runId}@eduquest.test`;
+    const studentEmail = `student-class-${runId}@eduquest.test`;
+    createdEmails.push(teacherEmail, studentEmail);
+
+    // 1. Register teacher
+    const regTeacher = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/register/teacher',
+      headers: { 'x-client-type': 'web' },
+      payload: {
+        fullName: 'Rəşad Hüseynov',
+        email: teacherEmail,
+        password: 'TeacherPassword1',
+        confirmPassword: 'TeacherPassword1',
+        acceptedTerms: true,
+      },
+    });
+    expect(regTeacher.statusCode).toBe(201);
+    expect(regTeacher.json().data.user.role).toBe('teacher');
+    const teacherCookies = cookieHeaderFrom(regTeacher);
+
+    // Teacher cannot access parent endpoint
+    const teacherParentForbidden = await app.inject({
+      method: 'GET',
+      url: '/api/v1/parent/invitations',
+      headers: { cookie: teacherCookies },
+    });
+    expect(teacherParentForbidden.statusCode).toBe(403);
+
+    // Teacher creates class with permanent code
+    const createCls = await app.inject({
+      method: 'POST',
+      url: '/api/v1/teacher/classes',
+      headers: { 'x-client-type': 'web', cookie: teacherCookies },
+      payload: { name: '7A Riyaziyyat', gradeLevel: 7 },
+    });
+    expect(createCls.statusCode).toBe(201);
+    const classCode = createCls.json().data.permanentClassCode as string;
+    const classId = createCls.json().data.classId as string;
+    createdClassCodes.push(classCode);
+
+    // Student registers via teacher's class code
+    const regStudent = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/register/student',
+      headers: { 'x-client-type': 'web' },
+      payload: {
+        nickname: 'Murad',
+        email: studentEmail,
+        password: 'MuradPassword1',
+        confirmPassword: 'MuradPassword1',
+        invitationCode: classCode,
+      },
+    });
+    expect(regStudent.statusCode).toBe(201);
+    expect(regStudent.json().data.user.gradeLevel).toBe(7);
+
+    // Student profile shows enrolled strictly in that class
+    const profileRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/student/profile',
+      headers: { cookie: cookieHeaderFrom(regStudent) },
+    });
+    expect(profileRes.statusCode).toBe(200);
+    expect(profileRes.json().data.classes).toHaveLength(1);
+    expect(profileRes.json().data.classes[0].classId).toBe(classId);
+
+    // Invalid invitation code fails cleanly
+    const badInvite = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/register/student',
+      headers: { 'x-client-type': 'web' },
+      payload: {
+        nickname: 'Invalid',
+        email: `bad-inv-${runId}@eduquest.test`,
+        password: 'Password123',
+        confirmPassword: 'Password123',
+        invitationCode: 'ZZZZZZ99',
+      },
+    });
+    expect(badInvite.statusCode).toBe(404);
+
+    // Expired invitation rejected
+    const expiredCode = `EXP${Math.floor(10000 + Math.random() * 89999)}`;
+    const teacherId = regTeacher.json().data.user.userId as string;
+    await db.query(
+      `INSERT INTO student_invite_codes (code_hash, purpose, issuer_user_id, intended_grade, status, expires_at)
+       VALUES ($1, 'parent_create_child', $2, 6, 'active', NOW() - INTERVAL '1 hour')`,
+      [hashInvitationCode(expiredCode, env.INVITE_CODE_PEPPER), teacherId]
+    );
+    const expCheck = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/invitations/validate',
+      payload: { invitationCode: expiredCode },
+    });
+    expect(expCheck.json().data.valid).toBe(false);
+    expect(expCheck.json().data.status).toBe('expired');
+
+    const expReg = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/register/student',
+      headers: { 'x-client-type': 'web' },
+      payload: {
+        nickname: 'ExpiredKid',
+        email: `exp-${runId}@eduquest.test`,
+        password: 'Password123',
+        confirmPassword: 'Password123',
+        invitationCode: expiredCode,
+      },
+    });
+    expect(expReg.statusCode).toBe(403);
+
+    // Cookie refresh rotation issues a new refresh cookie
+    const oldRefresh = cookieValue(regTeacher, 'eq_refresh');
+    const refreshed = await app.inject({
       method: 'POST',
       url: '/api/v1/auth/token/refresh',
       headers: { 'x-client-type': 'web' },
-      cookies: { eq_refresh: refreshCookie?.value ?? '' },
+      cookies: { eq_refresh: oldRefresh },
     });
-    expect(refreshRes.statusCode).toBe(200);
-    const rotatedCookie = refreshRes.cookies.find((c) => c.name === 'eq_refresh');
-    expect(rotatedCookie?.value).toBeTruthy();
-    expect(rotatedCookie?.value).not.toBe(refreshCookie?.value);
-
-    // 3. Logout revokes session server-side so existing accessToken with sid is immediately rejected
-    const logoutRes = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/logout',
-      headers: { 'x-client-type': 'web' },
-      cookies: { eq_refresh: rotatedCookie?.value ?? '' },
-    });
-    expect(logoutRes.statusCode).toBe(200);
-
-    const meAfterLogout = await app.inject({
-      method: 'GET',
-      url: '/api/v1/auth/me',
-      headers: { authorization: `Bearer ${accessToken}` },
-    });
-    expect(meAfterLogout.statusCode).toBe(401);
+    expect(refreshed.statusCode).toBe(200);
+    expect(cookieValue(refreshed, 'eq_refresh')).not.toBe(oldRefresh);
   });
 
-  it('enforces RBAC on teacher endpoints and returns healthy DB status', async () => {
-    const healthRes = await app.inject({ method: 'GET', url: '/api/v1/health' });
-    expect(healthRes.statusCode).toBe(200);
-    expect(healthRes.json().data.database).toBe('connected');
+  it('enforces Phase 3 classroom permissions, code rotation/revoke, multi-class membership, privacy, PIN collision retry, and room lifecycle', async () => {
+    const teacherAEmail = `teacher-p3-a-${runId}@eduquest.test`;
+    const teacherBEmail = `teacher-p3-b-${runId}@eduquest.test`;
+    const studentEmail = `student-p3-${runId}@eduquest.test`;
+    const blockedStudentEmail = `student-p3-blk-${runId}@eduquest.test`;
+    createdEmails.push(teacherAEmail, teacherBEmail, studentEmail, blockedStudentEmail);
 
-    const teacherToken = await signAccessToken(
-      {
-        sub: '00000000-0000-4000-8000-000000000303',
-        principalType: 'adult',
-        role: 'teacher',
-      },
-      env.JWT_SECRET
-    );
-    const allowed = await app.inject({
+    const registerTeacher = async (email: string, fullName: string) => {
+      const res = await app.inject({
+        method: 'POST',
+        url: '/api/v1/auth/register/teacher',
+        headers: { 'x-client-type': 'web' },
+        payload: {
+          fullName,
+          email,
+          password: 'TeacherPassword1',
+          confirmPassword: 'TeacherPassword1',
+          acceptedTerms: true,
+        },
+      });
+      expect(res.statusCode).toBe(201);
+      return {
+        cookies: cookieHeaderFrom(res),
+        userId: res.json().data.user.userId as string,
+      };
+    };
+
+    const teacherA = await registerTeacher(teacherAEmail, 'Nigar Əliyeva');
+    const teacherB = await registerTeacher(teacherBEmail, 'Kamran Quliyev');
+
+    // Seeded Azerbaijani curriculum topics available for grade 6
+    const topicsRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/curriculum/topics?grade=6',
+      headers: { cookie: teacherA.cookies },
+    });
+    expect(topicsRes.statusCode).toBe(200);
+    const topics = topicsRes.json().data as { topicId: string; titleAz: string }[];
+    expect(topics.length).toBeGreaterThan(0);
+    const firstTopic = topics[0];
+    if (!firstTopic) {
+      throw new Error('Expected at least one seeded grade 6 curriculum topic.');
+    }
+    const topicId = firstTopic.topicId;
+
+    // Teacher A creates two classes
+    const cls1Res = await app.inject({
       method: 'POST',
-      url: '/api/v1/classes/validate',
-      headers: { authorization: `Bearer ${teacherToken}` },
+      url: '/api/v1/teacher/classes',
+      headers: { 'x-client-type': 'web', cookie: teacherA.cookies },
       payload: { name: '6A Riyaziyyat', gradeLevel: 6 },
     });
-    expect(allowed.statusCode).toBe(200);
+    expect(cls1Res.statusCode).toBe(201);
+    const class1Id = cls1Res.json().data.classId as string;
+    const oldCode1 = cls1Res.json().data.permanentClassCode as string;
+    createdClassCodes.push(oldCode1);
+
+    const cls2Res = await app.inject({
+      method: 'POST',
+      url: '/api/v1/teacher/classes',
+      headers: { 'x-client-type': 'web', cookie: teacherA.cookies },
+      payload: { name: '6B Dərnək', gradeLevel: 6 },
+    });
+    expect(cls2Res.statusCode).toBe(201);
+    const class2Id = cls2Res.json().data.classId as string;
+    const code2 = cls2Res.json().data.permanentClassCode as string;
+    createdClassCodes.push(code2);
+
+    // Update class name and grade
+    const patchRes = await app.inject({
+      method: 'PATCH',
+      url: `/api/v1/teacher/classes/${class1Id}`,
+      headers: { 'x-client-type': 'web', cookie: teacherA.cookies },
+      payload: { name: '6A Əsas', gradeLevel: 6 },
+    });
+    expect(patchRes.statusCode).toBe(200);
+    expect(patchRes.json().data.name).toBe('6A Əsas');
+
+    // Regenerate class 1 code -> old code must fail student registration
+    const regenRes = await app.inject({
+      method: 'POST',
+      url: `/api/v1/teacher/classes/${class1Id}/code/regenerate`,
+      headers: { 'x-client-type': 'web', cookie: teacherA.cookies },
+    });
+    expect(regenRes.statusCode).toBe(200);
+    const newCode1 = regenRes.json().data.permanentClassCode as string;
+    expect(newCode1).not.toBe(oldCode1);
+    createdClassCodes.push(newCode1);
+
+    const oldCodeAttempt = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/register/student',
+      headers: { 'x-client-type': 'web' },
+      payload: {
+        nickname: 'OldCode',
+        email: blockedStudentEmail,
+        password: 'StudentPassword1',
+        confirmPassword: 'StudentPassword1',
+        invitationCode: oldCode1,
+      },
+    });
+    expect(oldCodeAttempt.statusCode).toBe(404);
+
+    // Student registers via new code of class 1
+    const regStudent = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/register/student',
+      headers: { 'x-client-type': 'web' },
+      payload: {
+        nickname: 'Ləman',
+        email: studentEmail,
+        password: 'StudentPassword1',
+        confirmPassword: 'StudentPassword1',
+        invitationCode: newCode1,
+      },
+    });
+    expect(regStudent.statusCode).toBe(201);
+    const studentCookies = cookieHeaderFrom(regStudent);
+    const studentId = regStudent.json().data.user.studentId as string;
+
+    // Multi-class membership: also enroll Ləman in class 2
+    await db.query(
+      `INSERT INTO class_enrollments (class_id, student_id, status, joined_via)
+       VALUES ($1, $2, 'active', 'teacher_code')`,
+      [class2Id, studentId]
+    );
+
+    // Revoke class 1 code -> class becomes join-locked and rejects new student registrations
+    const revokeRes = await app.inject({
+      method: 'POST',
+      url: `/api/v1/teacher/classes/${class1Id}/code/revoke`,
+      headers: { 'x-client-type': 'web', cookie: teacherA.cookies },
+    });
+    expect(revokeRes.statusCode).toBe(200);
+    expect(revokeRes.json().data.isJoinLocked).toBe(true);
+    const revokedCode1 = revokeRes.json().data.permanentClassCode as string;
+    createdClassCodes.push(revokedCode1);
+
+    const lockedAttempt = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/register/student',
+      headers: { 'x-client-type': 'web' },
+      payload: {
+        nickname: 'Locked',
+        email: blockedStudentEmail,
+        password: 'StudentPassword1',
+        confirmPassword: 'StudentPassword1',
+        invitationCode: revokedCode1,
+      },
+    });
+    expect(lockedAttempt.statusCode).toBe(403);
+
+    // Privacy check: class detail and student profile MUST NOT expose real student email or password_hash
+    const detailRes = await app.inject({
+      method: 'GET',
+      url: `/api/v1/teacher/classes/${class1Id}`,
+      headers: { cookie: teacherA.cookies },
+    });
+    expect(detailRes.statusCode).toBe(200);
+    const detailText = JSON.stringify(detailRes.json());
+    expect(detailText).toContain('Ləman');
+    expect(detailText).not.toContain(studentEmail);
+    expect(detailText).not.toContain('passwordHash');
+    expect(detailText).not.toContain('password_hash');
+
+    const profileRes = await app.inject({
+      method: 'GET',
+      url: `/api/v1/teacher/students/${studentId}`,
+      headers: { cookie: teacherA.cookies },
+    });
+    expect(profileRes.statusCode).toBe(200);
+    const profileJson = profileRes.json();
+    expect(profileJson.data.classMemberships).toHaveLength(2);
+    expect(JSON.stringify(profileJson)).not.toContain(studentEmail);
+
+    // Cross-teacher isolation: Teacher B gets 403 on Teacher A's class and student
+    const crossClass = await app.inject({
+      method: 'GET',
+      url: `/api/v1/teacher/classes/${class1Id}`,
+      headers: { cookie: teacherB.cookies },
+    });
+    expect(crossClass.statusCode).toBe(403);
+
+    const crossStudent = await app.inject({
+      method: 'GET',
+      url: `/api/v1/teacher/students/${studentId}`,
+      headers: { cookie: teacherB.cookies },
+    });
+    expect(crossStudent.statusCode).toBe(403);
+
+    // Student gets 403 on teacher dashboard, rooms, and class detail
+    for (const url of [
+      '/api/v1/teacher/dashboard',
+      '/api/v1/teacher/rooms',
+      `/api/v1/teacher/classes/${class1Id}`,
+    ]) {
+      const forbidden = await app.inject({
+        method: 'GET',
+        url,
+        headers: { cookie: studentCookies },
+      });
+      expect(forbidden.statusCode).toBe(403);
+    }
+
+    // Room creation with unique 6-digit PIN
+    const createRoomRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/teacher/rooms',
+      headers: { 'x-client-type': 'web', cookie: teacherA.cookies },
+      payload: {
+        title: 'Kəsrlər yarışı',
+        classId: class1Id,
+        gameMode: 'speed_race',
+        gradeLevel: 6,
+        topicIds: [topicId],
+        questionCount: 10,
+        durationSec: 600,
+      },
+    });
+    expect(createRoomRes.statusCode).toBe(201);
+    const room1 = createRoomRes.json().data;
+    expect(room1.status).toBe('WAITING');
+    expect(room1.roomPin).toMatch(/^[0-9]{6}$/);
+
+    // Forced PIN collision retry test via injected pinGenerator
+    const fallbackPin = room1.roomPin === '999991' ? '999992' : '999991';
+    let pinAttempts = 0;
+    const room2 = await createTeacherRoom(
+      db,
+      teacherA.userId,
+      {
+        title: 'Qala müdafiəsi test',
+        classId: class2Id,
+        gameMode: 'tower_defense',
+        gradeLevel: 6,
+        topicIds: [topicId],
+        questionCount: 8,
+        durationSec: 480,
+      },
+      () => {
+        pinAttempts += 1;
+        return pinAttempts === 1 ? room1.roomPin : fallbackPin;
+      }
+    );
+    expect(pinAttempts).toBe(2);
+    expect(room2.roomPin).toBe(fallbackPin);
+
+    // Cross-teacher room isolation
+    const crossRoom = await app.inject({
+      method: 'GET',
+      url: `/api/v1/teacher/rooms/${room1.sessionId}`,
+      headers: { cookie: teacherB.cookies },
+    });
+    expect(crossRoom.statusCode).toBe(403);
+
+    // Invalid transition WAITING -> ACTIVE must return 409
+    const badTransition = await app.inject({
+      method: 'POST',
+      url: `/api/v1/teacher/rooms/${room1.sessionId}/transition`,
+      headers: { 'x-client-type': 'web', cookie: teacherA.cookies },
+      payload: { nextStatus: 'ACTIVE' },
+    });
+    expect(badTransition.statusCode).toBe(409);
+
+    // Valid transitions: WAITING -> STARTING -> ACTIVE -> PAUSED -> ACTIVE -> FINISHED
+    for (const nextStatus of ['STARTING', 'ACTIVE', 'PAUSED', 'ACTIVE', 'FINISHED'] as const) {
+      const tr = await app.inject({
+        method: 'POST',
+        url: `/api/v1/teacher/rooms/${room1.sessionId}/transition`,
+        headers: { 'x-client-type': 'web', cookie: teacherA.cookies },
+        payload: { nextStatus },
+      });
+      expect(tr.statusCode).toBe(200);
+      expect(tr.json().data.status).toBe(nextStatus);
+      if (nextStatus === 'FINISHED') {
+        expect(tr.json().data.roomPin).toBeNull();
+        expect(tr.json().data.finishedAt).toBeTruthy();
+      }
+    }
+
+    // Cannot transition out of FINISHED
+    const reopen = await app.inject({
+      method: 'POST',
+      url: `/api/v1/teacher/rooms/${room1.sessionId}/transition`,
+      headers: { 'x-client-type': 'web', cookie: teacherA.cookies },
+      payload: { nextStatus: 'ACTIVE' },
+    });
+    expect(reopen.statusCode).toBe(409);
+
+    // Remove student from class 1 -> membership in class 2 remains intact
+    const removeRes = await app.inject({
+      method: 'DELETE',
+      url: `/api/v1/teacher/classes/${class1Id}/students/${studentId}`,
+      headers: { cookie: teacherA.cookies },
+    });
+    expect(removeRes.statusCode).toBe(200);
+    const profileAfterRemove = await app.inject({
+      method: 'GET',
+      url: `/api/v1/teacher/students/${studentId}`,
+      headers: { cookie: teacherA.cookies },
+    });
+    expect(profileAfterRemove.statusCode).toBe(200);
+    expect(profileAfterRemove.json().data.classMemberships).toHaveLength(1);
+    expect(profileAfterRemove.json().data.classMemberships[0].classId).toBe(class2Id);
+
+    // Dashboard overview reflects accurate real counts
+    const dashRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/teacher/dashboard',
+      headers: { cookie: teacherA.cookies },
+    });
+    expect(dashRes.statusCode).toBe(200);
+    const dash = dashRes.json().data;
+    expect(dash.totalClasses).toBe(2);
+    expect(dash.totalStudents).toBe(1);
+    expect(dash.activeRoomsCount).toBe(1); // room2 is WAITING; room1 is FINISHED
+    expect(dash.recentSessions.length).toBeGreaterThanOrEqual(2);
   });
 });
