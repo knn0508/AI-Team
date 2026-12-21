@@ -6,7 +6,7 @@ await build({
   platform: 'node',
   format: 'esm',
   target: 'node22',
-  outfile: 'dist/vercel.mjs',
+  outfile: 'vercel.mjs',
   external: [
     'fastify',
     '@fastify/*',
