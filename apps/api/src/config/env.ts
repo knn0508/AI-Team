@@ -15,6 +15,10 @@ const envSchema = z.object({
   JWT_SECRET: z.string().min(32).optional(),
   INVITE_CODE_PEPPER: z.string().min(32).optional(),
   PIN_PEPPER: z.string().min(32).optional(),
+  AI_PROVIDER: z.enum(['none', 'openai', 'gemini', 'anthropic']).default('none'),
+  AI_API_KEY: z.string().optional(),
+  AI_MODEL: z.string().optional(),
+  AI_REQUEST_TIMEOUT: z.coerce.number().int().min(1000).max(120000).default(25000),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).optional(),
 });
 
@@ -29,6 +33,10 @@ export interface AppEnv {
   JWT_SECRET: string;
   INVITE_CODE_PEPPER: string;
   PIN_PEPPER: string;
+  AI_PROVIDER: 'none' | 'openai' | 'gemini' | 'anthropic';
+  AI_API_KEY?: string;
+  AI_MODEL?: string;
+  AI_REQUEST_TIMEOUT: number;
   LOG_LEVEL: 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace' | 'silent';
 }
 
@@ -70,6 +78,10 @@ export function loadEnv(raw: NodeJS.ProcessEnv = process.env): AppEnv {
     JWT_SECRET: data.JWT_SECRET ?? ephemeralJwtSecret,
     INVITE_CODE_PEPPER: data.INVITE_CODE_PEPPER ?? ephemeralInvitePepper,
     PIN_PEPPER: data.PIN_PEPPER ?? ephemeralPinPepper,
+    AI_PROVIDER: data.AI_PROVIDER,
+    AI_API_KEY: data.AI_API_KEY,
+    AI_MODEL: data.AI_MODEL,
+    AI_REQUEST_TIMEOUT: data.AI_REQUEST_TIMEOUT,
     LOG_LEVEL: data.LOG_LEVEL ?? (data.NODE_ENV === 'test' ? 'silent' : 'info'),
   };
 }

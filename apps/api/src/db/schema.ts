@@ -188,9 +188,25 @@ export const curriculumTopics = pgTable('curriculum_topics', {
   standardCode: text('standard_code').notNull().unique(),
   titleAz: text('title_az').notNull(),
   descriptionAz: text('description_az'),
+  subtopicAz: text('subtopic_az'),
+  referenceStatus: text('reference_status').notNull().default('initial_taxonomy'),
   sortOrder: smallint('sort_order').notNull().default(0),
   prerequisiteTopicIds: uuid('prerequisite_topic_ids').array().notNull().default([]),
 });
+
+export const learningObjectives = pgTable(
+  'learning_objectives',
+  {
+    objectiveId: uuid('objective_id').primaryKey().defaultRandom(),
+    topicId: uuid('topic_id')
+      .notNull()
+      .references(() => curriculumTopics.topicId, { onDelete: 'cascade' }),
+    titleAz: text('title_az').notNull(),
+    sourceType: text('source_type').notNull().default('initial_taxonomy'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [unique().on(t.topicId, t.titleAz)]
+);
 
 export const aiQuestionDrafts = pgTable('ai_question_drafts', {
   draftId: uuid('draft_id').primaryKey().defaultRandom(),
@@ -200,18 +216,28 @@ export const aiQuestionDrafts = pgTable('ai_question_drafts', {
   topicId: uuid('topic_id')
     .notNull()
     .references(() => curriculumTopics.topicId),
+  gradeLevel: smallint('grade_level'),
+  subjectSlug: text('subject_slug').references(() => curriculumSubjects.subjectSlug),
+  subtopicAz: text('subtopic_az'),
+  learningObjectiveId: uuid('learning_objective_id').references(
+    () => learningObjectives.objectiveId,
+    { onDelete: 'set null' }
+  ),
   difficulty: smallint('difficulty').notNull(),
   questionType: text('question_type').notNull(),
   draftPayload: jsonb('draft_payload').notNull(),
   mathVerifierPassed: boolean('math_verifier_passed').notNull().default(false),
   mathVerifierNotes: text('math_verifier_notes'),
+  validationStatus: text('validation_status').notNull().default('needs_manual_review'),
   llmProvider: text('llm_provider').notNull(),
   promptVersion: text('prompt_version').notNull(),
-  reviewStatus: text('review_status').notNull().default('pending'),
+  generationMeta: jsonb('generation_meta').notNull().default({}),
+  reviewStatus: text('review_status').notNull().default('pending_review'),
   reviewedByUserId: uuid('reviewed_by_user_id').references(() => users.userId),
   reviewedAt: timestamp('reviewed_at', { withTimezone: true }),
   rejectionReason: text('rejection_reason'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
 export const questions = pgTable('questions', {
@@ -226,17 +252,60 @@ export const questions = pgTable('questions', {
     .notNull()
     .references(() => users.userId),
   visibilityScope: text('visibility_scope').notNull().default('teacher_private'),
+  status: text('status').notNull().default('approved'),
   schoolId: uuid('school_id').references(() => schools.schoolId, { onDelete: 'set null' }),
+  subjectSlug: text('subject_slug').references(() => curriculumSubjects.subjectSlug),
+  gradeLevel: smallint('grade_level'),
   topicId: uuid('topic_id')
     .notNull()
     .references(() => curriculumTopics.topicId),
+  subtopicAz: text('subtopic_az'),
+  learningObjectiveId: uuid('learning_objective_id').references(
+    () => learningObjectives.objectiveId,
+    { onDelete: 'set null' }
+  ),
   difficulty: smallint('difficulty').notNull(),
   questionType: text('question_type').notNull(),
   publicPayload: jsonb('public_payload').notNull(),
   answerKeyPayload: jsonb('answer_key_payload').notNull(),
+  explanationAz: text('explanation_az'),
   timeLimitSec: smallint('time_limit_sec').notNull().default(45),
   isActive: boolean('is_active').notNull().default(true),
   version: integer('version').notNull().default(1),
+  archivedAt: timestamp('archived_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const questionVersions = pgTable(
+  'question_versions',
+  {
+    versionId: uuid('version_id').primaryKey().defaultRandom(),
+    questionId: uuid('question_id')
+      .notNull()
+      .references(() => questions.questionId, { onDelete: 'cascade' }),
+    versionNumber: integer('version_number').notNull(),
+    publicPayload: jsonb('public_payload').notNull(),
+    answerKeyPayload: jsonb('answer_key_payload').notNull(),
+    explanationAz: text('explanation_az'),
+    editedByUserId: uuid('edited_by_user_id')
+      .notNull()
+      .references(() => users.userId),
+    changeSummary: text('change_summary'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [unique().on(t.questionId, t.versionNumber)]
+);
+
+export const questionReviews = pgTable('question_reviews', {
+  reviewId: uuid('review_id').primaryKey().defaultRandom(),
+  draftId: uuid('draft_id').references(() => aiQuestionDrafts.draftId, { onDelete: 'set null' }),
+  questionId: uuid('question_id').references(() => questions.questionId, { onDelete: 'set null' }),
+  reviewerUserId: uuid('reviewer_user_id')
+    .notNull()
+    .references(() => users.userId),
+  action: text('action').notNull(),
+  notes: text('notes'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 

@@ -8,6 +8,7 @@ import { createPgliteAdapter } from './db/cli-migrate.js';
 import { runMigrations } from './db/migrate.js';
 import * as drizzleSchema from './db/schema.js';
 import { hashInvitationCode, hashPassword, verifyPassword } from './security/crypto.js';
+import type { AiQuestionProvider } from './services/ai-provider.js';
 import { createTeacherRoom } from './services/teacher-service.js';
 
 function cookieHeaderFrom(res: { cookies: { name: string; value: string }[] }): string {
@@ -722,5 +723,268 @@ describe('@eduquest/api Phase 2 Email+Password Auth, Invitations & Security', ()
     expect(dash.totalStudents).toBe(1);
     expect(dash.activeRoomsCount).toBe(1); // room2 is WAITING; room1 is FINISHED
     expect(dash.recentSessions.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('supports Phase 4 AI draft generation (mocked), math validation, review/edit/approve/reject, versioning, and zero answer-key leak to students', async () => {
+    const teacherAEmail = `teacher-p4-a-${runId}@eduquest.test`;
+    const teacherBEmail = `teacher-p4-b-${runId}@eduquest.test`;
+    const studentEmail = `student-p4-${runId}@eduquest.test`;
+    createdEmails.push(teacherAEmail, teacherBEmail, studentEmail);
+
+    const mockProvider: AiQuestionProvider = {
+      name: 'mock-ai',
+      async generate() {
+        return {
+          provider: 'mock-ai',
+          model: 'mock-v1',
+          promptVersion: 'test',
+          durationMs: 12,
+          questions: [
+            {
+              promptAz: '2/3 + 1/6 cəmi neçədir?',
+              options: [
+                { id: 'A', textAz: '3/9' },
+                { id: 'B', textAz: '5/6' },
+                { id: 'C', textAz: '1/2' },
+                { id: 'D', textAz: '4/6' },
+              ],
+              correctOptionId: 'B',
+              explanationAz: '4/6 + 1/6 = 5/6 alınır.',
+              mathExpression: '2/3 + 1/6',
+              estimatedTimeSec: 45,
+            },
+            {
+              promptAz: '5 * 5 neçədir?',
+              options: [
+                { id: 'A', textAz: '20' },
+                { id: 'B', textAz: '25' },
+              ],
+              correctOptionId: 'A',
+              explanationAz: 'Test səhv cavab',
+              mathExpression: '5 * 5',
+              estimatedTimeSec: 30,
+            },
+          ],
+        };
+      },
+    };
+
+    const p4App = await buildApp({ env, db, aiProviderOverride: mockProvider });
+    try {
+      const regTeacherA = await p4App.inject({
+        method: 'POST',
+        url: '/api/v1/auth/register/teacher',
+        headers: { 'x-client-type': 'web' },
+        payload: {
+          fullName: 'Aynur Məmmədova',
+          email: teacherAEmail,
+          password: 'TeacherPassword1',
+          confirmPassword: 'TeacherPassword1',
+          acceptedTerms: true,
+        },
+      });
+      const tACookies = cookieHeaderFrom(regTeacherA);
+
+      const regTeacherB = await p4App.inject({
+        method: 'POST',
+        url: '/api/v1/auth/register/teacher',
+        headers: { 'x-client-type': 'web' },
+        payload: {
+          fullName: 'Elşən Əliyev',
+          email: teacherBEmail,
+          password: 'TeacherPassword1',
+          confirmPassword: 'TeacherPassword1',
+          acceptedTerms: true,
+        },
+      });
+      const tBCookies = cookieHeaderFrom(regTeacherB);
+
+      // Register student via a class owned by Teacher A
+      const clsRes = await p4App.inject({
+        method: 'POST',
+        url: '/api/v1/teacher/classes',
+        headers: { 'x-client-type': 'web', cookie: tACookies },
+        payload: { name: '6C Riyaziyyat', gradeLevel: 6 },
+      });
+      const clsCode = clsRes.json().data.permanentClassCode as string;
+      createdClassCodes.push(clsCode);
+
+      const regStudent = await p4App.inject({
+        method: 'POST',
+        url: '/api/v1/auth/register/student',
+        headers: { 'x-client-type': 'web' },
+        payload: {
+          nickname: 'Nərmin',
+          email: studentEmail,
+          password: 'StudentPassword1',
+          confirmPassword: 'StudentPassword1',
+          invitationCode: clsCode,
+        },
+      });
+      const studentCookies = cookieHeaderFrom(regStudent);
+
+      // Unconfigured AI provider must fail honestly with 503 (never fake AI data)
+      const unconfiguredRes = await app.inject({
+        method: 'GET',
+        url: '/api/v1/questions/filters',
+        headers: { cookie: tACookies },
+      });
+      expect(unconfiguredRes.statusCode).toBe(200);
+      const topics = unconfiguredRes.json().data.topics as {
+        topicId: string;
+        gradeLevel: number;
+        subjectSlug: string;
+      }[];
+      const mathG6Topic = topics.find((t) => t.gradeLevel === 6 && t.subjectSlug === 'mathematics');
+      if (!mathG6Topic) throw new Error('Expected grade 6 math topic');
+
+      const noKeyGen = await app.inject({
+        method: 'POST',
+        url: '/api/v1/teacher/questions/generate',
+        headers: { 'x-client-type': 'web', cookie: tACookies },
+        payload: {
+          gradeLevel: 6,
+          subjectSlug: 'mathematics',
+          topicId: mathG6Topic.topicId,
+          difficulty: 2,
+          count: 2,
+          questionType: 'mcq',
+          language: 'az',
+        },
+      });
+      expect(noKeyGen.statusCode).toBe(503);
+
+      // Generate drafts using mocked AI provider -> NEVER auto-approved
+      const genRes = await p4App.inject({
+        method: 'POST',
+        url: '/api/v1/teacher/questions/generate',
+        headers: { 'x-client-type': 'web', cookie: tACookies },
+        payload: {
+          gradeLevel: 6,
+          subjectSlug: 'mathematics',
+          topicId: mathG6Topic.topicId,
+          difficulty: 2,
+          count: 2,
+          questionType: 'mcq',
+          language: 'az',
+        },
+      });
+      expect(genRes.statusCode).toBe(201);
+      const drafts = genRes.json().data;
+      expect(drafts).toHaveLength(2);
+      expect(drafts[0].reviewStatus).toBe('pending_review');
+      expect(drafts[0].validationStatus).toBe('valid');
+      expect(drafts[1].validationStatus).toBe('invalid'); // caught wrong proposed answer!
+
+      const validDraftId = drafts[0].draftId as string;
+      const invalidDraftId = drafts[1].draftId as string;
+
+      // Teacher B cannot access or approve Teacher A's private draft
+      const crossDraft = await p4App.inject({
+        method: 'POST',
+        url: `/api/v1/teacher/questions/drafts/${validDraftId}/approve`,
+        headers: { 'x-client-type': 'web', cookie: tBCookies },
+        payload: { visibilityScope: 'teacher_private' },
+      });
+      expect(crossDraft.statusCode).toBe(403);
+
+      // Student cannot see pending drafts or access teacher endpoints
+      const studentDrafts = await p4App.inject({
+        method: 'GET',
+        url: '/api/v1/teacher/questions/drafts',
+        headers: { cookie: studentCookies },
+      });
+      expect(studentDrafts.statusCode).toBe(403);
+
+      // Edit valid draft, then approve it -> version 1 created
+      const editRes = await p4App.inject({
+        method: 'PATCH',
+        url: `/api/v1/teacher/questions/drafts/${validDraftId}`,
+        headers: { 'x-client-type': 'web', cookie: tACookies },
+        payload: {
+          draftPayload: { promptAz: '2/3 və 1/6 kəsrlərinin cəmini tapın.' },
+        },
+      });
+      expect(editRes.statusCode).toBe(200);
+
+      const approveRes = await p4App.inject({
+        method: 'POST',
+        url: `/api/v1/teacher/questions/drafts/${validDraftId}/approve`,
+        headers: { 'x-client-type': 'web', cookie: tACookies },
+        payload: { visibilityScope: 'teacher_private' },
+      });
+      expect(approveRes.statusCode).toBe(200);
+      const approvedQuestionId = approveRes.json().data.questionId as string;
+
+      // Reject invalid draft
+      const rejectRes = await p4App.inject({
+        method: 'POST',
+        url: `/api/v1/teacher/questions/drafts/${invalidDraftId}/reject`,
+        headers: { 'x-client-type': 'web', cookie: tACookies },
+        payload: { reason: 'Təklif olunan cavab riyazi cəhətdən səhvdir.' },
+      });
+      expect(rejectRes.statusCode).toBe(200);
+      expect(rejectRes.json().data.reviewStatus).toBe('rejected');
+
+      // Editing approved question increments version and preserves immutable version 1 snapshot
+      const updQ = await p4App.inject({
+        method: 'PATCH',
+        url: `/api/v1/teacher/questions/${approvedQuestionId}`,
+        headers: { 'x-client-type': 'web', cookie: tACookies },
+        payload: { explanationAz: 'Ortaq məxrəc 6: 4/6 + 1/6 = 5/6.' },
+      });
+      expect(updQ.statusCode).toBe(200);
+      expect(updQ.json().data.version).toBe(2);
+
+      const versionsRes = await db.query<{ cnt: string }>(
+        `SELECT COUNT(*)::text AS cnt FROM question_versions WHERE question_id = $1`,
+        [approvedQuestionId]
+      );
+      expect(Number(versionsRes.rows[0]?.cnt)).toBe(2);
+
+      // Student API returns approved questions WITHOUT answer key or explanation
+      const studentQRes = await p4App.inject({
+        method: 'GET',
+        url: '/api/v1/student/questions?grade=6&subject=mathematics',
+        headers: { cookie: studentCookies },
+      });
+      expect(studentQRes.statusCode).toBe(200);
+      const bodyStr = JSON.stringify(studentQRes.json());
+      expect(bodyStr).not.toContain('answerKeyPayload');
+      expect(bodyStr).not.toContain('correctOptionId');
+      expect(bodyStr).not.toContain('explanationAz');
+      expect(bodyStr).not.toContain('5 * 5'); // rejected draft never appears
+
+      // Server-side answer check verifies right and wrong answers accurately
+      const rightCheck = await p4App.inject({
+        method: 'POST',
+        url: `/api/v1/student/questions/${approvedQuestionId}/check`,
+        headers: { 'x-client-type': 'web', cookie: studentCookies },
+        payload: { submittedOptionId: 'B' },
+      });
+      expect(rightCheck.statusCode).toBe(200);
+      expect(rightCheck.json().data.isCorrect).toBe(true);
+
+      const wrongCheck = await p4App.inject({
+        method: 'POST',
+        url: `/api/v1/student/questions/${approvedQuestionId}/check`,
+        headers: { 'x-client-type': 'web', cookie: studentCookies },
+        payload: { submittedOptionId: 'A' },
+      });
+      expect(wrongCheck.statusCode).toBe(200);
+      expect(wrongCheck.json().data.isCorrect).toBe(false);
+
+      // Clean up Phase 4 test records created by teacherA before afterAll deletes users
+      await db.query(
+        `DELETE FROM question_reviews WHERE reviewer_user_id IN (SELECT user_id FROM users WHERE lower(email) = ANY($1::text[]))`,
+        [[teacherAEmail, teacherBEmail]]
+      );
+      await db.query(`DELETE FROM questions WHERE question_id = $1`, [approvedQuestionId]);
+      await db.query(`DELETE FROM ai_question_drafts WHERE draft_id = ANY($1::uuid[])`, [
+        [validDraftId, invalidDraftId],
+      ]);
+    } finally {
+      await p4App.close();
+    }
   });
 });

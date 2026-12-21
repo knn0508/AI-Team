@@ -1,5 +1,18 @@
 # EduQuest — Changelog
 
+## [0.4.0] — 2026-12-21 (Phase 4: Question Engine & AI Question Generation)
+### Added
+- Migration `005_phase4_question_engine_ai.sql` adding `azerbaijani` subject, `learning_objectives`, `question_versions`, `question_reviews`, extending `ai_question_drafts` & `questions` for 4 question types (`mcq`, `true_false`, `numeric`, `short_answer`), full status lifecycle (`draft`, `pending_review`, `approved`, `rejected`, `archived`), and seeding repeatable initial Azerbaijani & Math topics/objectives plus 8 manually verified sample approved questions.
+- Updated Drizzle schema (`apps/api/src/db/schema.ts`) maintaining 100% SQL parity.
+- Shared question contracts & Zod schemas (`packages/shared/src/questions.ts`), AI error codes (`packages/shared/src/errors.ts`), and deterministic safe math validator (`packages/shared/src/math-validator.ts` — recursive descent parser with NO `eval()`).
+- AI provider abstraction (`apps/api/src/services/ai-provider.ts`) supporting `openai`, `gemini`, `anthropic`, and `none` (fails honestly with `503` when unconfigured; timeout/retry/JSON-Zod validation; zero PII sent).
+- Question engine service (`apps/api/src/services/question-service.ts`) and Fastify API routes for filters, stats, AI draft generation, draft review/edit/approve/reject, immutable versioning, archiving, and student-only approved question delivery with zero answer-key exposure + server-side answer verification.
+- Azerbaijani Teacher UI: `TeacherQuestionBankPage.tsx` (`/teacher/questions`) with KPI stats, filters/search, Draft Review queue, AI Question Generator form, Edit/Reject modals, and separate Student Preview vs Teacher Answer View modals.
+- Comprehensive tests (`packages/shared/src/questions.test.ts`, Phase 4 API & frontend tests — 26/26 passed on live Docker PG16 using mocked AI provider).
+
+### Deferred
+- **Real-time multiplayer** (WebSockets, live lobbies, Team March) explicitly marked deferred to **Phase 6**.
+
 ## [0.3.0] — 2026-12-21 (Phase 3: Teacher & Classroom Management)
 ### Added
 - Migration `004_phase3_teacher_classroom_rooms.sql` updating `game_sessions.status` (`WAITING | STARTING | ACTIVE | PAUSED | FINISHED`), `game_sessions.game_skin` (`tower_defense | speed_race | bazaar | team_campaign`), adding `title`, `paused_at`, `finished_at`, partial unique active PIN index `idx_active_room_pin`, `idx_game_sessions_host_status`, and seeding Azerbaijani Mathematics `curriculum_topics` (Grades 5–11).

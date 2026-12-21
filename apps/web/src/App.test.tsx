@@ -137,5 +137,22 @@ describe('@eduquest/web Phase 2 Auth, Registration, Route Protection & Landing P
 
     renderAtRoute('/teacher/rooms', teacherUser);
     expect(screen.getByText(/Müəllim Studiyası/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Sual Bankı/i })).toBeInTheDocument();
+  });
+
+  it('renders /teacher/questions Question Bank page for authenticated teacher', () => {
+    const teacherUser: AuthUser = {
+      subjectId: '00000000-0000-4000-8000-000000000202',
+      userId: '00000000-0000-4000-8000-000000000202',
+      role: 'teacher',
+      email: 'muellim.demo@eduquest.local',
+      displayName: 'Rəşad Hüseynov',
+    };
+
+    renderAtRoute('/teacher/questions', teacherUser);
+    expect(
+      screen.getByRole('heading', { name: /Sual Bankı və AI Sual Studiyası/i })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /AI ilə sual yarat/i })).toBeInTheDocument();
   });
 });

@@ -17,6 +17,7 @@ import {
   StudentWorkspaceLayout,
 } from './pages/StudentPages';
 import { TeacherClassDetailPage } from './pages/TeacherClassDetailPage';
+import { TeacherQuestionBankPage } from './pages/TeacherQuestionBankPage';
 import {
   TeacherClassesPage,
   TeacherDashboardPage,
@@ -56,6 +57,7 @@ export function AppRoutes() {
         <Route path="dashboard" element={<TeacherDashboardPage />} />
         <Route path="classes" element={<TeacherClassesPage />} />
         <Route path="classes/:classId" element={<TeacherClassDetailPage />} />
+        <Route path="questions" element={<TeacherQuestionBankPage />} />
         <Route path="rooms" element={<TeacherRoomsPage />} />
         <Route path="rooms/:roomId" element={<TeacherRoomDetailPage />} />
       </Route>

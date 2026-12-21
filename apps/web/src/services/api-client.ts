@@ -10,22 +10,30 @@ import {
   type CreateRoomInput,
   type CurriculumTopicDto,
   type EnrolledStudentProfileDto,
+  type GenerateQuestionsInput,
   type HealthStatusDto,
   type InvitationValidationResult,
   type LoginInput,
   type ParentChildSummary,
   type ParentInvitationSummary,
+  type QuestionBankStatsDto,
+  type QuestionDraftDto,
+  type QuestionFilterMetadataDto,
   type RegisterParentInput,
   type RegisterStudentInput,
   type RegisterTeacherInput,
   type RoomStatus,
+  type StudentPublicQuestionDto,
   type StudentSelfProfile,
   type TeacherClassDetailDto,
   type TeacherClassSummary,
   type TeacherDashboardOverviewDto,
+  type TeacherQuestionDto,
   type TeacherRoomDetailDto,
   type TeacherRoomSummaryDto,
   type UpdateClassInput,
+  type UpdateDraftInput,
+  type UpdateQuestionInput,
 } from '@eduquest/shared';
 
 const API_BASE_URL =
@@ -248,5 +256,80 @@ export const eduquestApi = {
       method: 'POST',
       body: { classCode },
     });
+  },
+
+  // Phase 4: Question Engine, Curriculum Bank & AI Question Generation
+  getQuestionFilters(signal?: AbortSignal): Promise<QuestionFilterMetadataDto> {
+    return apiRequest<QuestionFilterMetadataDto>('/questions/filters', { signal });
+  },
+  getQuestionBankStats(signal?: AbortSignal): Promise<QuestionBankStatsDto> {
+    return apiRequest<QuestionBankStatsDto>('/teacher/questions/stats', { signal });
+  },
+  listTeacherQuestions(
+    params: Record<string, string | number | undefined> = {},
+    signal?: AbortSignal
+  ): Promise<{ items: TeacherQuestionDto[]; total: number; page: number; limit: number }> {
+    const sp = new URLSearchParams();
+    for (const [k, v] of Object.entries(params)) {
+      if (v !== undefined && v !== '') sp.set(k, String(v));
+    }
+    const qs = sp.toString();
+    return apiRequest(`/teacher/questions${qs ? `?${qs}` : ''}`, { signal });
+  },
+  generateQuestionDrafts(input: GenerateQuestionsInput): Promise<QuestionDraftDto[]> {
+    return apiRequest<QuestionDraftDto[]>('/teacher/questions/generate', {
+      method: 'POST',
+      body: input,
+    });
+  },
+  listTeacherDrafts(status?: string, signal?: AbortSignal): Promise<QuestionDraftDto[]> {
+    const qs = status ? `?status=${encodeURIComponent(status)}` : '';
+    return apiRequest<QuestionDraftDto[]>(`/teacher/questions/drafts${qs}`, { signal });
+  },
+  updateTeacherDraft(draftId: string, input: UpdateDraftInput): Promise<QuestionDraftDto> {
+    return apiRequest<QuestionDraftDto>(`/teacher/questions/drafts/${draftId}`, {
+      method: 'PATCH',
+      body: input,
+    });
+  },
+  approveTeacherDraft(
+    draftId: string,
+    visibilityScope: 'teacher_private' | 'school_shared' | 'global_verified' = 'teacher_private'
+  ): Promise<TeacherQuestionDto> {
+    return apiRequest<TeacherQuestionDto>(`/teacher/questions/drafts/${draftId}/approve`, {
+      method: 'POST',
+      body: { visibilityScope },
+    });
+  },
+  rejectTeacherDraft(draftId: string, reason: string): Promise<QuestionDraftDto> {
+    return apiRequest<QuestionDraftDto>(`/teacher/questions/drafts/${draftId}/reject`, {
+      method: 'POST',
+      body: { reason },
+    });
+  },
+  updateApprovedQuestion(
+    questionId: string,
+    input: UpdateQuestionInput
+  ): Promise<TeacherQuestionDto> {
+    return apiRequest<TeacherQuestionDto>(`/teacher/questions/${questionId}`, {
+      method: 'PATCH',
+      body: input,
+    });
+  },
+  archiveQuestion(questionId: string): Promise<{ archived: boolean }> {
+    return apiRequest<{ archived: boolean }>(`/teacher/questions/${questionId}/archive`, {
+      method: 'POST',
+    });
+  },
+  listStudentQuestions(
+    params: Record<string, string | number | undefined> = {},
+    signal?: AbortSignal
+  ): Promise<{ items: StudentPublicQuestionDto[]; total: number; page: number; limit: number }> {
+    const sp = new URLSearchParams();
+    for (const [k, v] of Object.entries(params)) {
+      if (v !== undefined && v !== '') sp.set(k, String(v));
+    }
+    const qs = sp.toString();
+    return apiRequest(`/student/questions${qs ? `?${qs}` : ''}`, { signal });
   },
 };

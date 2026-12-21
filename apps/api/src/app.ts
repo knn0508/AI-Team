@@ -1,14 +1,21 @@
 import {
+  approveDraftSchema,
+  checkAnswerSchema,
   createClassSchema,
   createParentInvitationSchema,
   createRoomSchema,
+  generateQuestionsSchema,
   loginSchema,
+  questionFilterQuerySchema,
   registerParentSchema,
   registerStudentSchema,
   registerTeacherSchema,
+  rejectDraftSchema,
   studentEnrollClassSchema,
   transitionRoomStatusSchema,
   updateClassSchema,
+  updateDraftSchema,
+  updateQuestionSchema,
   validateInvitationCodeSchema,
   type ApiSuccessResponse,
   type AuthUser,
@@ -66,15 +73,36 @@ import {
   transitionTeacherRoomStatus,
   updateTeacherClass,
 } from './services/teacher-service.js';
+import type { AiQuestionProvider } from './services/ai-provider.js';
+import {
+  approveTeacherDraft,
+  archiveQuestion,
+  checkStudentAnswer,
+  generateQuestionDrafts,
+  getQuestionBankStats,
+  getQuestionFilterMetadata,
+  getTeacherDraftById,
+  listStudentQuestions,
+  listTeacherDrafts,
+  listTeacherQuestions,
+  rejectTeacherDraft,
+  updateApprovedQuestion,
+  updateTeacherDraft,
+} from './services/question-service.js';
 
 export interface BuildAppOptions {
   env: LoadedAppEnv;
   db: DbAdapter;
+  aiProviderOverride?: AiQuestionProvider;
 }
 
 const uuidParamSchema = z.string().uuid('Düzgün identifikator göstərilməyib.');
 
-export async function buildApp({ env, db }: BuildAppOptions): Promise<FastifyInstance> {
+export async function buildApp({
+  env,
+  db,
+  aiProviderOverride,
+}: BuildAppOptions): Promise<FastifyInstance> {
   const isProd = env.NODE_ENV === 'production';
 
   const app = Fastify({
@@ -572,6 +600,200 @@ export async function buildApp({ env, db }: BuildAppOptions): Promise<FastifyIns
       const parsed = studentEnrollClassSchema.parse(request.body);
       const profile = await enrollExistingStudentByClassCode(db, env, actor.sub, parsed.classCode);
       return { ok: true, data: profile };
+    }
+  );
+
+  // ---------------------------------------------------------------------------
+  // 6. Phase 4: Question Engine, Curriculum Bank & AI Question Generation
+  //    (Multiplayer remains deferred to Phase 6)
+  // ---------------------------------------------------------------------------
+  app.get(
+    '/api/v1/questions/filters',
+    { preHandler: requireAuth(env.JWT_SECRET, db) },
+    async () => {
+      const metadata = await getQuestionFilterMetadata(db);
+      return { ok: true, data: metadata };
+    }
+  );
+
+  app.get(
+    '/api/v1/teacher/questions/stats',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['teacher', 'admin']) },
+    async (request) => {
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const stats = await getQuestionBankStats(db, actor.sub, actor.role === 'admin');
+      return { ok: true, data: stats };
+    }
+  );
+
+  app.post(
+    '/api/v1/teacher/questions/generate',
+    {
+      preHandler: requireRoles(env.JWT_SECRET, db, ['teacher', 'admin']),
+      config: {
+        rateLimit: { max: env.NODE_ENV === 'test' ? 100 : 10, timeWindow: '15 minutes' },
+      },
+    },
+    async (request, reply) => {
+      assertCsrfHeaders(request, env.CORS_ORIGINS);
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const parsed = generateQuestionsSchema.parse(request.body);
+      const drafts = await generateQuestionDrafts(db, env, actor.sub, parsed, aiProviderOverride);
+      return reply.status(201).send({ ok: true, data: drafts });
+    }
+  );
+
+  app.get(
+    '/api/v1/teacher/questions/drafts',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['teacher', 'admin']) },
+    async (request) => {
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const { status } = z.object({ status: z.string().max(32).optional() }).parse(request.query);
+      const drafts = await listTeacherDrafts(db, actor.sub, actor.role === 'admin', status);
+      return { ok: true, data: drafts };
+    }
+  );
+
+  app.get(
+    '/api/v1/teacher/questions/drafts/:draftId',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['teacher', 'admin']) },
+    async (request) => {
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const { draftId } = z.object({ draftId: uuidParamSchema }).parse(request.params);
+      const draft = await getTeacherDraftById(db, actor.sub, actor.role === 'admin', draftId);
+      return { ok: true, data: draft };
+    }
+  );
+
+  app.patch(
+    '/api/v1/teacher/questions/drafts/:draftId',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['teacher', 'admin']) },
+    async (request) => {
+      assertCsrfHeaders(request, env.CORS_ORIGINS);
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const { draftId } = z.object({ draftId: uuidParamSchema }).parse(request.params);
+      const parsed = updateDraftSchema.parse(request.body);
+      const updated = await updateTeacherDraft(
+        db,
+        actor.sub,
+        actor.role === 'admin',
+        draftId,
+        parsed
+      );
+      return { ok: true, data: updated };
+    }
+  );
+
+  app.post(
+    '/api/v1/teacher/questions/drafts/:draftId/approve',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['teacher', 'admin']) },
+    async (request) => {
+      assertCsrfHeaders(request, env.CORS_ORIGINS);
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const { draftId } = z.object({ draftId: uuidParamSchema }).parse(request.params);
+      const parsed = approveDraftSchema.parse(request.body ?? {});
+      const approved = await approveTeacherDraft(
+        db,
+        actor.sub,
+        actor.role === 'admin',
+        draftId,
+        parsed
+      );
+      return { ok: true, data: approved };
+    }
+  );
+
+  app.post(
+    '/api/v1/teacher/questions/drafts/:draftId/reject',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['teacher', 'admin']) },
+    async (request) => {
+      assertCsrfHeaders(request, env.CORS_ORIGINS);
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const { draftId } = z.object({ draftId: uuidParamSchema }).parse(request.params);
+      const { reason } = rejectDraftSchema.parse(request.body);
+      const rejected = await rejectTeacherDraft(
+        db,
+        actor.sub,
+        actor.role === 'admin',
+        draftId,
+        reason
+      );
+      return { ok: true, data: rejected };
+    }
+  );
+
+  app.get(
+    '/api/v1/teacher/questions',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['teacher', 'admin']) },
+    async (request) => {
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const query = questionFilterQuerySchema.parse(request.query);
+      const result = await listTeacherQuestions(db, actor.sub, actor.role === 'admin', query);
+      return { ok: true, data: result };
+    }
+  );
+
+  app.patch(
+    '/api/v1/teacher/questions/:questionId',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['teacher', 'admin']) },
+    async (request) => {
+      assertCsrfHeaders(request, env.CORS_ORIGINS);
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const { questionId } = z.object({ questionId: uuidParamSchema }).parse(request.params);
+      const parsed = updateQuestionSchema.parse(request.body);
+      const updated = await updateApprovedQuestion(
+        db,
+        actor.sub,
+        actor.role === 'admin',
+        questionId,
+        parsed
+      );
+      return { ok: true, data: updated };
+    }
+  );
+
+  app.post(
+    '/api/v1/teacher/questions/:questionId/archive',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['teacher', 'admin']) },
+    async (request) => {
+      assertCsrfHeaders(request, env.CORS_ORIGINS);
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const { questionId } = z.object({ questionId: uuidParamSchema }).parse(request.params);
+      await archiveQuestion(db, actor.sub, actor.role === 'admin', questionId);
+      return { ok: true, data: { archived: true } };
+    }
+  );
+
+  // Student-facing approved question delivery (NEVER returns answer keys)
+  app.get(
+    '/api/v1/student/questions',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['student']) },
+    async (request) => {
+      const query = questionFilterQuerySchema.parse(request.query);
+      const result = await listStudentQuestions(db, query);
+      return { ok: true, data: result };
+    }
+  );
+
+  app.post(
+    '/api/v1/student/questions/:questionId/check',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['student']) },
+    async (request) => {
+      assertCsrfHeaders(request, env.CORS_ORIGINS);
+      const { questionId } = z.object({ questionId: uuidParamSchema }).parse(request.params);
+      const parsed = checkAnswerSchema.parse(request.body);
+      const result = await checkStudentAnswer(db, questionId, parsed);
+      return { ok: true, data: result };
     }
   );
 

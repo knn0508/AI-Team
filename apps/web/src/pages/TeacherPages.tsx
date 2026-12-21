@@ -48,6 +48,11 @@ const TEACHER_NAV_ITEMS: SidebarNavItem[] = [
     icon: <Users className="h-4 w-4" />,
   },
   {
+    to: '/teacher/questions',
+    labelAz: 'Sual Bankı',
+    icon: <BookOpen className="h-4 w-4" />,
+  },
+  {
     to: '/teacher/rooms',
     labelAz: 'Oyun Otaqları',
     icon: <Radio className="h-4 w-4" />,
