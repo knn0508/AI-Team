@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "defaults": {
+    "transition": { "effect": "push", "effect_options": { "direction": "right" }, "duration": 0.55 },
+    "animation": { "trigger": "after-previous", "duration": 0.5, "stagger": 0.12 }
+  },
+  "slides": {
+    "01_cover": {
+      "groups": {
+        "eyebrow": { "effect": "entrance_fade", "order": 1, "duration": 0.4 },
+        "cover-title": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 2, "duration": 0.7 },
+        "tagline": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 3, "duration": 0.6 },
+        "pitch-line": { "effect": "entrance_fade", "order": 4, "duration": 0.6 },
+        "keys-row-1": { "effect": "entrance_zoom", "order": 5, "duration": 0.45 },
+        "keys-row-2": { "effect": "entrance_zoom", "order": 6, "trigger": "with-previous", "delay": 0.15, "duration": 0.45 },
+        "keys-row-3": { "effect": "entrance_zoom", "order": 7, "trigger": "with-previous", "delay": 0.3, "duration": 0.45 },
+        "team-line": { "effect": "entrance_fade", "order": 8, "duration": 0.5 }
+      }
+    },
+    "02_problem": {
+      "groups": {
+        "title": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 1, "duration": 0.5 },
+        "bug-1": { "effect": "entrance_rise_up", "order": 2, "duration": 0.55 },
+        "bug-2": { "effect": "entrance_rise_up", "order": 3, "duration": 0.55 },
+        "bug-3": { "effect": "entrance_rise_up", "order": 4, "duration": 0.55 }
+      }
+    },
+    "03_solution": {
+      "groups": {
+        "title": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 1, "duration": 0.5 },
+        "lead": { "effect": "entrance_fade", "order": 2, "duration": 0.5 },
+        "card-teachers": { "effect": "entrance_rise_up", "order": 3, "duration": 0.55 },
+        "card-students": { "effect": "entrance_rise_up", "order": 4, "duration": 0.55 },
+        "card-schools": { "effect": "entrance_rise_up", "order": 5, "duration": 0.55 }
+      }
+    },
+    "04_round": {
+      "groups": {
+        "title": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 1, "duration": 0.5 },
+        "step-1": { "effect": "entrance_rise_up", "order": 2, "duration": 0.5 },
+        "p04-chev-1": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 3, "duration": 0.3 },
+        "step-2": { "effect": "entrance_rise_up", "order": 4, "duration": 0.5 },
+        "p04-chev-2": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 5, "duration": 0.3 },
+        "step-3-boss": {
+          "effects": [
+            { "effect": "entrance_rise_up", "order": 6, "duration": 0.5 },
+            { "effect": "emphasis_grow_shrink", "effect_options": { "size": 106 }, "order": 7, "duration": 0.45 }
+          ]
+        },
+        "p04-chev-3": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 8, "duration": 0.3 },
+        "step-4": { "effect": "entrance_rise_up", "order": 9, "duration": 0.5 }
+      }
+    },
+    "05_market": {
+      "groups": {
+        "title": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 1, "duration": 0.5 },
+        "role-entry": { "effect": "entrance_fly", "effect_options": { "direction": "right" }, "order": 2, "duration": 0.5 },
+        "role-buyer": { "effect": "entrance_fly", "effect_options": { "direction": "right" }, "order": 3, "duration": 0.5 },
+        "role-player": { "effect": "entrance_fly", "effect_options": { "direction": "right" }, "order": 4, "duration": 0.5 },
+        "stat-students": { "effect": "entrance_zoom", "order": 5, "duration": 0.55 },
+        "stat-teachers": { "effect": "entrance_zoom", "order": 6, "duration": 0.55 }
+      }
+    },
+    "06_lane": {
+      "groups": {
+        "title": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 1, "duration": 0.5 },
+        "player-1": { "effect": "entrance_rise_up", "order": 2, "duration": 0.55 },
+        "player-2": { "effect": "entrance_rise_up", "order": 3, "duration": 0.55 },
+        "our-position": {
+          "effects": [
+            { "effect": "entrance_rise_up", "order": 4, "duration": 0.6 },
+            { "effect": "emphasis_grow_shrink", "effect_options": { "size": 103 }, "order": 5, "duration": 0.45 }
+          ]
+        },
+        "footnote": { "effect": "entrance_fade", "order": 6, "duration": 0.5 }
+      }
+    },
+    "07_business": {
+      "groups": {
+        "title": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 1, "duration": 0.5 },
+        "plan-free": { "effect": "entrance_rise_up", "order": 2, "duration": 0.55 },
+        "arrow-up": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 3, "duration": 0.35 },
+        "plan-paid": { "effect": "entrance_rise_up", "order": 4, "duration": 0.55 },
+        "growth-line": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 5, "duration": 0.55 },
+        "viable-panel": { "effect": "entrance_fly", "effect_options": { "direction": "left" }, "order": 6, "duration": 0.6 }
+      }
+    },
+    "08_levels": {
+      "groups": {
+        "title": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 1, "duration": 0.5 },
+        "level-1": { "effect": "entrance_rise_up", "order": 2, "duration": 0.5 },
+        "p08-chev-1": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 3, "duration": 0.3 },
+        "level-2": { "effect": "entrance_rise_up", "order": 4, "duration": 0.5 },
+        "p08-chev-2": { "effect": "entrance_wipe", "effect_options": { "direction": "right" }, "order": 5, "duration": 0.3 },
+        "level-3": { "effect": "entrance_rise_up", "order": 6, "duration": 0.5 },
+        "risk-1": { "effect": "entrance_fade", "order": 7, "duration": 0.5 },
+        "risk-2": { "effect": "entrance_fade", "order": 8, "trigger": "with-previous", "delay": 0.15, "duration": 0.5 },
+        "risk-3": { "effect": "entrance_fade", "order": 9, "trigger": "with-previous", "delay": 0.3, "duration": 0.5 }
+      }
+    }
+  }
+}

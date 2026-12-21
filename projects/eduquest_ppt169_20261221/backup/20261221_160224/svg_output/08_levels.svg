@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en" data-pptx-page-role="ending" font-family="Segoe UI">
+<defs>
+<radialGradient id="glow" cx="0.5" cy="0.4" r="0.65">
+<stop offset="0%" stop-color="#2F4599" stop-opacity="0.45"/>
+<stop offset="100%" stop-color="#14204A" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#14204A"/>
+<rect id="glow-field" data-pptx-role="decoration" x="0" y="0" width="1280" height="720" fill="url(#glow)"/>
+<path id="grid" data-pptx-role="decoration" fill="none" stroke="#1F2F66" stroke-width="1" d="M0 40H1280M0 80H1280M0 120H1280M0 160H1280M0 200H1280M0 240H1280M0 280H1280M0 320H1280M0 360H1280M0 400H1280M0 440H1280M0 480H1280M0 520H1280M0 560H1280M0 600H1280M0 640H1280M0 680H1280M40 0V720M80 0V720M120 0V720M160 0V720M200 0V720M240 0V720M280 0V720M320 0V720M360 0V720M400 0V720M440 0V720M480 0V720M520 0V720M560 0V720M600 0V720M640 0V720M680 0V720M720 0V720M760 0V720M800 0V720M840 0V720M880 0V720M920 0V720M960 0V720M1000 0V720M1040 0V720M1080 0V720M1120 0V720M1160 0V720M1200 0V720M1240 0V720"/>
+<g id="header-hud" data-pptx-bounds="40 24 1200 26" font-family="Consolas" font-size="14" font-weight="bold">
+<text x="48" y="42" fill="#FFE15A" letter-spacing="1">LVL 08</text>
+<text x="140" y="42" fill="#D5DBEE" font-weight="normal" letter-spacing="1">ROADMAP</text>
+<rect x="440" y="30" width="60" height="10" rx="5" fill="#FFFFFF"/>
+<rect x="508" y="30" width="60" height="10" rx="5" fill="#FFFFFF"/>
+<rect x="576" y="30" width="60" height="10" rx="5" fill="#FFFFFF"/>
+<rect x="644" y="30" width="60" height="10" rx="5" fill="#FFFFFF"/>
+<rect x="712" y="30" width="60" height="10" rx="5" fill="#FFFFFF"/>
+<rect x="780" y="30" width="60" height="10" rx="5" fill="#FFFFFF"/>
+<rect x="848" y="30" width="60" height="10" rx="5" fill="#FFFFFF"/>
+<rect x="916" y="30" width="60" height="10" rx="5" fill="#FFE15A"/>
+<text x="1232" y="42" fill="#FFFFFF" text-anchor="end" letter-spacing="1">STARTUP NAME</text>
+</g>
+<g id="title" data-pptx-bounds="40 66 700 72">
+<rect x="175" y="72" width="149" height="62" fill="#FFE15A"/>
+<text x="48" y="118" font-size="52" font-weight="bold" fill="#FFFFFF">Next <tspan fill="#14204A">levels</tspan></text>
+</g>
+<g id="level-1" data-pptx-bounds="48 180 368 250">
+<rect x="48" y="180" width="368" height="250" rx="16" fill="#FFE15A"/>
+<text x="72" y="220" font-family="Consolas" font-size="16" font-weight="bold" letter-spacing="1" fill="#14204A">LEVEL 1 · BUILD</text>
+<text x="72" y="270" font-size="20" fill="#14204A">AI question generator, one game<tspan x="72" dy="31">mode, parent/class-code</tspan><tspan x="72" dy="31">sign-up, basic teacher</tspan><tspan x="72" dy="31">dashboard. One subject in</tspan><tspan x="72" dy="31">one grade.</tspan></text>
+</g>
+<g id="level-2" data-pptx-bounds="456 180 368 250">
+<rect x="456" y="180" width="368" height="250" rx="16" fill="#1B2B5C" stroke="#E4E7F1" stroke-width="3"/>
+<text x="480" y="220" font-family="Consolas" font-size="16" font-weight="bold" letter-spacing="1" fill="#FFE15A">LEVEL 2 · PILOT</text>
+<text x="480" y="270" font-size="20" fill="#FFFFFF">Free pilot in 2–3 schools.<tspan x="480" dy="31">Feedback from 5 teachers.</tspan><tspan x="480" dy="31">Learning measured with</tspan><tspan x="480" dy="31">pre/post tests.</tspan></text>
+</g>
+<g id="level-3" data-pptx-bounds="864 180 368 250">
+<rect x="864" y="180" width="368" height="250" rx="16" fill="#1B2B5C" stroke="#E4E7F1" stroke-width="3"/>
+<text x="888" y="220" font-family="Consolas" font-size="16" font-weight="bold" letter-spacing="1" fill="#FFE15A">LEVEL 3 · GROW</text>
+<text x="888" y="270" font-size="20" fill="#FFFFFF">More subjects and grades, paid<tspan x="888" dy="31">school plans, parent reports,</tspan><tspan x="888" dy="31">roadmaps.</tspan></text>
+</g>
+<g id="p08-chev-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="chevron" data-pptx-frame="426 287 20 36" fill="#FFE15A" stroke="none">
+<path d="M 426 287 L 436 287 L 446 305 L 436 323 L 426 323 L 436 305 Z"/>
+</g>
+<g id="p08-chev-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="chevron" data-pptx-frame="834 287 20 36" fill="#FFE15A" stroke="none">
+<path d="M 834 287 L 844 287 L 854 305 L 844 323 L 834 323 L 844 305 Z"/>
+</g>
+<g id="risk-1" data-pptx-bounds="48 462 368 190">
+<path d="M48 470H416" stroke="#E4E7F1" stroke-width="3"/>
+<text x="48" y="508" font-family="Consolas" font-size="16" font-weight="bold" letter-spacing="1" fill="#FF5A3C">⚠<tspan> RISK</tspan></text>
+<text x="48" y="548" font-size="20" font-weight="bold" fill="#FFFFFF">Mixed evidence on gamification</text>
+<text x="48" y="584" font-size="18" fill="#A9B4DA">Pre/post tests in the pilot</text>
+</g>
+<g id="risk-2" data-pptx-bounds="456 462 368 190">
+<path d="M456 470H824" stroke="#E4E7F1" stroke-width="3"/>
+<text x="456" y="508" font-family="Consolas" font-size="16" font-weight="bold" letter-spacing="1" fill="#FF5A3C">⚠<tspan> RISK</tspan></text>
+<text x="456" y="548" font-size="20" font-weight="bold" fill="#FFFFFF">Child data privacy</text>
+<text x="456" y="584" font-size="18" fill="#A9B4DA">Parent-code sign-up, minimum data,<tspan x="456" dy="28">anonymized before AI, local</tspan><tspan x="456" dy="28">personal-data rules</tspan></text>
+</g>
+<g id="risk-3" data-pptx-bounds="864 462 368 190">
+<path d="M864 470H1232" stroke="#E4E7F1" stroke-width="3"/>
+<text x="864" y="508" font-family="Consolas" font-size="16" font-weight="bold" letter-spacing="1" fill="#FF5A3C">⚠<tspan> RISK</tspan></text>
+<text x="864" y="548" font-size="20" font-weight="bold" fill="#FFFFFF">Overlap with the state platform</text>
+<text x="864" y="584" font-size="18" fill="#A9B4DA">Stay niche, integration-ready</text>
+</g>
+</svg>

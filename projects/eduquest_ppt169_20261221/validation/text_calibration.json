@@ -1,0 +1,46 @@
+{
+  "roles": {
+    "body": {
+      "family": "Segoe UI",
+      "size": 19.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 5.0,
+      "latin_chars_per_100px": 11.3,
+      "caps_chars_per_100px": 9.5,
+      "digits_chars_per_100px": 9.2,
+      "citation_chars_per_100px": 10.8,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "title": {
+      "family": "Segoe UI",
+      "size": 44.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.1,
+      "latin_chars_per_100px": 4.8,
+      "caps_chars_per_100px": 4.1,
+      "digits_chars_per_100px": 4.0,
+      "citation_chars_per_100px": 4.6,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "label": {
+      "family": "Consolas",
+      "size": 14.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 6.7,
+      "latin_chars_per_100px": 12.1,
+      "caps_chars_per_100px": 11.6,
+      "digits_chars_per_100px": 12.3,
+      "citation_chars_per_100px": 12.1,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    }
+  },
+  "script_samples": {},
+  "source": "--role",
+  "generated_at": "2026-12-21T11:54:32Z",
+  "notes": [
+    "every role is measured at normal weight; recalibrate a role realized as bold deck-wide with --role NAME:FAMILY:SIZE:bold: bold widens Latin and digits about 7%, while the bundled advance table gives CJK one width for both weights"
+  ]
+}

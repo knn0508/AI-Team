@@ -1,0 +1,265 @@
+{
+  "schema": "pptx_intake_index.v1",
+  "deck_count": 1,
+  "decks": [
+    {
+      "schema": "pptx_intake_profile.v1",
+      "stem": "EduQuest Pitch Deck updated",
+      "source_pptx": "C:\\Users\\Kanan\\Downloads\\AI Team\\projects\\eduquest_ppt169_20261221\\sources\\EduQuest Pitch Deck updated.pptx",
+      "slide_count": 8,
+      "usage_contract": {
+        "standard_generation": "Use identity and slide-library fields as source facts and recommendation candidates only; do not preserve original page count, order, or coordinates unless the user selected the beautify profile.",
+        "beautify": "Promote source text, page order, page count, colors, fonts, and font sizes into locked constraints after user confirmation."
+      },
+      "artifacts": {
+        "identity": "EduQuest Pitch Deck updated.identity.json",
+        "slide_library": "EduQuest Pitch Deck updated.slide_library.json"
+      },
+      "canvas": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "aspect": 1.7778
+      },
+      "identity": {
+        "theme_palette": {
+          "background": "#FFFFFF",
+          "background_alt": "#EEECE1",
+          "text": "#000000",
+          "text_alt": "#1F497D",
+          "hyperlink": "#0000FF",
+          "accent1": "#4F81BD",
+          "accent2": "#C0504D",
+          "accent3": "#9BBB59",
+          "accent4": "#8064A2",
+          "accent5": "#4BACC6",
+          "accent6": "#F79646",
+          "primary": "#4F81BD"
+        },
+        "theme_fonts": {
+          "title": {
+            "latin": "Calibri",
+            "scripts": {
+              "Jpan": "ＭＳ Ｐゴシック",
+              "Hang": "맑은 고딕",
+              "Hans": "宋体",
+              "Hant": "新細明體"
+            }
+          },
+          "body": {
+            "latin": "Calibri",
+            "scripts": {
+              "Jpan": "ＭＳ Ｐゴシック",
+              "Hang": "맑은 고딕",
+              "Hans": "宋体",
+              "Hant": "新細明體"
+            }
+          }
+        },
+        "theme_sizes": {
+          "title": 44.0,
+          "body": 32.0,
+          "body_levels": [
+            32.0,
+            28.0,
+            24.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0
+          ]
+        },
+        "observed_colors": [
+          {
+            "value": "#E4E7F1",
+            "count": 320
+          },
+          {
+            "value": "#14204A",
+            "count": 221
+          },
+          {
+            "value": "#1B2B5C",
+            "count": 192
+          },
+          {
+            "value": "#FFFFFF",
+            "count": 125
+          },
+          {
+            "value": "#FFE15A",
+            "count": 31
+          },
+          {
+            "value": "#D5DBEE",
+            "count": 25
+          },
+          {
+            "value": "#FCFCF8",
+            "count": 22
+          },
+          {
+            "value": "#FF5A3C",
+            "count": 22
+          }
+        ],
+        "observed_fonts": {
+          "latin": [
+            {
+              "value": "IBM Plex Sans",
+              "count": 81
+            },
+            {
+              "value": "Space Mono Bold",
+              "count": 63
+            },
+            {
+              "value": "IBM Plex Sans Bold",
+              "count": 42
+            },
+            {
+              "value": "Space Mono",
+              "count": 12
+            }
+          ],
+          "ea": [
+            {
+              "value": "IBM Plex Sans",
+              "count": 81
+            },
+            {
+              "value": "Space Mono Bold",
+              "count": 63
+            },
+            {
+              "value": "IBM Plex Sans Bold",
+              "count": 42
+            },
+            {
+              "value": "Space Mono",
+              "count": 12
+            }
+          ]
+        },
+        "observed_sizes_pt": [
+          {
+            "value": 21.0,
+            "count": 57,
+            "chars": 1577
+          },
+          {
+            "value": 19.5,
+            "count": 19,
+            "chars": 442
+          },
+          {
+            "value": 15.0,
+            "count": 25,
+            "chars": 255
+          },
+          {
+            "value": 27.0,
+            "count": 11,
+            "chars": 252
+          },
+          {
+            "value": 20.25,
+            "count": 5,
+            "chars": 227
+          },
+          {
+            "value": 18.0,
+            "count": 9,
+            "chars": 155
+          },
+          {
+            "value": 16.5,
+            "count": 13,
+            "chars": 108
+          },
+          {
+            "value": 14.25,
+            "count": 18,
+            "chars": 105
+          }
+        ],
+        "layout_sizes_pt": []
+      },
+      "structure": {
+        "canvas_px": {
+          "width": 1920,
+          "height": 1080
+        },
+        "page_types": [
+          {
+            "slide_index": 1,
+            "page_type": "cover_candidate",
+            "slot_count": 37,
+            "diagram_count": 0
+          },
+          {
+            "slide_index": 2,
+            "page_type": "content_candidate",
+            "slot_count": 31,
+            "diagram_count": 0
+          },
+          {
+            "slide_index": 3,
+            "page_type": "content_candidate",
+            "slot_count": 32,
+            "diagram_count": 0
+          },
+          {
+            "slide_index": 4,
+            "page_type": "content_candidate",
+            "slot_count": 33,
+            "diagram_count": 0
+          },
+          {
+            "slide_index": 5,
+            "page_type": "content_candidate",
+            "slot_count": 39,
+            "diagram_count": 0
+          },
+          {
+            "slide_index": 6,
+            "page_type": "toc_candidate",
+            "slot_count": 32,
+            "diagram_count": 0
+          },
+          {
+            "slide_index": 7,
+            "page_type": "content_candidate",
+            "slot_count": 33,
+            "diagram_count": 0
+          },
+          {
+            "slide_index": 8,
+            "page_type": "ending_candidate",
+            "slot_count": 34,
+            "diagram_count": 0
+          }
+        ]
+      },
+      "tables": {
+        "table_count": 0,
+        "tables": []
+      },
+      "charts": {
+        "chart_count": 0,
+        "series_count": 0,
+        "multi_plot_chart_count": 0,
+        "charts": []
+      },
+      "diagrams": {
+        "diagram_count": 0,
+        "text_item_count": 0,
+        "unreadable_count": 0,
+        "warning_count": 0,
+        "slides_with_diagrams": [],
+        "diagrams": []
+      }
+    }
+  ]
+}

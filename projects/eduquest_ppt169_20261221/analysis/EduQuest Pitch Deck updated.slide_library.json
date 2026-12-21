@@ -1,0 +1,4427 @@
+{
+  "schema": "pptx_intake_slide_library.v1",
+  "source_pptx": "C:\\Users\\Kanan\\Downloads\\AI Team\\projects\\eduquest_ppt169_20261221\\sources\\EduQuest Pitch Deck updated.pptx",
+  "slide_count": 8,
+  "canvas_px": {
+    "width": 1920,
+    "height": 1080
+  },
+  "slides": [
+    {
+      "slide_index": 1,
+      "page_type": "cover_candidate",
+      "text_summary": "EduQuest\nLVL 01\n▶\nAI-powered gamified review for Azerbaijani schools\nGive teachers curriculum-aligned review without writing it from scratch, give\nstudents a reason to practise, and show who needs help before the exam.\nTEAM: NAME SURNAME · NAME SURNAME · NAME SURNAME\nGRADES 5–11 · AZERBAIJAN\nMISSION\nA\nD\nC\nB\n?\nA\nAI COACH\nC\nB\nD",
+      "slots": [
+        {
+          "slot_id": "s01_sh1048649",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 368,
+            "y": 514,
+            "width": 367,
+            "height": 65
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048651",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 494,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048653",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 637,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048655",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 781,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048657",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 925,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048659",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1069,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048661",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1212,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048663",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1356,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048665",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1500,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048667",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 368,
+            "y": 514,
+            "width": 368,
+            "height": 65
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048669",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1436,
+            "y": 299,
+            "width": 107,
+            "height": 110
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048671",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1564,
+            "y": 299,
+            "width": 107,
+            "height": 110
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048673",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1692,
+            "y": 299,
+            "width": 107,
+            "height": 110
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048675",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1436,
+            "y": 427,
+            "width": 107,
+            "height": 110
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048677",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1564,
+            "y": 427,
+            "width": 107,
+            "height": 110
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048679",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1692,
+            "y": 427,
+            "width": 107,
+            "height": 110
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048681",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1436,
+            "y": 555,
+            "width": 107,
+            "height": 110
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048683",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1564,
+            "y": 555,
+            "width": 107,
+            "height": 110
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048685",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1692,
+            "y": 555,
+            "width": 107,
+            "height": 110
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s01_sh1048686",
+          "role": "label_candidate",
+          "text": "EduQuest",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 90,
+            "y": 266,
+            "width": 1193,
+            "height": 225
+          },
+          "text_metrics": {
+            "font_size_px": 180.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048687",
+          "role": "title_candidate",
+          "text": "LVL 01",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 51,
+            "width": 173,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048688",
+          "role": "label_candidate",
+          "text": "▶",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 254,
+            "width": 109,
+            "height": 32
+          },
+          "text_metrics": {
+            "font_size_px": 26.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048689",
+          "role": "label_candidate",
+          "text": "AI-powered gamified review for Azerbaijani schools",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 514,
+            "width": 1240,
+            "height": 61
+          },
+          "text_metrics": {
+            "font_size_px": 48.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048690",
+          "role": "body_candidate",
+          "text": "Give teachers curriculum-aligned review without writing it from scratch, give\nstudents a reason to practise, and show who needs help before the exam.",
+          "paragraph_count": 2,
+          "geometry": {
+            "x": 96,
+            "y": 716,
+            "width": 1014,
+            "height": 75
+          },
+          "text_metrics": {
+            "font_size_px": 27.0,
+            "paragraph_count": 2
+          }
+        },
+        {
+          "slot_id": "s01_sh1048691",
+          "role": "label_candidate",
+          "text": "TEAM: NAME SURNAME · NAME SURNAME · NAME SURNAME",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 980,
+            "width": 737,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048692",
+          "role": "label_candidate",
+          "text": "GRADES 5–11 · AZERBAIJAN",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 113,
+            "y": 249,
+            "width": 529,
+            "height": 32
+          },
+          "text_metrics": {
+            "font_size_px": 26.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048693",
+          "role": "title_candidate",
+          "text": "MISSION",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 205,
+            "y": 51,
+            "width": 186,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048694",
+          "role": "label_candidate",
+          "text": "A",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1477,
+            "y": 324,
+            "width": 118,
+            "height": 50
+          },
+          "text_metrics": {
+            "font_size_px": 40.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048695",
+          "role": "label_candidate",
+          "text": "D",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1477,
+            "y": 452,
+            "width": 118,
+            "height": 50
+          },
+          "text_metrics": {
+            "font_size_px": 40.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048696",
+          "role": "label_candidate",
+          "text": "C",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1477,
+            "y": 580,
+            "width": 118,
+            "height": 50
+          },
+          "text_metrics": {
+            "font_size_px": 40.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048697",
+          "role": "label_candidate",
+          "text": "B",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1605,
+            "y": 324,
+            "width": 118,
+            "height": 50
+          },
+          "text_metrics": {
+            "font_size_px": 40.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048698",
+          "role": "label_candidate",
+          "text": "?",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1605,
+            "y": 452,
+            "width": 118,
+            "height": 50
+          },
+          "text_metrics": {
+            "font_size_px": 40.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048699",
+          "role": "label_candidate",
+          "text": "A",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1605,
+            "y": 580,
+            "width": 118,
+            "height": 50
+          },
+          "text_metrics": {
+            "font_size_px": 40.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048700",
+          "role": "title_candidate",
+          "text": "AI COACH",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1663,
+            "y": 51,
+            "width": 253,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048701",
+          "role": "label_candidate",
+          "text": "C",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1733,
+            "y": 324,
+            "width": 118,
+            "height": 50
+          },
+          "text_metrics": {
+            "font_size_px": 40.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048702",
+          "role": "label_candidate",
+          "text": "B",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1733,
+            "y": 452,
+            "width": 118,
+            "height": 50
+          },
+          "text_metrics": {
+            "font_size_px": 40.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s01_sh1048703",
+          "role": "label_candidate",
+          "text": "D",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1733,
+            "y": 580,
+            "width": 118,
+            "height": 50
+          },
+          "text_metrics": {
+            "font_size_px": 40.0,
+            "paragraph_count": 1
+          }
+        }
+      ],
+      "tables": [],
+      "charts": [],
+      "diagrams": []
+    },
+    {
+      "slide_index": 2,
+      "page_type": "content_candidate",
+      "text_summary": "LVL 02\nThe problem\nTeachers build review by\nhand\nTeachers spend a lot of time creating\nreview questions, tests and\nworksheets by hand. Local tools\nmostly target students preparing for\nentrance exams, not teachers' daily\nwork.\nBUG #1\nPROBLEM\nGrades 5–8 are left out\nStudents in grades 5–8 get little\nengaging, Azerbaijani-language\nreview material. Exam-prep\nplatforms focus on grades 9 and 11.\nBUG #2\nNo signal until the exam\nTeachers rarely get a clear, per-\nstudent picture of who is weak in\nwhich t",
+      "slots": [
+        {
+          "slot_id": "s02_sh1048769",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 246,
+            "y": 177,
+            "width": 313,
+            "height": 49
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048771",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 494,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048773",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 637,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048775",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 781,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048777",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 925,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048779",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1069,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048781",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1212,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048783",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1356,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048785",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1500,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048787",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 104,
+            "y": 335,
+            "width": 547,
+            "height": 563
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048789",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 98,
+            "y": 329,
+            "width": 544,
+            "height": 560
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048791",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 136,
+            "y": 365,
+            "width": 103,
+            "height": 41
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048793",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 691,
+            "y": 335,
+            "width": 546,
+            "height": 563
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048795",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 684,
+            "y": 329,
+            "width": 543,
+            "height": 560
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048797",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 723,
+            "y": 365,
+            "width": 102,
+            "height": 41
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048799",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1277,
+            "y": 335,
+            "width": 547,
+            "height": 563
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048801",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1270,
+            "y": 329,
+            "width": 544,
+            "height": 560
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048803",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1309,
+            "y": 365,
+            "width": 103,
+            "height": 41
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s02_sh1048804",
+          "role": "title_candidate",
+          "text": "LVL 02",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 51,
+            "width": 173,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s02_sh1048805",
+          "role": "title_candidate",
+          "text": "The problem",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 127,
+            "width": 553,
+            "height": 99
+          },
+          "text_metrics": {
+            "font_size_px": 80.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s02_sh1048806",
+          "role": "label_candidate",
+          "text": "Teachers build review by\nhand",
+          "paragraph_count": 2,
+          "geometry": {
+            "x": 135,
+            "y": 425,
+            "width": 513,
+            "height": 84
+          },
+          "text_metrics": {
+            "font_size_px": 36.0,
+            "paragraph_count": 2
+          }
+        },
+        {
+          "slot_id": "s02_sh1048807",
+          "role": "body_candidate",
+          "text": "Teachers spend a lot of time creating\nreview questions, tests and\nworksheets by hand. Local tools\nmostly target students preparing for\nentrance exams, not teachers' daily\nwork.",
+          "paragraph_count": 6,
+          "geometry": {
+            "x": 135,
+            "y": 521,
+            "width": 556,
+            "height": 246
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 6
+          }
+        },
+        {
+          "slot_id": "s02_sh1048808",
+          "role": "label_candidate",
+          "text": "BUG #1",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 149,
+            "y": 372,
+            "width": 169,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s02_sh1048809",
+          "role": "title_candidate",
+          "text": "PROBLEM",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 205,
+            "y": 51,
+            "width": 186,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s02_sh1048810",
+          "role": "label_candidate",
+          "text": "Grades 5–8 are left out",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 722,
+            "y": 423,
+            "width": 481,
+            "height": 44
+          },
+          "text_metrics": {
+            "font_size_px": 36.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s02_sh1048811",
+          "role": "body_candidate",
+          "text": "Students in grades 5–8 get little\nengaging, Azerbaijani-language\nreview material. Exam-prep\nplatforms focus on grades 9 and 11.",
+          "paragraph_count": 4,
+          "geometry": {
+            "x": 722,
+            "y": 478,
+            "width": 544,
+            "height": 164
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 4
+          }
+        },
+        {
+          "slot_id": "s02_sh1048812",
+          "role": "label_candidate",
+          "text": "BUG #2",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 736,
+            "y": 372,
+            "width": 169,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s02_sh1048813",
+          "role": "label_candidate",
+          "text": "No signal until the exam",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1308,
+            "y": 423,
+            "width": 501,
+            "height": 44
+          },
+          "text_metrics": {
+            "font_size_px": 36.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s02_sh1048814",
+          "role": "body_candidate",
+          "text": "Teachers rarely get a clear, per-\nstudent picture of who is weak in\nwhich topic until the exam results\narrive.",
+          "paragraph_count": 4,
+          "geometry": {
+            "x": 1308,
+            "y": 478,
+            "width": 515,
+            "height": 164
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 4
+          }
+        },
+        {
+          "slot_id": "s02_sh1048815",
+          "role": "label_candidate",
+          "text": "BUG #3",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1322,
+            "y": 372,
+            "width": 169,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s02_sh1048816",
+          "role": "title_candidate",
+          "text": "STARTUP NAME",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1663,
+            "y": 51,
+            "width": 253,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        }
+      ],
+      "tables": [],
+      "charts": [],
+      "diagrams": []
+    },
+    {
+      "slide_index": 3,
+      "page_type": "content_candidate",
+      "text_summary": "LVL 03\nOur solution\nTeachers approve instead of writing. Students review by playing. Everyone sees what to fix.\nLess prep time\nAI drafts curriculum-aligned\nquestions; the teacher approves or\nedits them.\nFOR TEACHERS\nSOLUTION\nReview that feels like a\ngame\nThe same question set, played\nthrough different game modes, in\nAzerbaijani.\nFOR STUDENTS\nEarly, per-student insight\nMonthly AI insights in plain\nAzerbaijani for teachers and\nparents.\nFOR SCHOOLS\nSTARTUP NAME",
+      "slots": [
+        {
+          "slot_id": "s03_sh1048882",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 244,
+            "y": 177,
+            "width": 301,
+            "height": 49
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048884",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 494,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048886",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 637,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048888",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 781,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048890",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 925,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048892",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1069,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048894",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1212,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048896",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1356,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048898",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1500,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048900",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 104,
+            "y": 445,
+            "width": 547,
+            "height": 443
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048902",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 98,
+            "y": 439,
+            "width": 544,
+            "height": 440
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048904",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 136,
+            "y": 475,
+            "width": 179,
+            "height": 41
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048906",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 691,
+            "y": 445,
+            "width": 546,
+            "height": 443
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048908",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 684,
+            "y": 439,
+            "width": 543,
+            "height": 440
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048910",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 723,
+            "y": 475,
+            "width": 179,
+            "height": 41
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048912",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1277,
+            "y": 445,
+            "width": 547,
+            "height": 443
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048914",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1270,
+            "y": 439,
+            "width": 544,
+            "height": 440
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048916",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1309,
+            "y": 475,
+            "width": 167,
+            "height": 41
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s03_sh1048917",
+          "role": "title_candidate",
+          "text": "LVL 03",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 51,
+            "width": 173,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s03_sh1048918",
+          "role": "title_candidate",
+          "text": "Our solution",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 127,
+            "width": 537,
+            "height": 99
+          },
+          "text_metrics": {
+            "font_size_px": 80.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s03_sh1048919",
+          "role": "label_candidate",
+          "text": "Teachers approve instead of writing. Students review by playing. Everyone sees what to fix.",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 268,
+            "width": 1613,
+            "height": 44
+          },
+          "text_metrics": {
+            "font_size_px": 36.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s03_sh1048920",
+          "role": "label_candidate",
+          "text": "Less prep time",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 135,
+            "y": 539,
+            "width": 354,
+            "height": 46
+          },
+          "text_metrics": {
+            "font_size_px": 38.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s03_sh1048921",
+          "role": "label_candidate",
+          "text": "AI drafts curriculum-aligned\nquestions; the teacher approves or\nedits them.",
+          "paragraph_count": 3,
+          "geometry": {
+            "x": 135,
+            "y": 597,
+            "width": 529,
+            "height": 120
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 3
+          }
+        },
+        {
+          "slot_id": "s03_sh1048922",
+          "role": "label_candidate",
+          "text": "FOR TEACHERS",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 149,
+            "y": 482,
+            "width": 245,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s03_sh1048923",
+          "role": "title_candidate",
+          "text": "SOLUTION",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 205,
+            "y": 51,
+            "width": 200,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s03_sh1048924",
+          "role": "label_candidate",
+          "text": "Review that feels like a\ngame",
+          "paragraph_count": 2,
+          "geometry": {
+            "x": 722,
+            "y": 541,
+            "width": 506,
+            "height": 88
+          },
+          "text_metrics": {
+            "font_size_px": 38.0,
+            "paragraph_count": 2
+          }
+        },
+        {
+          "slot_id": "s03_sh1048925",
+          "role": "label_candidate",
+          "text": "The same question set, played\nthrough different game modes, in\nAzerbaijani.",
+          "paragraph_count": 3,
+          "geometry": {
+            "x": 722,
+            "y": 642,
+            "width": 511,
+            "height": 120
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 3
+          }
+        },
+        {
+          "slot_id": "s03_sh1048926",
+          "role": "label_candidate",
+          "text": "FOR STUDENTS",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 736,
+            "y": 482,
+            "width": 245,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s03_sh1048927",
+          "role": "label_candidate",
+          "text": "Early, per-student insight",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1308,
+            "y": 539,
+            "width": 548,
+            "height": 46
+          },
+          "text_metrics": {
+            "font_size_px": 38.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s03_sh1048928",
+          "role": "label_candidate",
+          "text": "Monthly AI insights in plain\nAzerbaijani for teachers and\nparents.",
+          "paragraph_count": 3,
+          "geometry": {
+            "x": 1308,
+            "y": 597,
+            "width": 533,
+            "height": 80
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 3
+          }
+        },
+        {
+          "slot_id": "s03_sh1048929",
+          "role": "label_candidate",
+          "text": "FOR SCHOOLS",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1322,
+            "y": 482,
+            "width": 233,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s03_sh1048930",
+          "role": "title_candidate",
+          "text": "STARTUP NAME",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1663,
+            "y": 51,
+            "width": 253,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        }
+      ],
+      "tables": [],
+      "charts": [],
+      "diagrams": []
+    },
+    {
+      "slide_index": 4,
+      "page_type": "content_candidate",
+      "text_summary": "LVL 04\nHow a round plays\n01 ▸\nAI question generator\nTeacher picks a topic and\nclass. AI drafts questions\naligned with the local\ncurriculum; the teacher\napproves or edits.\nGENERATE\nPRODUCT\n02 ▸\nJoin by room code\nStudents (account via parent\nor class code) join by room\nPIN and play: tower defense,\nbazaar, team campaign.\nPLAY\n03 ▸\nThe boss round\nWrong answers come back\nlater as a “boss round” for\nspaced repetition.\nREPEAT\n04 ▸\nDashboard + monthly\ninsights\nReal-time weak topics for the\nclass. Code c",
+      "slots": [
+        {
+          "slot_id": "s04_sh1048996",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 565,
+            "y": 127,
+            "width": 210,
+            "height": 107
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s04_sh1048998",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 494,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s04_sh1049000",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 637,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s04_sh1049002",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 781,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s04_sh1049004",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 925,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s04_sh1049006",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1069,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s04_sh1049008",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1212,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s04_sh1049010",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1356,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s04_sh1049012",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1500,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s04_sh1049014",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 98,
+            "y": 329,
+            "width": 407,
+            "height": 600
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s04_sh1049016",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 538,
+            "y": 329,
+            "width": 406,
+            "height": 600
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s04_sh1049018",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 976,
+            "y": 329,
+            "width": 407,
+            "height": 600
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s04_sh1049020",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1416,
+            "y": 329,
+            "width": 406,
+            "height": 600
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s04_sh1049021",
+          "role": "title_candidate",
+          "text": "LVL 04",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 51,
+            "width": 173,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049022",
+          "role": "title_candidate",
+          "text": "How a round plays",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 127,
+            "width": 764,
+            "height": 99
+          },
+          "text_metrics": {
+            "font_size_px": 80.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049023",
+          "role": "label_candidate",
+          "text": "01 ▸",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 129,
+            "y": 362,
+            "width": 151,
+            "height": 27
+          },
+          "text_metrics": {
+            "font_size_px": 22.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049024",
+          "role": "label_candidate",
+          "text": "AI question generator",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 129,
+            "y": 413,
+            "width": 401,
+            "height": 37
+          },
+          "text_metrics": {
+            "font_size_px": 30.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049025",
+          "role": "body_candidate",
+          "text": "Teacher picks a topic and\nclass. AI drafts questions\naligned with the local\ncurriculum; the teacher\napproves or edits.",
+          "paragraph_count": 5,
+          "geometry": {
+            "x": 129,
+            "y": 461,
+            "width": 388,
+            "height": 188
+          },
+          "text_metrics": {
+            "font_size_px": 26.0,
+            "paragraph_count": 5
+          }
+        },
+        {
+          "slot_id": "s04_sh1049026",
+          "role": "label_candidate",
+          "text": "GENERATE",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 188,
+            "y": 362,
+            "width": 225,
+            "height": 27
+          },
+          "text_metrics": {
+            "font_size_px": 22.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049027",
+          "role": "title_candidate",
+          "text": "PRODUCT",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 205,
+            "y": 51,
+            "width": 186,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049028",
+          "role": "label_candidate",
+          "text": "02 ▸",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 568,
+            "y": 362,
+            "width": 151,
+            "height": 27
+          },
+          "text_metrics": {
+            "font_size_px": 22.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049029",
+          "role": "label_candidate",
+          "text": "Join by room code",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 568,
+            "y": 413,
+            "width": 433,
+            "height": 37
+          },
+          "text_metrics": {
+            "font_size_px": 30.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049030",
+          "role": "body_candidate",
+          "text": "Students (account via parent\nor class code) join by room\nPIN and play: tower defense,\nbazaar, team campaign.",
+          "paragraph_count": 4,
+          "geometry": {
+            "x": 568,
+            "y": 461,
+            "width": 411,
+            "height": 150
+          },
+          "text_metrics": {
+            "font_size_px": 26.0,
+            "paragraph_count": 4
+          }
+        },
+        {
+          "slot_id": "s04_sh1049031",
+          "role": "label_candidate",
+          "text": "PLAY",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 627,
+            "y": 362,
+            "width": 166,
+            "height": 27
+          },
+          "text_metrics": {
+            "font_size_px": 22.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049032",
+          "role": "label_candidate",
+          "text": "03 ▸",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1008,
+            "y": 362,
+            "width": 151,
+            "height": 27
+          },
+          "text_metrics": {
+            "font_size_px": 22.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049033",
+          "role": "label_candidate",
+          "text": "The boss round",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1008,
+            "y": 413,
+            "width": 308,
+            "height": 37
+          },
+          "text_metrics": {
+            "font_size_px": 30.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049034",
+          "role": "label_candidate",
+          "text": "Wrong answers come back\nlater as a “boss round” for\nspaced repetition.",
+          "paragraph_count": 3,
+          "geometry": {
+            "x": 1008,
+            "y": 461,
+            "width": 405,
+            "height": 112
+          },
+          "text_metrics": {
+            "font_size_px": 26.0,
+            "paragraph_count": 3
+          }
+        },
+        {
+          "slot_id": "s04_sh1049035",
+          "role": "label_candidate",
+          "text": "REPEAT",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1067,
+            "y": 362,
+            "width": 196,
+            "height": 27
+          },
+          "text_metrics": {
+            "font_size_px": 22.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049036",
+          "role": "label_candidate",
+          "text": "04 ▸",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1448,
+            "y": 362,
+            "width": 151,
+            "height": 27
+          },
+          "text_metrics": {
+            "font_size_px": 22.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049037",
+          "role": "label_candidate",
+          "text": "Dashboard + monthly\ninsights",
+          "paragraph_count": 2,
+          "geometry": {
+            "x": 1448,
+            "y": 415,
+            "width": 380,
+            "height": 70
+          },
+          "text_metrics": {
+            "font_size_px": 30.0,
+            "paragraph_count": 2
+          }
+        },
+        {
+          "slot_id": "s04_sh1049038",
+          "role": "body_candidate",
+          "text": "Real-time weak topics for the\nclass. Code computes the\nstatistics; AI only explains\nthem. Minimum data\nthresholds avoid false labels.",
+          "paragraph_count": 5,
+          "geometry": {
+            "x": 1448,
+            "y": 498,
+            "width": 435,
+            "height": 185
+          },
+          "text_metrics": {
+            "font_size_px": 26.0,
+            "paragraph_count": 5
+          }
+        },
+        {
+          "slot_id": "s04_sh1049039",
+          "role": "label_candidate",
+          "text": "SEE",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1506,
+            "y": 362,
+            "width": 151,
+            "height": 27
+          },
+          "text_metrics": {
+            "font_size_px": 22.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s04_sh1049040",
+          "role": "title_candidate",
+          "text": "STARTUP NAME",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1663,
+            "y": 51,
+            "width": 253,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        }
+      ],
+      "tables": [],
+      "charts": [],
+      "diagrams": []
+    },
+    {
+      "slide_index": 5,
+      "page_type": "content_candidate",
+      "text_summary": "LVL 05\nWho plays and who pays\nPLAYER\nENTRY\nBUYER\nMARKET\nIndividual teachers\nEntry point. Free to use.\nSchools\nPaying customer. Paid school plans.\nStudents, grades 5–11\nPlayers. First focus: grades 5–8.\nSCHOOL STUDENTS\n1.6M+\nTEACHERS\n130,000+\nSTARTUP NAME",
+      "slots": [
+        {
+          "slot_id": "s05_sh1049106",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 277,
+            "y": 177,
+            "width": 203,
+            "height": 49
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049108",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 494,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049110",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 637,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049112",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 781,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049114",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 925,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049116",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1069,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049118",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1212,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049120",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1356,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049122",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1500,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049124",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 104,
+            "y": 335,
+            "width": 860,
+            "height": 138
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049126",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 98,
+            "y": 329,
+            "width": 857,
+            "height": 135
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049128",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 132,
+            "y": 375,
+            "width": 128,
+            "height": 41
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049130",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 104,
+            "y": 500,
+            "width": 860,
+            "height": 138
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049132",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 98,
+            "y": 493,
+            "width": 857,
+            "height": 135
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049134",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 132,
+            "y": 540,
+            "width": 128,
+            "height": 41
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049136",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 104,
+            "y": 665,
+            "width": 860,
+            "height": 137
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049138",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 98,
+            "y": 659,
+            "width": 857,
+            "height": 134
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049140",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 132,
+            "y": 705,
+            "width": 128,
+            "height": 41
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049142",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1068,
+            "y": 335,
+            "width": 756,
+            "height": 251
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049144",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1062,
+            "y": 329,
+            "width": 753,
+            "height": 248
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049146",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1068,
+            "y": 617,
+            "width": 756,
+            "height": 229
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049148",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1062,
+            "y": 611,
+            "width": 753,
+            "height": 226
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s05_sh1049149",
+          "role": "title_candidate",
+          "text": "LVL 05",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 51,
+            "width": 173,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049150",
+          "role": "title_candidate",
+          "text": "Who plays and who pays",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 127,
+            "width": 987,
+            "height": 99
+          },
+          "text_metrics": {
+            "font_size_px": 80.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049151",
+          "role": "label_candidate",
+          "text": "PLAYER",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 158,
+            "y": 712,
+            "width": 169,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049152",
+          "role": "label_candidate",
+          "text": "ENTRY",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 164,
+            "y": 382,
+            "width": 156,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049153",
+          "role": "label_candidate",
+          "text": "BUYER",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 164,
+            "y": 547,
+            "width": 156,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049154",
+          "role": "title_candidate",
+          "text": "MARKET",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 205,
+            "y": 51,
+            "width": 173,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049155",
+          "role": "label_candidate",
+          "text": "Individual teachers",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 287,
+            "y": 355,
+            "width": 359,
+            "height": 37
+          },
+          "text_metrics": {
+            "font_size_px": 29.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049156",
+          "role": "label_candidate",
+          "text": "Entry point. Free to use.",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 287,
+            "y": 394,
+            "width": 392,
+            "height": 36
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049157",
+          "role": "label_candidate",
+          "text": "Schools",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 287,
+            "y": 520,
+            "width": 200,
+            "height": 37
+          },
+          "text_metrics": {
+            "font_size_px": 29.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049158",
+          "role": "label_candidate",
+          "text": "Paying customer. Paid school plans.",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 287,
+            "y": 559,
+            "width": 541,
+            "height": 36
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049159",
+          "role": "label_candidate",
+          "text": "Students, grades 5–11",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 287,
+            "y": 685,
+            "width": 401,
+            "height": 37
+          },
+          "text_metrics": {
+            "font_size_px": 29.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049160",
+          "role": "label_candidate",
+          "text": "Players. First focus: grades 5–8.",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 287,
+            "y": 724,
+            "width": 495,
+            "height": 36
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049161",
+          "role": "label_candidate",
+          "text": "SCHOOL STUDENTS",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1107,
+            "y": 368,
+            "width": 314,
+            "height": 27
+          },
+          "text_metrics": {
+            "font_size_px": 22.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049162",
+          "role": "label_candidate",
+          "text": "1.6M+",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1107,
+            "y": 380,
+            "width": 453,
+            "height": 161
+          },
+          "text_metrics": {
+            "font_size_px": 130.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049163",
+          "role": "label_candidate",
+          "text": "TEACHERS",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1107,
+            "y": 650,
+            "width": 210,
+            "height": 27
+          },
+          "text_metrics": {
+            "font_size_px": 22.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049164",
+          "role": "label_candidate",
+          "text": "130,000+",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1107,
+            "y": 665,
+            "width": 559,
+            "height": 137
+          },
+          "text_metrics": {
+            "font_size_px": 110.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s05_sh1049165",
+          "role": "title_candidate",
+          "text": "STARTUP NAME",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1663,
+            "y": 51,
+            "width": 253,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        }
+      ],
+      "tables": [],
+      "charts": [],
+      "diagrams": []
+    },
+    {
+      "slide_index": 6,
+      "page_type": "toc_candidate",
+      "text_summary": "LVL 06\nThe open lane\n* NO DIRECT LOCAL EQUIVALENT FOUND; THE SEARCH WAS NOT EXHAUSTIVE.\nExam-prep platforms\nServe students preparing for\nentrance exams, mostly grades 9\nand 11. Not built for teachers' daily\nwork.\nPLAYER 1\nCOMPETITION\n“Rəqəmsal məktəb”\n(state)\nExpands beyond Baku from 2026–\n2027, with an OpenAI partnership\nfor an adaptive learning platform.\nOwns the general LMS and AI-tutor\nlayer.\nPLAYER 2\nOur position\nTeacher-side content tools plus review\ngames for grades 5–8, plus a personal\nA",
+      "slots": [
+        {
+          "slot_id": "s06_sh1049231",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 246,
+            "y": 177,
+            "width": 362,
+            "height": 49
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049233",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 494,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049235",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 637,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049237",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 781,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049239",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 925,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049241",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1069,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049243",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1212,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049245",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1356,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049247",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1500,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049249",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 104,
+            "y": 335,
+            "width": 521,
+            "height": 523
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049251",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 98,
+            "y": 329,
+            "width": 518,
+            "height": 520
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049253",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 136,
+            "y": 365,
+            "width": 128,
+            "height": 41
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049255",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 665,
+            "y": 335,
+            "width": 520,
+            "height": 523
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049257",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 658,
+            "y": 329,
+            "width": 517,
+            "height": 520
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049259",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 697,
+            "y": 365,
+            "width": 128,
+            "height": 41
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049261",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1225,
+            "y": 335,
+            "width": 599,
+            "height": 523
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049263",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1218,
+            "y": 329,
+            "width": 596,
+            "height": 520
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049265",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1257,
+            "y": 365,
+            "width": 52,
+            "height": 41
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s06_sh1049266",
+          "role": "title_candidate",
+          "text": "LVL 06",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 51,
+            "width": 173,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s06_sh1049267",
+          "role": "title_candidate",
+          "text": "The open lane",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 127,
+            "width": 601,
+            "height": 99
+          },
+          "text_metrics": {
+            "font_size_px": 80.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s06_sh1049268",
+          "role": "label_candidate",
+          "text": "* NO DIRECT LOCAL EQUIVALENT FOUND; THE SEARCH WAS NOT EXHAUSTIVE.",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 994,
+            "width": 891,
+            "height": 21
+          },
+          "text_metrics": {
+            "font_size_px": 18.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s06_sh1049269",
+          "role": "label_candidate",
+          "text": "Exam-prep platforms",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 135,
+            "y": 423,
+            "width": 454,
+            "height": 44
+          },
+          "text_metrics": {
+            "font_size_px": 36.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s06_sh1049270",
+          "role": "body_candidate",
+          "text": "Serve students preparing for\nentrance exams, mostly grades 9\nand 11. Not built for teachers' daily\nwork.",
+          "paragraph_count": 4,
+          "geometry": {
+            "x": 135,
+            "y": 478,
+            "width": 533,
+            "height": 159
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 4
+          }
+        },
+        {
+          "slot_id": "s06_sh1049271",
+          "role": "label_candidate",
+          "text": "PLAYER 1",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 149,
+            "y": 372,
+            "width": 194,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s06_sh1049272",
+          "role": "title_candidate",
+          "text": "COMPETITION",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 205,
+            "y": 51,
+            "width": 240,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s06_sh1049273",
+          "role": "label_candidate",
+          "text": "“Rəqəmsal məktəb”\n(state)",
+          "paragraph_count": 2,
+          "geometry": {
+            "x": 696,
+            "y": 425,
+            "width": 435,
+            "height": 84
+          },
+          "text_metrics": {
+            "font_size_px": 36.0,
+            "paragraph_count": 2
+          }
+        },
+        {
+          "slot_id": "s06_sh1049274",
+          "role": "body_candidate",
+          "text": "Expands beyond Baku from 2026–\n2027, with an OpenAI partnership\nfor an adaptive learning platform.\nOwns the general LMS and AI-tutor\nlayer.",
+          "paragraph_count": 5,
+          "geometry": {
+            "x": 696,
+            "y": 521,
+            "width": 533,
+            "height": 199
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 5
+          }
+        },
+        {
+          "slot_id": "s06_sh1049275",
+          "role": "label_candidate",
+          "text": "PLAYER 2",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 710,
+            "y": 372,
+            "width": 194,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s06_sh1049276",
+          "role": "label_candidate",
+          "text": "Our position",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1256,
+            "y": 423,
+            "width": 300,
+            "height": 44
+          },
+          "text_metrics": {
+            "font_size_px": 36.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s06_sh1049277",
+          "role": "body_candidate",
+          "text": "Teacher-side content tools plus review\ngames for grades 5–8, plus a personal\nAI roadmap per child. Niche, and\nintegration-ready with the state platform.",
+          "paragraph_count": 4,
+          "geometry": {
+            "x": 1256,
+            "y": 478,
+            "width": 612,
+            "height": 119
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 4
+          }
+        },
+        {
+          "slot_id": "s06_sh1049278",
+          "role": "label_candidate",
+          "text": "US",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1270,
+            "y": 372,
+            "width": 118,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s06_sh1049279",
+          "role": "title_candidate",
+          "text": "STARTUP NAME",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1663,
+            "y": 51,
+            "width": 253,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        }
+      ],
+      "tables": [],
+      "charts": [],
+      "diagrams": []
+    },
+    {
+      "slide_index": 7,
+      "page_type": "content_candidate",
+      "text_summary": "LVL 07\nBusiness model\nBottom-up growth, as MagicSchool grew: teachers first, then schools.\nFREE\nIndividual teachers\nTeachers adopt it on their own\nand bring their classes.\nBUSINESS MODEL\n→\nPAID\nSchool plans\nPaid plans for schools.\nWHY IT IS VIABLE\n✓\n✓\n✓\nLean MVP: one subject, one grade,\none game mode\nCode computes the statistics; AI\nonly drafts and explains\nPricing to be tested with pilot\nschools\nSTARTUP NAME",
+      "slots": [
+        {
+          "slot_id": "s07_sh1049345",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 433,
+            "y": 177,
+            "width": 238,
+            "height": 49
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049347",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 494,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049349",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 637,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049351",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 781,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049353",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 925,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049355",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1069,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049357",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1212,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049359",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1356,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049361",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1500,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049363",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 104,
+            "y": 335,
+            "width": 480,
+            "height": 423
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049365",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 98,
+            "y": 329,
+            "width": 477,
+            "height": 420
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049367",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 674,
+            "y": 335,
+            "width": 480,
+            "height": 423
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049369",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 668,
+            "y": 329,
+            "width": 477,
+            "height": 420
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049371",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1240,
+            "y": 327,
+            "width": 576,
+            "height": 563
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s07_sh1049372",
+          "role": "title_candidate",
+          "text": "LVL 07",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 51,
+            "width": 173,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049373",
+          "role": "title_candidate",
+          "text": "Business model",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 127,
+            "width": 664,
+            "height": 99
+          },
+          "text_metrics": {
+            "font_size_px": 80.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049374",
+          "role": "label_candidate",
+          "text": "Bottom-up growth, as MagicSchool grew: teachers first, then schools.",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 817,
+            "width": 1089,
+            "height": 38
+          },
+          "text_metrics": {
+            "font_size_px": 31.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049375",
+          "role": "label_candidate",
+          "text": "FREE",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 135,
+            "y": 347,
+            "width": 277,
+            "height": 87
+          },
+          "text_metrics": {
+            "font_size_px": 70.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049376",
+          "role": "label_candidate",
+          "text": "Individual teachers",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 135,
+            "y": 467,
+            "width": 423,
+            "height": 44
+          },
+          "text_metrics": {
+            "font_size_px": 36.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049377",
+          "role": "label_candidate",
+          "text": "Teachers adopt it on their own\nand bring their classes.",
+          "paragraph_count": 2,
+          "geometry": {
+            "x": 135,
+            "y": 522,
+            "width": 473,
+            "height": 79
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 2
+          }
+        },
+        {
+          "slot_id": "s07_sh1049378",
+          "role": "title_candidate",
+          "text": "BUSINESS MODEL",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 205,
+            "y": 51,
+            "width": 280,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049379",
+          "role": "label_candidate",
+          "text": "→",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 603,
+            "y": 499,
+            "width": 126,
+            "height": 66
+          },
+          "text_metrics": {
+            "font_size_px": 54.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049380",
+          "role": "label_candidate",
+          "text": "PAID",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 705,
+            "y": 347,
+            "width": 277,
+            "height": 87
+          },
+          "text_metrics": {
+            "font_size_px": 70.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049381",
+          "role": "label_candidate",
+          "text": "School plans",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 705,
+            "y": 467,
+            "width": 309,
+            "height": 44
+          },
+          "text_metrics": {
+            "font_size_px": 36.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049382",
+          "role": "label_candidate",
+          "text": "Paid plans for schools.",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 705,
+            "y": 526,
+            "width": 375,
+            "height": 36
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049383",
+          "role": "label_candidate",
+          "text": "WHY IT IS VIABLE",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1280,
+            "y": 369,
+            "width": 350,
+            "height": 30
+          },
+          "text_metrics": {
+            "font_size_px": 24.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049384",
+          "role": "label_candidate",
+          "text": "✓",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1280,
+            "y": 446,
+            "width": 108,
+            "height": 30
+          },
+          "text_metrics": {
+            "font_size_px": 24.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049385",
+          "role": "label_candidate",
+          "text": "✓",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1280,
+            "y": 563,
+            "width": 108,
+            "height": 30
+          },
+          "text_metrics": {
+            "font_size_px": 24.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049386",
+          "role": "label_candidate",
+          "text": "✓",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1280,
+            "y": 680,
+            "width": 108,
+            "height": 30
+          },
+          "text_metrics": {
+            "font_size_px": 24.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s07_sh1049387",
+          "role": "label_candidate",
+          "text": "Lean MVP: one subject, one grade,\none game mode",
+          "paragraph_count": 2,
+          "geometry": {
+            "x": 1314,
+            "y": 437,
+            "width": 523,
+            "height": 79
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 2
+          }
+        },
+        {
+          "slot_id": "s07_sh1049388",
+          "role": "label_candidate",
+          "text": "Code computes the statistics; AI\nonly drafts and explains",
+          "paragraph_count": 2,
+          "geometry": {
+            "x": 1314,
+            "y": 554,
+            "width": 501,
+            "height": 79
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 2
+          }
+        },
+        {
+          "slot_id": "s07_sh1049389",
+          "role": "label_candidate",
+          "text": "Pricing to be tested with pilot\nschools",
+          "paragraph_count": 2,
+          "geometry": {
+            "x": 1314,
+            "y": 671,
+            "width": 460,
+            "height": 79
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 2
+          }
+        },
+        {
+          "slot_id": "s07_sh1049390",
+          "role": "title_candidate",
+          "text": "STARTUP NAME",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1663,
+            "y": 51,
+            "width": 253,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        }
+      ],
+      "tables": [],
+      "charts": [],
+      "diagrams": []
+    },
+    {
+      "slide_index": 8,
+      "page_type": "ending_candidate",
+      "text_summary": "LVL 08\nNext levels\n⚠\nMixed evidence on gamification\nPre/post tests in the pilot\nRISK\nLEVEL 1 · BUILD\nAI question generator, one game\nmode, parent/class-code sign-up,\nbasic teacher dashboard.\nOne subject in one grade.\nROADMAP\n⚠\nChild data privacy\nParent-code sign-up, minimum data,\nanonymized before AI, local\npersonal-data rules\nRISK\nLEVEL 2 · PILOT\nFree pilot in 2–3 schools. Feedback\nfrom 5 teachers. Learning measured\nwith pre/post tests.\n⚠\nOverlap with the state platform\nStay niche, integration-",
+      "slots": [
+        {
+          "slot_id": "s08_sh1049456",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 282,
+            "y": 127,
+            "width": 228,
+            "height": 107
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s08_sh1049458",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 494,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s08_sh1049460",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 637,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s08_sh1049462",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 781,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s08_sh1049464",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 925,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s08_sh1049466",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1069,
+            "y": 58,
+            "width": 133,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s08_sh1049468",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1212,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s08_sh1049470",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1356,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s08_sh1049472",
+          "role": "title_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1500,
+            "y": 58,
+            "width": 134,
+            "height": 15
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s08_sh1049474",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 98,
+            "y": 299,
+            "width": 553,
+            "height": 360
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s08_sh1049476",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 684,
+            "y": 299,
+            "width": 553,
+            "height": 360
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s08_sh1049478",
+          "role": "label_candidate",
+          "text": "",
+          "paragraph_count": 0,
+          "geometry": {
+            "x": 1270,
+            "y": 299,
+            "width": 553,
+            "height": 360
+          },
+          "text_metrics": {
+            "font_size_px": null,
+            "paragraph_count": 0
+          }
+        },
+        {
+          "slot_id": "s08_sh1049482",
+          "role": "title_candidate",
+          "text": "LVL 08",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 51,
+            "width": 173,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049483",
+          "role": "title_candidate",
+          "text": "Next levels",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 127,
+            "width": 500,
+            "height": 99
+          },
+          "text_metrics": {
+            "font_size_px": 80.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049484",
+          "role": "label_candidate",
+          "text": "⚠",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 765,
+            "width": 105,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049485",
+          "role": "label_candidate",
+          "text": "Mixed evidence on gamification",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 795,
+            "width": 492,
+            "height": 34
+          },
+          "text_metrics": {
+            "font_size_px": 27.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049486",
+          "role": "label_candidate",
+          "text": "Pre/post tests in the pilot",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 96,
+            "y": 838,
+            "width": 365,
+            "height": 30
+          },
+          "text_metrics": {
+            "font_size_px": 24.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049487",
+          "role": "label_candidate",
+          "text": "RISK",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 109,
+            "y": 762,
+            "width": 156,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049488",
+          "role": "label_candidate",
+          "text": "LEVEL 1 · BUILD",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 131,
+            "y": 330,
+            "width": 314,
+            "height": 27
+          },
+          "text_metrics": {
+            "font_size_px": 22.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049489",
+          "role": "body_candidate",
+          "text": "AI question generator, one game\nmode, parent/class-code sign-up,\nbasic teacher dashboard.\nOne subject in one grade.",
+          "paragraph_count": 4,
+          "geometry": {
+            "x": 131,
+            "y": 373,
+            "width": 553,
+            "height": 119
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 4
+          }
+        },
+        {
+          "slot_id": "s08_sh1049490",
+          "role": "title_candidate",
+          "text": "ROADMAP",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 205,
+            "y": 51,
+            "width": 186,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049491",
+          "role": "label_candidate",
+          "text": "⚠",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 682,
+            "y": 765,
+            "width": 105,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049492",
+          "role": "label_candidate",
+          "text": "Child data privacy",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 682,
+            "y": 795,
+            "width": 322,
+            "height": 34
+          },
+          "text_metrics": {
+            "font_size_px": 27.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049493",
+          "role": "label_candidate",
+          "text": "Parent-code sign-up, minimum data,\nanonymized before AI, local\npersonal-data rules",
+          "paragraph_count": 3,
+          "geometry": {
+            "x": 682,
+            "y": 834,
+            "width": 560,
+            "height": 67
+          },
+          "text_metrics": {
+            "font_size_px": 24.0,
+            "paragraph_count": 3
+          }
+        },
+        {
+          "slot_id": "s08_sh1049494",
+          "role": "label_candidate",
+          "text": "RISK",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 695,
+            "y": 762,
+            "width": 156,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049495",
+          "role": "label_candidate",
+          "text": "LEVEL 2 · PILOT",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 717,
+            "y": 330,
+            "width": 314,
+            "height": 27
+          },
+          "text_metrics": {
+            "font_size_px": 22.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049496",
+          "role": "label_candidate",
+          "text": "Free pilot in 2–3 schools. Feedback\nfrom 5 teachers. Learning measured\nwith pre/post tests.",
+          "paragraph_count": 3,
+          "geometry": {
+            "x": 717,
+            "y": 373,
+            "width": 547,
+            "height": 119
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 3
+          }
+        },
+        {
+          "slot_id": "s08_sh1049497",
+          "role": "label_candidate",
+          "text": "⚠",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1268,
+            "y": 765,
+            "width": 105,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049498",
+          "role": "label_candidate",
+          "text": "Overlap with the state platform",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1268,
+            "y": 795,
+            "width": 491,
+            "height": 34
+          },
+          "text_metrics": {
+            "font_size_px": 27.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049499",
+          "role": "label_candidate",
+          "text": "Stay niche, integration-ready",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1268,
+            "y": 838,
+            "width": 403,
+            "height": 30
+          },
+          "text_metrics": {
+            "font_size_px": 24.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049500",
+          "role": "label_candidate",
+          "text": "RISK",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1281,
+            "y": 762,
+            "width": 156,
+            "height": 23
+          },
+          "text_metrics": {
+            "font_size_px": 19.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049501",
+          "role": "label_candidate",
+          "text": "LEVEL 3 · GROW",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1303,
+            "y": 330,
+            "width": 299,
+            "height": 27
+          },
+          "text_metrics": {
+            "font_size_px": 22.0,
+            "paragraph_count": 1
+          }
+        },
+        {
+          "slot_id": "s08_sh1049502",
+          "role": "label_candidate",
+          "text": "More subjects and grades, paid school\nplans, parent reports, roadmaps.",
+          "paragraph_count": 2,
+          "geometry": {
+            "x": 1303,
+            "y": 373,
+            "width": 573,
+            "height": 79
+          },
+          "text_metrics": {
+            "font_size_px": 28.0,
+            "paragraph_count": 2
+          }
+        },
+        {
+          "slot_id": "s08_sh1049503",
+          "role": "title_candidate",
+          "text": "STARTUP NAME",
+          "paragraph_count": 1,
+          "geometry": {
+            "x": 1663,
+            "y": 51,
+            "width": 253,
+            "height": 25
+          },
+          "text_metrics": {
+            "font_size_px": 20.0,
+            "paragraph_count": 1
+          }
+        }
+      ],
+      "tables": [],
+      "charts": [],
+      "diagrams": []
+    }
+  ]
+}

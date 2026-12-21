@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "fontListOoxml": {
+    "encoding": "base64",
+    "sha256": "e97d1c091cf89666aa9422cbc2b805b2c0cf00993d6c07645ddf9e9716ade6cd",
+    "payload": "PHA6ZW1iZWRkZWRGb250THN0IHhtbG5zOnA9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9wcmVzZW50YXRpb25tbC8yMDA2L21haW4iIHhtbG5zOnI9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMiPjxwOmVtYmVkZGVkRm9udD48cDpmb250IHR5cGVmYWNlPSJJQk0gUGxleCBTYW5zIEJvbGQiIHBhbm9zZT0iMDIwQjA4MDMwNTAyMDMwMDAyMDMiIGNoYXJzZXQ9IjEiIC8+PHA6cmVndWxhciByOmlkPSJySWQxMSIgLz48L3A6ZW1iZWRkZWRGb250PjxwOmVtYmVkZGVkRm9udD48cDpmb250IHR5cGVmYWNlPSJTcGFjZSBNb25vIEJvbGQiIHBhbm9zZT0iMDIwMDA4MDkwMzAwMDAwMjAwMDQiIGNoYXJzZXQ9IjEiIC8+PHA6cmVndWxhciByOmlkPSJySWQxMiIgLz48L3A6ZW1iZWRkZWRGb250PjxwOmVtYmVkZGVkRm9udD48cDpmb250IHR5cGVmYWNlPSJTcGFjZSBNb25vIiBwYW5vc2U9IjAyMDAwNTA5MDQwMDAwMDIwMDA0IiBjaGFyc2V0PSIxIiAvPjxwOnJlZ3VsYXIgcjppZD0icklkMTMiIC8+PC9wOmVtYmVkZGVkRm9udD48cDplbWJlZGRlZEZvbnQ+PHA6Zm9udCB0eXBlZmFjZT0iSUJNIFBsZXggU2FucyIgcGFub3NlPSIwMjBCMDUwMzA1MDIwMzAwMDIwMyIgY2hhcnNldD0iMSIgLz48cDpyZWd1bGFyIHI6aWQ9InJJZDE0IiAvPjwvcDplbWJlZGRlZEZvbnQ+PC9wOmVtYmVkZGVkRm9udExzdD4="
+  },
+  "parts": [
+    {
+      "relationshipId": "rId11",
+      "path": "native-payloads/embedded-fonts/font1.fntdata",
+      "sha256": "9f3cb38732a355ad7eb739f41d82a01f90d66dfa1245f0306fe98b2d158c8b2b"
+    },
+    {
+      "relationshipId": "rId12",
+      "path": "native-payloads/embedded-fonts/font2.fntdata",
+      "sha256": "037769463b793dd665406258ed2ecb289ccb5ba4df7f3b32d0839fbc46c8bfa5"
+    },
+    {
+      "relationshipId": "rId13",
+      "path": "native-payloads/embedded-fonts/font3.fntdata",
+      "sha256": "02c7e52c799b26c22286dacf3c65d6a527a290c6e1c77c07791f6806d9450b97"
+    },
+    {
+      "relationshipId": "rId14",
+      "path": "native-payloads/embedded-fonts/font4.fntdata",
+      "sha256": "22c2bc5cfae26a313af20175acac817aa71b3c2b93655cea6a4710f8c65933e4"
+    }
+  ]
+}

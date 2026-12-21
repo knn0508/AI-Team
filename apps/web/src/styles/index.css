@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+:root {
+  /* EduQuest Brand & Surface Tokens */
+  --eq-navy-950: #0e1738;
+  --eq-navy-900: #14204a;
+  --eq-navy-800: #1b2b5c;
+  --eq-navy-700: #263b7a;
+  --eq-indigo-600: #2845ba;
+  --eq-indigo-500: #3b5bdb;
+  --eq-gold-400: #ffe15a;
+  --eq-gold-500: #f5cd2f;
+  --eq-coral-500: #ff5a3c;
+  --eq-emerald-600: #15803d;
+  --eq-surface-bg: #f5f7fc;
+  --eq-surface-card: #ffffff;
+  --eq-border: #dce2f2;
+  --eq-text-muted: #526080;
+
+  /* Emil Kowalski Motion Curves (Under 300ms UI rule, zero ease-in) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  body {
+    font-family:
+      'IBM Plex Sans',
+      system-ui,
+      -apple-system,
+      sans-serif;
+    background-color: var(--eq-surface-bg);
+    color: var(--eq-navy-900);
+  }
+}
+
+.font-mono-tabular {
+  font-family: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Composite-only press & hover feedback (never transition: all) */
+.eq-pressable {
+  transition:
+    transform 140ms var(--ease-out),
+    opacity 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.eq-pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eq-hover-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Modal entrance (never scale(0)) */
+.eq-modal-backdrop {
+  transition: opacity 180ms var(--ease-out);
+}
+
+.eq-modal-panel {
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+
+@starting-style {
+  .eq-modal-backdrop {
+    opacity: 0;
+  }
+  .eq-modal-panel {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+}
+
+/* Rapidly triggered toasts use transitions, not keyframes, so interruptions retarget smoothly */
+.eq-toast-item {
+  transition:
+    transform 190ms var(--ease-out),
+    opacity 190ms var(--ease-out);
+}
+
+@starting-style {
+  .eq-toast-item {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+/* GPU-composited progress bar fill (scaleX instead of width to skip layout/paint) */
+.eq-progress-fill {
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-out);
+}
+
+/* Mobile sidebar drawer */
+.eq-drawer-panel {
+  transition: transform 240ms var(--ease-drawer);
+}
+
+/* GPU-composited skeleton sheen */
+@keyframes eq-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.eq-skeleton-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: eq-shimmer 1.4s linear infinite;
+}
+
+/* Mandatory Reduced Motion support: keep calm opacity cues, drop positional movement */
+@media (prefers-reduced-motion: reduce) {
+  .eq-pressable,
+  .eq-hover-lift,
+  .eq-modal-panel,
+  .eq-toast-item,
+  .eq-progress-fill,
+  .eq-drawer-panel {
+    transition: opacity 150ms ease;
+    transform: none;
+  }
+
+  .eq-pressable:active:not(:disabled) {
+    transform: none;
+  }
+
+  .eq-skeleton-sheen::after {
+    animation: none;
+  }
+}

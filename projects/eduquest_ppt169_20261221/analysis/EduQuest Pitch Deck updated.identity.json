@@ -1,0 +1,177 @@
+{
+  "source": "C:\\Users\\Kanan\\Downloads\\AI Team\\projects\\eduquest_ppt169_20261221\\sources\\EduQuest Pitch Deck updated.pptx",
+  "slide_count": 8,
+  "canvas": {
+    "width_px": 1920,
+    "height_px": 1080,
+    "aspect": 1.7778
+  },
+  "theme": {
+    "palette": {
+      "background": "#FFFFFF",
+      "background_alt": "#EEECE1",
+      "text": "#000000",
+      "text_alt": "#1F497D",
+      "hyperlink": "#0000FF",
+      "accent1": "#4F81BD",
+      "accent2": "#C0504D",
+      "accent3": "#9BBB59",
+      "accent4": "#8064A2",
+      "accent5": "#4BACC6",
+      "accent6": "#F79646",
+      "primary": "#4F81BD"
+    },
+    "fonts": {
+      "title": {
+        "latin": "Calibri",
+        "scripts": {
+          "Jpan": "ＭＳ Ｐゴシック",
+          "Hang": "맑은 고딕",
+          "Hans": "宋体",
+          "Hant": "新細明體"
+        }
+      },
+      "body": {
+        "latin": "Calibri",
+        "scripts": {
+          "Jpan": "ＭＳ Ｐゴシック",
+          "Hang": "맑은 고딕",
+          "Hans": "宋体",
+          "Hant": "新細明體"
+        }
+      }
+    },
+    "sizes": {
+      "title": 44.0,
+      "body": 32.0,
+      "body_levels": [
+        32.0,
+        28.0,
+        24.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0
+      ]
+    }
+  },
+  "observed": {
+    "fonts": {
+      "latin": [
+        {
+          "value": "IBM Plex Sans",
+          "count": 81
+        },
+        {
+          "value": "Space Mono Bold",
+          "count": 63
+        },
+        {
+          "value": "IBM Plex Sans Bold",
+          "count": 42
+        },
+        {
+          "value": "Space Mono",
+          "count": 12
+        }
+      ],
+      "ea": [
+        {
+          "value": "IBM Plex Sans",
+          "count": 81
+        },
+        {
+          "value": "Space Mono Bold",
+          "count": 63
+        },
+        {
+          "value": "IBM Plex Sans Bold",
+          "count": 42
+        },
+        {
+          "value": "Space Mono",
+          "count": 12
+        }
+      ]
+    },
+    "sizes_pt": [
+      {
+        "value": 21.0,
+        "count": 57,
+        "chars": 1577
+      },
+      {
+        "value": 19.5,
+        "count": 19,
+        "chars": 442
+      },
+      {
+        "value": 15.0,
+        "count": 25,
+        "chars": 255
+      },
+      {
+        "value": 27.0,
+        "count": 11,
+        "chars": 252
+      },
+      {
+        "value": 20.25,
+        "count": 5,
+        "chars": 227
+      },
+      {
+        "value": 18.0,
+        "count": 9,
+        "chars": 155
+      },
+      {
+        "value": 16.5,
+        "count": 13,
+        "chars": 108
+      },
+      {
+        "value": 14.25,
+        "count": 18,
+        "chars": 105
+      }
+    ],
+    "colors": [
+      {
+        "value": "#E4E7F1",
+        "count": 320
+      },
+      {
+        "value": "#14204A",
+        "count": 221
+      },
+      {
+        "value": "#1B2B5C",
+        "count": 192
+      },
+      {
+        "value": "#FFFFFF",
+        "count": 125
+      },
+      {
+        "value": "#FFE15A",
+        "count": 31
+      },
+      {
+        "value": "#D5DBEE",
+        "count": 25
+      },
+      {
+        "value": "#FCFCF8",
+        "count": 22
+      },
+      {
+        "value": "#FF5A3C",
+        "count": 22
+      }
+    ]
+  },
+  "layout_sizes_pt": []
+}

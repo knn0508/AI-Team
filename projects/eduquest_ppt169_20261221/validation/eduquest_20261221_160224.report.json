@@ -1,0 +1,201 @@
+{
+  "schema": "ppt-master.pptx-postflight-report.v1",
+  "status": "passed",
+  "output": {
+    "path": "C:\\Users\\Kanan\\Downloads\\AI Team\\projects\\eduquest_ppt169_20261221\\exports\\eduquest_20261221_160224.pptx",
+    "bytes": 48101
+  },
+  "source": {
+    "svg_slide_count": 8,
+    "layout_definition_count": 0,
+    "fingerprint": {
+      "algorithm": "sha256",
+      "digest": "b520311af894d36c769a221ac8a17a863eaeb94617ea1e53e3064e9c89678368",
+      "file_count": 8,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "6350d9d411fe334aa26307438a924e46f77b52bac5c42b9e51f6df8c24a3257f"
+        },
+        {
+          "file": "02_problem.svg",
+          "sha256": "662544e1030e645cd2a6cf084fec53bd709c50a9b1f881fee7a1b31f975514e2"
+        },
+        {
+          "file": "03_solution.svg",
+          "sha256": "acd596fd67b71ef06a72f68b094f18983500e601e0be6239d991a26b33dec56c"
+        },
+        {
+          "file": "04_round.svg",
+          "sha256": "a3bf625dd2741488fa1c7cf4308578efffe44c2c1391a1be54d848d11364220a"
+        },
+        {
+          "file": "05_market.svg",
+          "sha256": "6175e11bde91273e3c04b719c35a24998f88214d9ea737ea25036d3c80ed3112"
+        },
+        {
+          "file": "06_lane.svg",
+          "sha256": "c33e53d56b5bbdeedd0dfdb2cd766784221c5a7bf43ec98ec5400a06e354f67d"
+        },
+        {
+          "file": "07_business.svg",
+          "sha256": "a3baa008dd62f49acb2d3d4bae9bd78931dcf6ae30aabb6fd2a4ffc7611bd0dd"
+        },
+        {
+          "file": "08_levels.svg",
+          "sha256": "70c00ee178f1bff382d127909b800250ca46f6a18fe7a74ed20d7abbad45ee8c"
+        }
+      ]
+    },
+    "authoring_roundtrip": null
+  },
+  "package": {
+    "zip_integrity": "passed",
+    "corrupt_member": null,
+    "slides": 8,
+    "notes": 0,
+    "masters": 1,
+    "layouts": 1
+  },
+  "checks": {
+    "zip_integrity": "passed",
+    "slide_count": "passed",
+    "internal_relationships": "enforced-at-build",
+    "structured_package": "not-applicable",
+    "transitions": "enforced-at-build",
+    "animations": "enforced-at-build",
+    "project_svg_contract": "enforced-at-build",
+    "compatibility_normalization": "not-applicable",
+    "authoring_roundtrip": "not-applicable",
+    "quality_gate": "passed",
+    "quality_warnings": "passed",
+    "template_tokens": "passed",
+    "external_images": "passed",
+    "font_portability": "passed"
+  },
+  "quality": {
+    "status": "loaded",
+    "path": "validation\\svg_quality_report.json",
+    "schema": "ppt-master.svg-quality-report.v1",
+    "stage": "final",
+    "source_match": "passed",
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "digest": "b520311af894d36c769a221ac8a17a863eaeb94617ea1e53e3064e9c89678368",
+      "file_count": 8,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "6350d9d411fe334aa26307438a924e46f77b52bac5c42b9e51f6df8c24a3257f"
+        },
+        {
+          "file": "02_problem.svg",
+          "sha256": "662544e1030e645cd2a6cf084fec53bd709c50a9b1f881fee7a1b31f975514e2"
+        },
+        {
+          "file": "03_solution.svg",
+          "sha256": "acd596fd67b71ef06a72f68b094f18983500e601e0be6239d991a26b33dec56c"
+        },
+        {
+          "file": "04_round.svg",
+          "sha256": "a3bf625dd2741488fa1c7cf4308578efffe44c2c1391a1be54d848d11364220a"
+        },
+        {
+          "file": "05_market.svg",
+          "sha256": "6175e11bde91273e3c04b719c35a24998f88214d9ea737ea25036d3c80ed3112"
+        },
+        {
+          "file": "06_lane.svg",
+          "sha256": "c33e53d56b5bbdeedd0dfdb2cd766784221c5a7bf43ec98ec5400a06e354f67d"
+        },
+        {
+          "file": "07_business.svg",
+          "sha256": "a3baa008dd62f49acb2d3d4bae9bd78931dcf6ae30aabb6fd2a4ffc7611bd0dd"
+        },
+        {
+          "file": "08_levels.svg",
+          "sha256": "70c00ee178f1bff382d127909b800250ca46f6a18fe7a74ed20d7abbad45ee8c"
+        }
+      ]
+    },
+    "summary": {
+      "total": 8,
+      "passed": 8,
+      "warnings": 0,
+      "errors": 0
+    },
+    "categories": {
+      "blocking": {
+        "count": 0,
+        "issues": []
+      },
+      "introduced": {
+        "count": 0,
+        "issues": []
+      },
+      "inherited": {
+        "count": 0,
+        "issues": []
+      },
+      "source-import": {
+        "count": 0,
+        "summary": {
+          "warning_count": 0,
+          "by_code": {}
+        }
+      }
+    }
+  },
+  "resources": {
+    "unresolved_template_tokens": [],
+    "fonts": {
+      "stacks": [
+        "Consolas",
+        "Segoe UI"
+      ],
+      "generic_only_stacks": [],
+      "unsafe_exported_faces": []
+    },
+    "images": {
+      "data_uri": 0,
+      "local": 0,
+      "external": 0,
+      "external_references": []
+    }
+  },
+  "export_policy": {
+    "project_svg_contract": "strict",
+    "dangerous_normalization_count": 0
+  },
+  "deck_motion": {
+    "transition": {
+      "effect": "push",
+      "effect_options": {
+        "direction": "right"
+      },
+      "duration": 0.55,
+      "auto_advance": null,
+      "sound": null
+    },
+    "animation": {
+      "effect": "none",
+      "effect_request": null,
+      "duration": 0.5,
+      "stagger": 0.12,
+      "trigger": "after-previous"
+    },
+    "cli_overrides": {
+      "transition": false,
+      "transition_duration": false,
+      "auto_advance": false,
+      "transition_sound": false,
+      "animation": false,
+      "animation_duration": false,
+      "animation_stagger": false,
+      "animation_trigger": false
+    },
+    "narration_timings": false
+  },
+  "backup_path": "C:\\Users\\Kanan\\Downloads\\AI Team\\projects\\eduquest_ppt169_20261221\\backup\\20261221_160224\\svg_output",
+  "conversion_trace_path": null
+}

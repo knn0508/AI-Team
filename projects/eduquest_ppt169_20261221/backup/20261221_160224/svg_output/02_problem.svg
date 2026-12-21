@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en" data-pptx-page-role="content" font-family="Segoe UI">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FCFCF8" />
+<path id="grid" data-pptx-role="decoration" fill="none" stroke="#E6E8F2" stroke-width="1" d="M0 40H1280M0 80H1280M0 120H1280M0 160H1280M0 200H1280M0 240H1280M0 280H1280M0 320H1280M0 360H1280M0 400H1280M0 440H1280M0 480H1280M0 520H1280M0 560H1280M0 600H1280M0 640H1280M0 680H1280M40 0V720M80 0V720M120 0V720M160 0V720M200 0V720M240 0V720M280 0V720M320 0V720M360 0V720M400 0V720M440 0V720M480 0V720M520 0V720M560 0V720M600 0V720M640 0V720M680 0V720M720 0V720M760 0V720M800 0V720M840 0V720M880 0V720M920 0V720M960 0V720M1000 0V720M1040 0V720M1080 0V720M1120 0V720M1160 0V720M1200 0V720M1240 0V720" />
+<g id="header-hud" data-pptx-bounds="40 24 1200 26" font-family="Consolas" font-size="14" font-weight="bold" fill="#14204A">
+<text x="48" y="42" letter-spacing="1">LVL 02</text>
+<text x="140" y="42" font-weight="normal" letter-spacing="1">PROBLEM</text>
+<rect x="440" y="31" width="60" height="8" rx="4" stroke="#14204A" stroke-width="2" />
+<rect x="508" y="31" width="60" height="8" rx="4" fill="#FFE15A" stroke="#14204A" stroke-width="2" />
+<rect x="576" y="31" width="60" height="8" rx="4" fill="none" stroke="#14204A" stroke-width="2" />
+<rect x="644" y="31" width="60" height="8" rx="4" fill="none" stroke="#14204A" stroke-width="2" />
+<rect x="712" y="31" width="60" height="8" rx="4" fill="none" stroke="#14204A" stroke-width="2" />
+<rect x="780" y="31" width="60" height="8" rx="4" fill="none" stroke="#14204A" stroke-width="2" />
+<rect x="848" y="31" width="60" height="8" rx="4" fill="none" stroke="#14204A" stroke-width="2" />
+<rect x="916" y="31" width="60" height="8" rx="4" fill="none" stroke="#14204A" stroke-width="2" />
+<text x="1232" y="42" text-anchor="end" letter-spacing="1">STARTUP NAME</text>
+</g>
+<g id="title" data-pptx-bounds="40 66 700 72">
+<rect x="146" y="92" width="220" height="30" fill="#FFE15A" />
+<text x="48" y="118" font-size="52" font-weight="bold" fill="#14204A">The problem</text>
+</g>
+<rect id="panel-shadow" data-pptx-role="decoration" x="54" y="182" width="1184" height="464" rx="20" fill="#14204A" />
+<rect id="panel" data-pptx-role="decoration" x="48" y="176" width="1184" height="464" rx="20" fill="#FFFFFF" stroke="#14204A" stroke-width="3" />
+<path id="dividers" data-pptx-role="decoration" fill="none" stroke="#14204A" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="8,6" d="M440 208V608M832 208V608" />
+<g id="bug-1" data-pptx-bounds="60 192 372 432">
+<rect x="84" y="212" width="112" height="32" rx="6" fill="#FF5A3C" />
+<text x="140" y="234" font-family="Consolas" font-size="15" font-weight="bold" letter-spacing="1" text-anchor="middle" fill="#14204A">BUG #1</text>
+<text x="84" y="304" font-size="26" font-weight="bold" fill="#14204A">Teachers build<tspan x="84" dy="34">review by hand</tspan></text>
+<text x="84" y="396" font-size="22" fill="#2B3768">Teachers spend a lot of time<tspan x="84" dy="34">creating review questions,</tspan><tspan x="84" dy="34">tests and worksheets by hand.</tspan><tspan x="84" dy="34">Local tools mostly target</tspan><tspan x="84" dy="34">students preparing for</tspan><tspan x="84" dy="34">entrance exams, not teachers'</tspan><tspan x="84" dy="34">daily work.</tspan></text>
+</g>
+<g id="bug-2" data-pptx-bounds="452 192 372 432">
+<rect x="476" y="212" width="112" height="32" rx="6" fill="#FF5A3C" />
+<text x="532" y="234" font-family="Consolas" font-size="15" font-weight="bold" letter-spacing="1" text-anchor="middle" fill="#14204A">BUG #2</text>
+<text x="476" y="304" font-size="26" font-weight="bold" fill="#14204A">Grades 5–8<tspan x="476" dy="34">are left out</tspan></text>
+<text x="476" y="396" font-size="22" fill="#2B3768">Students in grades 5–8 get<tspan x="476" dy="34">little engaging,</tspan><tspan x="476" dy="34">Azerbaijani-language review</tspan><tspan x="476" dy="34">material. Exam-prep platforms</tspan><tspan x="476" dy="34">focus on grades 9 and 11.</tspan></text>
+</g>
+<g id="bug-3" data-pptx-bounds="844 192 372 432">
+<rect x="868" y="212" width="112" height="32" rx="6" fill="#FF5A3C" />
+<text x="924" y="234" font-family="Consolas" font-size="15" font-weight="bold" letter-spacing="1" text-anchor="middle" fill="#14204A">BUG #3</text>
+<text x="868" y="304" font-size="26" font-weight="bold" fill="#14204A">No signal until<tspan x="868" dy="34">the exam</tspan></text>
+<text x="868" y="396" font-size="22" fill="#2B3768">Teachers rarely get a clear,<tspan x="868" dy="34">per-student picture of who</tspan><tspan x="868" dy="34">is weak in which topic until</tspan><tspan x="868" dy="34">the exam results arrive.</tspan></text>
+</g>
+</svg>
