@@ -1,39 +1,39 @@
-# EduQuest — Phase 2 Test Report
+# EduQuest — Phase 3 Test Report
 
 > **Executed:** 2026-12-21
 > **Database Under Test:** Live Docker `postgres:16-alpine` (`eduquest-postgres` on `127.0.0.1:5435`)
 
 ## Automated Suite Summary (`npm test`)
 - **Test Files:** `3 passed (3)`
-- **Total Tests:** `15 passed (15)`
+- **Total Tests:** `20 passed (20)`
 - **TypeScript (`npm run typecheck`):** `0 errors` across `@eduquest/shared`, `@eduquest/api`, `@eduquest/web`
 - **ESLint (`npm run lint`):** `0 errors, 0 warnings`
-- **Production Build (`npm run build`):** Passed cleanly with zero chunk warnings
+- **Production Build (`npm run build`):** Passed cleanly with zero chunk warnings (`vite v6.4.6`)
 
 ## Coverage by Test Suite
 
-### 1. `packages/shared/src/schemas.test.ts` (4 tests)
-- Parent registration validation (email format, strong password, confirmation mismatch, required terms).
-- Teacher registration validation (required Azerbaijani full name, email, password, terms).
-- Student registration requires invitation code; student login requires only email + password.
-- Grade bounds strictly restricted to 5–11 on parent invitations and teacher classes.
+### 1. `packages/shared/src/schemas.test.ts` (7 tests)
+- Phase 2: Parent/Teacher/Student registration & login validation, grade bounds 5–11.
+- Phase 3: `updateClassSchema` (name length, grade 5–11, `isJoinLocked`).
+- Phase 3: `createRoomSchema` (title, class UUID, game mode, non-empty topics, question count & duration bounds).
+- Phase 3: `transitionRoomStatusSchema` & `VALID_ROOM_TRANSITIONS` (`WAITING`, `STARTING`, `ACTIVE`, `PAUSED`, `FINISHED`).
 
-### 2. `apps/api/src/app.test.ts` (4 comprehensive live PG16 integration tests)
-- **Schema Parity:** 100% table & column parity verified between PostgreSQL `information_schema.columns` (after `001`, `002`, `003`) and Drizzle `schema.ts`.
+### 2. `apps/api/src/app.test.ts` (5 live PG16 integration tests)
+- **Schema Parity:** 100% table & column parity verified between PostgreSQL `information_schema.columns` (after `001`, `002`, `003`, `004`) and Drizzle `schema.ts`.
 - **Argon2id Crypto:** Verifies `$argon2id$` prefix, valid match, wrong password rejection.
-- **Workflow A + Workflow C (Parent → Single-Use Invitation → Student):** Parent registers → password stored as Argon2id hash → duplicate email returns `409` → wrong password returns `401` (`"Email və ya şifrə yanlışdır."`) → parent creates single-use invite → raw code NOT stored in DB (only HMAC hash) → `/auth/invitations/validate` confirms `valid: true, kind: 'parent'` without leaking parent email → student registers → invite marked `consumed` → reuse returns `409` → student blocked from `/parent/*` & `/teacher/*` (`403`) → student logs out → `/auth/me` revoked (`401`) → student logs in using **only email and password** → parent lists linked child.
-- **Workflow B + Workflow D (Teacher → Class Code → Student) + Security Edge Cases:** Teacher registers → blocked from `/parent/*` (`403`) → creates class → student registers via class code → enrolled strictly in that class → invalid code returns `404` → expired code returns `403` and `valid: false, status: 'expired'` → HttpOnly cookie refresh rotation rotates `eq_refresh`.
+- **Workflow A + C (Parent → Single-Use Invitation → Student):** Full auth, hashing, revocation, and RBAC flow.
+- **Workflow B + D (Teacher → Class Code → Student) + Security Edge Cases:** Full enrollment, invalid/expired code checks, refresh cookie rotation.
+- **Phase 3 Teacher, Classroom, Privacy & Room Lifecycle:**
+  - `GET /api/v1/curriculum/topics?grade=6` returns seeded Azerbaijani topics.
+  - Class create, `PATCH` update, code regenerate (old code rejected with `404`), code revoke (`isJoinLocked = true`, `invite_code_hash = NULL`, rejected with `404`).
+  - Multi-class membership via `POST /api/v1/student/enroll`; removing student from class 1 preserves membership in class 2.
+  - Privacy check: class detail and student profile responses NEVER expose student `email`, `passwordHash`, or `password_hash`.
+  - Cross-teacher `403` isolation on classes, student profiles, and rooms.
+  - Student `403` on teacher dashboard, rooms, and class detail.
+  - Room creation generates unique 6-digit PIN; forced PIN collision retries cleanly via injected `pinGenerator`.
+  - Room lifecycle: `WAITING → ACTIVE` rejected with `409`; `WAITING → STARTING → ACTIVE → PAUSED → ACTIVE → FINISHED` succeed; `FINISHED` clears `room_pin` to `NULL` and sets `finishedAt`; reopening from `FINISHED` rejected with `409`.
+  - `GET /api/v1/teacher/dashboard` returns accurate `totalClasses`, `totalStudents`, `activeRoomsCount`, and `recentSessions`.
 
-### 3. `apps/web/src/App.test.tsx` (7 tests)
-- Cinematic 7-scene Azerbaijani landing page & interactive game mode switching.
-- `prefers-reduced-motion` skips WebGL `<canvas>` mount.
-- Unauthenticated redirect from protected routes to `/login` (email + password, links to all 3 registration pages).
-- Login form validation (no OTP).
-- Student registration validation (mandatory invitation code, nickname, email, passwords).
-- Parent & teacher registration validation.
-- Cross-role `403` block (`/teacher/classes` accessed by student) with **zero tokens in `localStorage` or `sessionStorage`**.
-
-## Manual / Live Verification Notes
-- Applied `003_phase2_email_password_auth.sql` cleanly against live `eduquest-postgres` (`127.0.0.1:5435`).
-- Executed `npm run db:seed:demo` cleanly against live `eduquest-postgres`.
-- **Environment Observation:** While checking `http://localhost:4000/api/v1/health`, an already-running `dev:api` process reported `database: "disconnected"` until `.env` has `DATABASE_URL=postgresql://eduquest:eduquest_dev_only@127.0.0.1:5435/eduquest` and the dev API process is restarted (note: `npm run db:migrate` & `npm test` passed with `DATABASE_URL` pointing to `127.0.0.1:5435`).
+### 3. `apps/web/src/App.test.tsx` (8 tests)
+- Phase 2: Landing page 7 scenes, `prefers-reduced-motion`, login redirect, login/parent/teacher/student validation, student cross-role `403` with zero tokens in web storage.
+- Phase 3: Teacher shell & navigation render cleanly on `/teacher/dashboard`, `/teacher/classes`, and `/teacher/rooms` for authenticated teachers.

@@ -47,6 +47,11 @@ describe('@eduquest/api Phase 2 Email+Password Auth, Invitations & Security', ()
       await db.query('DELETE FROM classes WHERE permanent_class_code = $1', [code]);
     }
     if (createdEmails.length > 0) {
+      await db.query(
+        `DELETE FROM game_sessions
+         WHERE host_teacher_id IN (SELECT user_id FROM users WHERE lower(email) = ANY($1::text[]))`,
+        [createdEmails]
+      );
       await db.query('DELETE FROM users WHERE lower(email) = ANY($1::text[])', [createdEmails]);
     }
     await app.close();
@@ -514,12 +519,14 @@ describe('@eduquest/api Phase 2 Email+Password Auth, Invitations & Security', ()
     const studentCookies = cookieHeaderFrom(regStudent);
     const studentId = regStudent.json().data.user.studentId as string;
 
-    // Multi-class membership: also enroll Ləman in class 2
-    await db.query(
-      `INSERT INTO class_enrollments (class_id, student_id, status, joined_via)
-       VALUES ($1, $2, 'active', 'teacher_code')`,
-      [class2Id, studentId]
-    );
+    // Multi-class membership: also enroll Ləman in class 2 via real student enroll endpoint
+    const enroll2Res = await app.inject({
+      method: 'POST',
+      url: '/api/v1/student/enroll',
+      headers: { 'x-client-type': 'web', cookie: studentCookies },
+      payload: { classCode: code2 },
+    });
+    expect(enroll2Res.statusCode).toBe(200);
 
     // Revoke class 1 code -> class becomes join-locked and rejects new student registrations
     const revokeRes = await app.inject({
@@ -544,7 +551,8 @@ describe('@eduquest/api Phase 2 Email+Password Auth, Invitations & Security', ()
         invitationCode: revokedCode1,
       },
     });
-    expect(lockedAttempt.statusCode).toBe(403);
+    // Revoked class code has invite_code_hash cleared and is_join_locked = true -> rejected with 404
+    expect(lockedAttempt.statusCode).toBe(404);
 
     // Privacy check: class detail and student profile MUST NOT expose real student email or password_hash
     const detailRes = await app.inject({
@@ -619,7 +627,10 @@ describe('@eduquest/api Phase 2 Email+Password Auth, Invitations & Security', ()
     expect(room1.roomPin).toMatch(/^[0-9]{6}$/);
 
     // Forced PIN collision retry test via injected pinGenerator
-    const fallbackPin = room1.roomPin === '999991' ? '999992' : '999991';
+    let fallbackPin = String(Math.floor(100000 + Math.random() * 899999));
+    if (fallbackPin === room1.roomPin) {
+      fallbackPin = fallbackPin === '999991' ? '999992' : '999991';
+    }
     let pinAttempts = 0;
     const room2 = await createTeacherRoom(
       db,
@@ -687,7 +698,7 @@ describe('@eduquest/api Phase 2 Email+Password Auth, Invitations & Security', ()
     const removeRes = await app.inject({
       method: 'DELETE',
       url: `/api/v1/teacher/classes/${class1Id}/students/${studentId}`,
-      headers: { cookie: teacherA.cookies },
+      headers: { 'x-client-type': 'web', cookie: teacherA.cookies },
     });
     expect(removeRes.statusCode).toBe(200);
     const profileAfterRemove = await app.inject({

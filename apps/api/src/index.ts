@@ -1,10 +1,15 @@
 import { buildApp } from './app.js';
 import { loadEnv } from './config/env.js';
-import { resolveDatabaseAdapter } from './db/cli-migrate.js';
+import { createPgPoolAdapter } from './db/client.js';
 
-// Vercel entrypoint: export the Fastify instance instead of calling listen().
+// Vercel serverless entrypoint: export the Fastify instance instead of calling listen().
+// Never import cli-migrate.ts / @electric-sql/pglite in production serverless runtime.
 const env = loadEnv();
-const db = await resolveDatabaseAdapter(env);
+if (!env.DATABASE_URL) {
+  throw new Error('DATABASE_URL təyin edilməyib. Vercel Environment Variables bölməsində əlavə edin.');
+}
+
+const db = createPgPoolAdapter(env.DATABASE_URL);
 const app = await buildApp({ env, db });
 await app.ready();
 

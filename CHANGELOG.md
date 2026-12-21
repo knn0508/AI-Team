@@ -1,5 +1,15 @@
 # EduQuest — Changelog
 
+## [0.3.0] — 2026-12-21 (Phase 3: Teacher & Classroom Management)
+### Added
+- Migration `004_phase3_teacher_classroom_rooms.sql` updating `game_sessions.status` (`WAITING | STARTING | ACTIVE | PAUSED | FINISHED`), `game_sessions.game_skin` (`tower_defense | speed_race | bazaar | team_campaign`), adding `title`, `paused_at`, `finished_at`, partial unique active PIN index `idx_active_room_pin`, `idx_game_sessions_host_status`, and seeding Azerbaijani Mathematics `curriculum_topics` (Grades 5–11).
+- Updated Drizzle `gameSessions` schema in `apps/api/src/db/schema.ts` maintaining 100% SQL parity.
+- Shared Phase 3 contracts & Zod schemas (`ROOM_STATUSES`, `ROOM_GAME_MODES`, `VALID_ROOM_TRANSITIONS`, `updateClassSchema`, `createRoomSchema`, `transitionRoomStatusSchema`, and DTOs).
+- Teacher backend service (`apps/api/src/services/teacher-service.ts`) and `generateRoomPin()` crypto helper with ownership checks, multi-class student membership, privacy-safe student queries (no email/phone/password_hash/user_id), PIN collision retry loop, and atomic `FOR UPDATE` room state transitions clearing `room_pin` on `FINISHED`.
+- API routes: `GET /api/v1/curriculum/topics`, `GET /api/v1/teacher/dashboard`, `GET/PATCH /api/v1/teacher/classes/:classId`, `POST /api/v1/teacher/classes/:classId/code/regenerate`, `POST /api/v1/teacher/classes/:classId/code/revoke`, `DELETE /api/v1/teacher/classes/:classId/students/:studentId`, `GET /api/v1/teacher/students/:studentId`, `GET/POST /api/v1/teacher/rooms`, `GET /api/v1/teacher/rooms/:roomId`, `POST /api/v1/teacher/rooms/:roomId/transition`.
+- Azerbaijani Teacher UI: upgraded `TeacherDashboardPage` (with explicit `Demo nümunə` labels on placeholder metrics), `TeacherClassesPage`, `TeacherClassDetailPage` (edit modal, code copy/regenerate/revoke, privacy-safe student list & profile modal), `TeacherRoomsPage` (3-step room creation wizard), and `TeacherRoomDetailPage` (waiting/active/paused/finished screens with 6-digit PIN & lifecycle controls).
+- Phase 3 unit and integration tests across `@eduquest/shared`, `@eduquest/api`, and `@eduquest/web` (20/20 passed on live Docker PG16).
+
 ## [0.2.0] — 2026-12-21 (Phase 2: Email+Password Auth & Student Onboarding)
 ### Added
 - Migration `003_phase2_email_password_auth.sql` adding `users.password_hash`, `users.terms_accepted_at`, unified `users.role` (`parent`, `teacher`, `student`, `admin`), `student_profiles.user_id`, `student_invite_codes.status`/`label_hint`/`consumed_by_student_id`, and `classes.invite_code_hash`.

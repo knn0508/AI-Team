@@ -25,7 +25,7 @@ export function createPgPoolAdapter(
 ): DbAdapter {
   const pool = new pg.Pool({
     connectionString,
-    max: 15,
+    max: process.env.VERCEL ? 5 : 15,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 5_000,
     statement_timeout: 15_000,
