@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { buildApp } from './app.js';
+import { buildApp } from './build-app.js';
 import { loadEnv } from './config/env.js';
 import { resolveDatabaseAdapter } from './db/cli-migrate.js';
 import { runMigrations } from './db/migrate.js';

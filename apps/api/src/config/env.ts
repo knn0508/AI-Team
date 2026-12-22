@@ -7,6 +7,9 @@ const envSchema = z.object({
   API_PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
   DATABASE_URL: z.string().optional(),
+  POSTGRES_URL: z.string().optional(),
+  POSTGRES_URL_NON_POOLING: z.string().optional(),
+  POSTGRES_PRISMA_URL: z.string().optional(),
   REDIS_URL: z.string().optional(),
   USE_EMBEDDED_PG: z
     .enum(['true', 'false'])
@@ -52,8 +55,15 @@ export function loadEnv(raw: NodeJS.ProcessEnv = process.env): AppEnv {
   }
 
   const data = parsed.data;
+  const databaseUrl =
+    data.DATABASE_URL?.trim() ||
+    data.POSTGRES_URL?.trim() ||
+    data.POSTGRES_URL_NON_POOLING?.trim() ||
+    data.POSTGRES_PRISMA_URL?.trim() ||
+    undefined;
+
   if (data.NODE_ENV === 'production') {
-    if (!data.DATABASE_URL || data.USE_EMBEDDED_PG) {
+    if (!databaseUrl || data.USE_EMBEDDED_PG) {
       throw new Error('Production mühitində xarici DATABASE_URL mütləq təyin edilməlidir.');
     }
     if (!data.JWT_SECRET || !data.INVITE_CODE_PEPPER) {
@@ -72,7 +82,7 @@ export function loadEnv(raw: NodeJS.ProcessEnv = process.env): AppEnv {
     API_HOST: data.API_HOST,
     API_PORT: data.API_PORT,
     CORS_ORIGINS: corsOrigins.length > 0 ? corsOrigins : ['http://localhost:5173'],
-    DATABASE_URL: data.DATABASE_URL,
+    DATABASE_URL: databaseUrl,
     REDIS_URL: data.REDIS_URL,
     USE_EMBEDDED_PG: data.USE_EMBEDDED_PG ?? false,
     JWT_SECRET: data.JWT_SECRET ?? ephemeralJwtSecret,

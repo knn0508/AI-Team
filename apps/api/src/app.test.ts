@@ -1,7 +1,7 @@
 import { getTableConfig, PgTable } from 'drizzle-orm/pg-core';
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { buildApp } from './app.js';
+import { buildApp } from './build-app.js';
 import { loadEnv } from './config/env.js';
 import { createPgPoolAdapter, type DbAdapter } from './db/client.js';
 import { createPgliteAdapter } from './db/cli-migrate.js';
