@@ -23,8 +23,27 @@ export function createPgPoolAdapter(
   connectionString: string,
   onPoolError?: (err: Error) => void
 ): DbAdapter {
+  const isRemoteSsl =
+    connectionString.includes('supabase.com') ||
+    connectionString.includes('supabase.co') ||
+    connectionString.includes('sslmode=require');
+
+  let normalizedConnectionString = connectionString;
+  let sslConfig: { rejectUnauthorized: boolean } | undefined;
+  if (isRemoteSsl) {
+    sslConfig = { rejectUnauthorized: false };
+    try {
+      const parsed = new URL(connectionString);
+      parsed.searchParams.delete('sslmode');
+      normalizedConnectionString = parsed.toString();
+    } catch {
+      // Keep original string if URL parsing fails
+    }
+  }
+
   const pool = new pg.Pool({
-    connectionString,
+    connectionString: normalizedConnectionString,
+    ...(sslConfig ? { ssl: sslConfig } : {}),
     max: process.env.VERCEL ? 5 : 15,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 5_000,
@@ -86,7 +105,11 @@ export function createPgPoolAdapter(
       try {
         await pool.query('SELECT 1');
         return true;
-      } catch {
+      } catch (err) {
+        console.error(
+          'Database ping failed:',
+          err instanceof Error ? err.message : String(err)
+        );
         return false;
       }
     },
