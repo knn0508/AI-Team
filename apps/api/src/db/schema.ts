@@ -342,15 +342,107 @@ export const gameSessions = pgTable('game_sessions', {
   mode: text('mode').notNull(),
   gameSkin: text('game_skin').notNull().default('tower_defense'),
   hostTeacherId: uuid('host_teacher_id').references(() => teacherProfiles.userId),
+  studentId: uuid('student_id').references(() => studentProfiles.studentId, {
+    onDelete: 'cascade',
+  }),
   classId: uuid('class_id').references(() => classes.classId, { onDelete: 'set null' }),
   questionSetId: uuid('question_set_id').references(() => questionSets.questionSetId),
   roomPin: text('room_pin'),
   status: text('status').notNull().default('WAITING'),
   config: jsonb('config').notNull().default({}),
+  gameState: jsonb('game_state').notNull().default({}),
   startedAt: timestamp('started_at', { withTimezone: true }),
   pausedAt: timestamp('paused_at', { withTimezone: true }),
   finishedAt: timestamp('finished_at', { withTimezone: true }),
   endedAt: timestamp('ended_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const gameSessionQuestions = pgTable(
+  'game_session_questions',
+  {
+    sessionId: uuid('session_id')
+      .notNull()
+      .references(() => gameSessions.sessionId, { onDelete: 'cascade' }),
+    questionId: uuid('question_id')
+      .notNull()
+      .references(() => questions.questionId, { onDelete: 'restrict' }),
+    position: smallint('position').notNull(),
+    questionVersion: integer('question_version').notNull().default(1),
+    timeLimitSec: smallint('time_limit_sec').notNull().default(45),
+    answeredAt: timestamp('answered_at', { withTimezone: true }),
+    isCorrect: boolean('is_correct'),
+    scoreAwarded: integer('score_awarded').notNull().default(0),
+    responseTimeMs: integer('response_time_ms'),
+  },
+  (t) => [primaryKey({ columns: [t.sessionId, t.questionId] })]
+);
+
+export const gameResults = pgTable('game_results', {
+  resultId: uuid('result_id').primaryKey().defaultRandom(),
+  sessionId: uuid('session_id')
+    .notNull()
+    .unique()
+    .references(() => gameSessions.sessionId, { onDelete: 'cascade' }),
+  studentId: uuid('student_id')
+    .notNull()
+    .references(() => studentProfiles.studentId, { onDelete: 'cascade' }),
+  gameType: text('game_type').notNull(),
+  totalQuestions: integer('total_questions').notNull(),
+  correctAnswers: integer('correct_answers').notNull(),
+  accuracyPercent: numeric('accuracy_percent', { precision: 5, scale: 2 })
+    .notNull()
+    .default('0.00'),
+  finalScore: integer('final_score').notNull().default(0),
+  xpEarned: integer('xp_earned').notNull().default(0),
+  coinsEarned: integer('coins_earned').notNull().default(0),
+  totalTimeMs: integer('total_time_ms').notNull().default(0),
+  maxStreak: integer('max_streak').notNull().default(0),
+  outcome: text('outcome').notNull(),
+  metadata: jsonb('metadata').notNull().default({}),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const studentMistakes = pgTable(
+  'student_mistakes',
+  {
+    mistakeId: uuid('mistake_id').primaryKey().defaultRandom(),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => studentProfiles.studentId, { onDelete: 'cascade' }),
+    questionId: uuid('question_id')
+      .notNull()
+      .references(() => questions.questionId, { onDelete: 'restrict' }),
+    questionVersion: integer('question_version').notNull().default(1),
+    topicId: uuid('topic_id')
+      .notNull()
+      .references(() => curriculumTopics.topicId),
+    lastAttemptId: uuid('last_attempt_id').references(() => questionAttempts.attemptId, {
+      onDelete: 'set null',
+    }),
+    lastIncorrectAnswer: jsonb('last_incorrect_answer'),
+    mistakeCount: integer('mistake_count').notNull().default(1),
+    successfulRetries: integer('successful_retries').notNull().default(0),
+    reviewStatus: text('review_status').notNull().default('new'),
+    lastPracticedAt: timestamp('last_practiced_at', { withTimezone: true }),
+    nextReviewAt: timestamp('next_review_at', { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [unique().on(t.studentId, t.questionId)]
+);
+
+export const studentWalletTransactions = pgTable('student_wallet_transactions', {
+  txId: uuid('tx_id').primaryKey().defaultRandom(),
+  studentId: uuid('student_id')
+    .notNull()
+    .references(() => studentProfiles.studentId, { onDelete: 'cascade' }),
+  sessionId: uuid('session_id').references(() => gameSessions.sessionId, { onDelete: 'set null' }),
+  xpDelta: integer('xp_delta').notNull().default(0),
+  coinsDelta: integer('coins_delta').notNull().default(0),
+  reason: text('reason').notNull(),
+  idempotencyKey: text('idempotency_key').notNull().unique(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 

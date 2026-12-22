@@ -16,6 +16,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { WorkspaceShell } from '../components/layout/WorkspaceShell';
+import { DemoMonthlyAiReport } from '../components/ai/DemoMonthlyAiReport';
 import {
   Avatar,
   Badge,
@@ -343,6 +344,8 @@ export function ParentDashboardPage() {
               </div>
             )}
           </Card>
+
+          <DemoMonthlyAiReport variant="parent" />
         </>
       )}
 

@@ -10,6 +10,8 @@ import {
 import { RegisterParentPage } from './pages/RegisterParentPage';
 import { RegisterStudentPage } from './pages/RegisterStudentPage';
 import { RegisterTeacherPage } from './pages/RegisterTeacherPage';
+import { StudentGamePlayPage } from './pages/StudentGamePlayPage';
+import { StudentMistakesPage } from './pages/StudentMistakesPage';
 import {
   StudentEntryPage,
   StudentGamesPage,
@@ -49,6 +51,8 @@ export function AppRoutes() {
         <Route index element={<StudentEntryPage />} />
         <Route path="home" element={<StudentHomePage />} />
         <Route path="games" element={<StudentGamesPage />} />
+        <Route path="games/play/:sessionId" element={<StudentGamePlayPage />} />
+        <Route path="mistakes" element={<StudentMistakesPage />} />
       </Route>
 
       {/* Teacher Protected Routes */}

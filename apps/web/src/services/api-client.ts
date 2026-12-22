@@ -10,10 +10,15 @@ import {
   type CreateRoomInput,
   type CurriculumTopicDto,
   type EnrolledStudentProfileDto,
+  type GameAnswerFeedbackDto,
+  type GameCatalogItemDto,
+  type GameResultDto,
+  type GameSessionDto,
   type GenerateQuestionsInput,
   type HealthStatusDto,
   type InvitationValidationResult,
   type LoginInput,
+  type MistakeBankOverviewDto,
   type ParentChildSummary,
   type ParentInvitationSummary,
   type QuestionBankStatsDto,
@@ -23,8 +28,12 @@ import {
   type RegisterStudentInput,
   type RegisterTeacherInput,
   type RoomStatus,
+  type SinglePlayerGameType,
+  type StartGameSessionInput,
+  type StudentDashboardSummaryDto,
   type StudentPublicQuestionDto,
   type StudentSelfProfile,
+  type SubmitGameAnswerInput,
   type TeacherClassDetailDto,
   type TeacherClassSummary,
   type TeacherDashboardOverviewDto,
@@ -331,5 +340,45 @@ export const eduquestApi = {
     }
     const qs = sp.toString();
     return apiRequest(`/student/questions${qs ? `?${qs}` : ''}`, { signal });
+  },
+
+  // Phase 5: Single-Player Game Engine & Mistake Bank
+  getStudentDashboard(signal?: AbortSignal): Promise<StudentDashboardSummaryDto> {
+    return apiRequest<StudentDashboardSummaryDto>('/student/dashboard', { signal });
+  },
+  listStudentGames(signal?: AbortSignal): Promise<GameCatalogItemDto[]> {
+    return apiRequest<GameCatalogItemDto[]>('/student/games', { signal });
+  },
+  startGameSession(
+    gameType: SinglePlayerGameType,
+    input: StartGameSessionInput = {}
+  ): Promise<GameSessionDto> {
+    return apiRequest<GameSessionDto>(`/student/games/${gameType}/sessions`, {
+      method: 'POST',
+      body: input,
+    });
+  },
+  getGameSession(sessionId: string, signal?: AbortSignal): Promise<GameSessionDto> {
+    return apiRequest<GameSessionDto>(`/student/games/sessions/${sessionId}`, { signal });
+  },
+  submitGameAnswer(
+    sessionId: string,
+    input: SubmitGameAnswerInput
+  ): Promise<GameAnswerFeedbackDto> {
+    return apiRequest<GameAnswerFeedbackDto>(`/student/games/sessions/${sessionId}/answers`, {
+      method: 'POST',
+      body: input,
+    });
+  },
+  abandonGameSession(sessionId: string): Promise<{ abandoned: boolean }> {
+    return apiRequest<{ abandoned: boolean }>(`/student/games/sessions/${sessionId}/abandon`, {
+      method: 'POST',
+    });
+  },
+  listStudentGameResults(signal?: AbortSignal): Promise<GameResultDto[]> {
+    return apiRequest<GameResultDto[]>('/student/games/results', { signal });
+  },
+  getStudentMistakes(signal?: AbortSignal): Promise<MistakeBankOverviewDto> {
+    return apiRequest<MistakeBankOverviewDto>('/student/mistakes', { signal });
   },
 };

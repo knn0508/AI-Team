@@ -20,6 +20,7 @@ import {
   Users,
 } from 'lucide-react';
 import { WorkspaceShell } from '../components/layout/WorkspaceShell';
+import { DemoMonthlyAiReport } from '../components/ai/DemoMonthlyAiReport';
 import {
   Badge,
   Button,
@@ -345,6 +346,8 @@ export function TeacherDashboardPage() {
           </div>
         )}
       </Card>
+
+      <DemoMonthlyAiReport variant="teacher" />
     </div>
   );
 }

@@ -987,4 +987,209 @@ describe('@eduquest/api Phase 2 Email+Password Auth, Invitations & Security', ()
       await p4App.close();
     }
   });
+
+  it('runs Phase 5 single-player game engine: Speed Race, Mistake Bank, Boss Battle, Tower Defense, idempotency, abandonment & security', async () => {
+    const teacherEmail = `teacher-p5-${runId}@eduquest.test`;
+    const studentAEmail = `student-p5-a-${runId}@eduquest.test`;
+    const studentBEmail = `student-p5-b-${runId}@eduquest.test`;
+    createdEmails.push(teacherEmail, studentAEmail, studentBEmail);
+
+    const regTeacher = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/register/teacher',
+      headers: { 'x-client-type': 'web' },
+      payload: {
+        fullName: 'Səməd Vəliyev',
+        email: teacherEmail,
+        password: 'TeacherPassword1',
+        confirmPassword: 'TeacherPassword1',
+        acceptedTerms: true,
+      },
+    });
+    const tCookies = cookieHeaderFrom(regTeacher);
+
+    const clsRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/teacher/classes',
+      headers: { 'x-client-type': 'web', cookie: tCookies },
+      payload: { name: '6D Riyaziyyat', gradeLevel: 6 },
+    });
+    const clsCode = clsRes.json().data.permanentClassCode as string;
+    createdClassCodes.push(clsCode);
+
+    const registerStudent = async (email: string, nickname: string) => {
+      const res = await app.inject({
+        method: 'POST',
+        url: '/api/v1/auth/register/student',
+        headers: { 'x-client-type': 'web' },
+        payload: {
+          nickname,
+          email,
+          password: 'StudentPassword1',
+          confirmPassword: 'StudentPassword1',
+          invitationCode: clsCode,
+        },
+      });
+      expect(res.statusCode).toBe(201);
+      return cookieHeaderFrom(res);
+    };
+
+    const sACookies = await registerStudent(studentAEmail, 'Tural');
+    const sBCookies = await registerStudent(studentBEmail, 'Fidan');
+
+    // 1. Game catalog returns all 4 single-player games
+    const catRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/student/games',
+      headers: { cookie: sACookies },
+    });
+    expect(catRes.statusCode).toBe(200);
+    expect(catRes.json().data.map((g: { gameType: string }) => g.gameType)).toEqual([
+      'speed_race',
+      'mistake_bank',
+      'boss_battle',
+      'tower_defense',
+    ]);
+
+    // 2. Start Speed Race (3 questions) — zero answer keys exposed
+    const srStart = await app.inject({
+      method: 'POST',
+      url: '/api/v1/student/games/speed_race/sessions',
+      headers: { 'x-client-type': 'web', cookie: sACookies },
+      payload: { questionCount: 3, gradeLevel: 6 },
+    });
+    expect(srStart.statusCode).toBe(201);
+    const srSession = srStart.json().data;
+    expect(srSession.questions).toHaveLength(3);
+    const srText = JSON.stringify(srSession);
+    expect(srText).not.toContain('correctOptionId');
+    expect(srText).not.toContain('answerKeyPayload');
+
+    // Cross-student isolation: Student B gets 403 on Student A's session
+    const crossGet = await app.inject({
+      method: 'GET',
+      url: `/api/v1/student/games/sessions/${srSession.sessionId}`,
+      headers: { cookie: sBCookies },
+    });
+    expect(crossGet.statusCode).toBe(403);
+
+    // Unrelated question rejected with 400
+    const badQ = await app.inject({
+      method: 'POST',
+      url: `/api/v1/student/games/sessions/${srSession.sessionId}/answers`,
+      headers: { 'x-client-type': 'web', cookie: sACookies },
+      payload: { questionId: '00000000-0000-4000-8000-000000009999', submittedOptionId: 'A' },
+    });
+    expect(badQ.statusCode).toBe(400);
+
+    // Submit a wrong answer to first question -> creates Mistake Bank entry & idempotency check
+    const firstQId = srSession.questions[0].questionId as string;
+    const wrongAns = await app.inject({
+      method: 'POST',
+      url: `/api/v1/student/games/sessions/${srSession.sessionId}/answers`,
+      headers: { 'x-client-type': 'web', cookie: sACookies },
+      payload: { questionId: firstQId, submittedOptionId: 'WRONG_OPTION', elapsedMs: 5000 },
+    });
+    expect(wrongAns.statusCode).toBe(200);
+    expect(wrongAns.json().data.isCorrect).toBe(false);
+
+    // Idempotent duplicate submission returns alreadyAnswered: true
+    const dupAns = await app.inject({
+      method: 'POST',
+      url: `/api/v1/student/games/sessions/${srSession.sessionId}/answers`,
+      headers: { 'x-client-type': 'web', cookie: sACookies },
+      payload: { questionId: firstQId, submittedOptionId: 'WRONG_OPTION', elapsedMs: 1000 },
+    });
+    expect(dupAns.statusCode).toBe(200);
+    expect(dupAns.json().data.alreadyAnswered).toBe(true);
+
+    // Complete Speed Race via remaining answers
+    for (let i = 1; i < srSession.questions.length; i++) {
+      const ansRes = await app.inject({
+        method: 'POST',
+        url: `/api/v1/student/games/sessions/${srSession.sessionId}/answers`,
+        headers: { 'x-client-type': 'web', cookie: sACookies },
+        payload: {
+          questionId: srSession.questions[i].questionId,
+          submittedOptionId: 'B',
+          submittedNumeric: 50,
+          elapsedMs: 3000,
+        },
+      });
+      expect(ansRes.statusCode).toBe(200);
+    }
+
+    // Calling complete again is idempotent (no duplicate XP/coins)
+    const walletBefore = await app.inject({
+      method: 'GET',
+      url: '/api/v1/student/dashboard',
+      headers: { cookie: sACookies },
+    });
+    const xpBefore = walletBefore.json().data.wallet.totalXp as number;
+    expect(xpBefore).toBeGreaterThan(0);
+
+    await app.inject({
+      method: 'POST',
+      url: `/api/v1/student/games/sessions/${srSession.sessionId}/complete`,
+      headers: { 'x-client-type': 'web', cookie: sACookies },
+    });
+    const walletAfter = await app.inject({
+      method: 'GET',
+      url: '/api/v1/student/dashboard',
+      headers: { cookie: sACookies },
+    });
+    expect(walletAfter.json().data.wallet.totalXp).toBe(xpBefore);
+
+    // Mistake Bank contains the missed question
+    const mistakesRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/student/mistakes',
+      headers: { cookie: sACookies },
+    });
+    expect(mistakesRes.statusCode).toBe(200);
+    expect(mistakesRes.json().data.totalMistakes).toBeGreaterThanOrEqual(1);
+
+    // 3. Abandoned session receives NO completion rewards and cannot be completed
+    const abStart = await app.inject({
+      method: 'POST',
+      url: '/api/v1/student/games/boss_battle/sessions',
+      headers: { 'x-client-type': 'web', cookie: sACookies },
+      payload: { questionCount: 3 },
+    });
+    const abSessionId = abStart.json().data.sessionId as string;
+    const abRes = await app.inject({
+      method: 'POST',
+      url: `/api/v1/student/games/sessions/${abSessionId}/abandon`,
+      headers: { 'x-client-type': 'web', cookie: sACookies },
+    });
+    expect(abRes.statusCode).toBe(200);
+
+    const abComplete = await app.inject({
+      method: 'POST',
+      url: `/api/v1/student/games/sessions/${abSessionId}/complete`,
+      headers: { 'x-client-type': 'web', cookie: sACookies },
+    });
+    expect(abComplete.statusCode).toBe(409);
+
+    // 4. Tower Defense starts with castleHp=100, currentWave=1
+    const tdStart = await app.inject({
+      method: 'POST',
+      url: '/api/v1/student/games/tower_defense/sessions',
+      headers: { 'x-client-type': 'web', cookie: sACookies },
+      payload: { questionCount: 4 },
+    });
+    expect(tdStart.statusCode).toBe(201);
+    expect(tdStart.json().data.gameState.castleHp).toBe(100);
+    expect(tdStart.json().data.gameState.currentWave).toBe(1);
+
+    // 5. Mistake Bank session prioritizes missed question
+    const mbStart = await app.inject({
+      method: 'POST',
+      url: '/api/v1/student/games/mistake_bank/sessions',
+      headers: { 'x-client-type': 'web', cookie: sACookies },
+      payload: { questionCount: 3 },
+    });
+    expect(mbStart.statusCode).toBe(201);
+    expect(mbStart.json().data.questions[0].questionId).toBe(firstQId);
+  });
 });

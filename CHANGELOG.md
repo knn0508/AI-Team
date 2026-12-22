@@ -1,5 +1,18 @@
 # EduQuest — Changelog
 
+## [0.5.0] — 2026-12-21 (Phase 5: Core Single-Player Game Engine)
+### Added
+- Migration `006_phase5_single_player_games.sql` extending `game_sessions` for single-player state (`created`, `in_progress`, `paused`, `completed`, `abandoned`, `expired`), adding `game_session_questions`, `game_results`, `student_mistakes` (Mistake Bank), `student_wallet_transactions` (idempotent auditable rewards), and seeding 8 more manually verified approved Mathematics questions (16 total).
+- Updated Drizzle schema (`apps/api/src/db/schema.ts`) maintaining 100% SQL parity.
+- Shared game engine contracts & centralized server scoring config (`packages/shared/src/games.ts`).
+- Backend single-player game engine service (`apps/api/src/services/game-engine-service.ts`) with atomic `FOR UPDATE` transactions, idempotent answer submission & reward payouts, zero answer-key exposure before submission, Mistake Bank spaced repetition progression (`new → learning → reviewing → mastered`), Boss Battle HP/streaks, and Tower Defense waves/castle HP.
+- Student API endpoints: `GET /student/dashboard`, `GET /student/games`, `POST /student/games/:gameType/sessions`, `GET /student/games/sessions/:sessionId`, `POST /student/games/sessions/:sessionId/answers`, `POST /student/games/sessions/:sessionId/complete`, `POST /student/games/sessions/:sessionId/abandon`, `GET /student/games/results`, `GET /student/mistakes`.
+- Azerbaijani single-player frontend: `StudentGamePlayPage.tsx` (all 4 playable modes with refresh restore, timer, explanations, exit dialog, results screen), `StudentMistakesPage.tsx`, upgraded `StudentHomePage` dashboard (XP, coins, level, best score, active session resume, recent results), and upgraded `StudentGamesPage` 4-mode catalog.
+- Phase 5 automated tests (28/28 passed on live Docker PG16).
+
+### Scope Note
+- **All Phase 5 games are strictly single-player.** Multiplayer remains deferred to **Phase 6**.
+
 ## [0.4.0] — 2026-12-21 (Phase 4: Question Engine & AI Question Generation)
 ### Added
 - Migration `005_phase4_question_engine_ai.sql` adding `azerbaijani` subject, `learning_objectives`, `question_versions`, `question_reviews`, extending `ai_question_drafts` & `questions` for 4 question types (`mcq`, `true_false`, `numeric`, `short_answer`), full status lifecycle (`draft`, `pending_review`, `approved`, `rejected`, `archived`), and seeding repeatable initial Azerbaijani & Math topics/objectives plus 8 manually verified sample approved questions.

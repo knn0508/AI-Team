@@ -155,4 +155,26 @@ describe('@eduquest/web Phase 2 Auth, Registration, Route Protection & Landing P
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /AI ilə sual yarat/i })).toBeInTheDocument();
   });
+
+  it('renders all 4 single-player games on /student/games and Mistake Bank on /student/mistakes', () => {
+    const studentUser: AuthUser = {
+      subjectId: '00000000-0000-4000-8000-000000000101',
+      userId: '00000000-0000-4000-8000-000000000101',
+      role: 'student',
+      email: 'aylin.demo@eduquest.local',
+      displayName: 'Aylin',
+      gradeLevel: 6,
+      studentTag: 'AYLIN-2026',
+    };
+
+    const games = renderAtRoute('/student/games', studentUser);
+    expect(screen.getByText('Sürət yarışı')).toBeInTheDocument();
+    expect(screen.getByText('Səhvlər bankı')).toBeInTheDocument();
+    expect(screen.getByText('Boss döyüşü')).toBeInTheDocument();
+    expect(screen.getByText('Qala müdafiəsi')).toBeInTheDocument();
+    games.unmount();
+
+    renderAtRoute('/student/mistakes', studentUser);
+    expect(screen.getByRole('link', { name: /Səhvlər Bankı/i })).toBeInTheDocument();
+  });
 });

@@ -4,6 +4,7 @@ import {
   createClassSchema,
   createParentInvitationSchema,
   createRoomSchema,
+  GAME_CATALOG,
   generateQuestionsSchema,
   loginSchema,
   questionFilterQuerySchema,
@@ -11,7 +12,10 @@ import {
   registerStudentSchema,
   registerTeacherSchema,
   rejectDraftSchema,
+  SINGLE_PLAYER_GAME_TYPES,
+  startGameSessionSchema,
   studentEnrollClassSchema,
+  submitGameAnswerSchema,
   transitionRoomStatusSchema,
   updateClassSchema,
   updateDraftSchema,
@@ -20,6 +24,7 @@ import {
   type ApiSuccessResponse,
   type AuthUser,
   type HealthStatusDto,
+  type SinglePlayerGameType,
   type UserRole,
 } from '@eduquest/shared';
 import cookie from '@fastify/cookie';
@@ -89,6 +94,16 @@ import {
   updateApprovedQuestion,
   updateTeacherDraft,
 } from './services/question-service.js';
+import {
+  abandonSinglePlayerSession,
+  completeSinglePlayerSession,
+  getSinglePlayerSession,
+  getStudentDashboardSummary,
+  getStudentMistakeBankOverview,
+  listStudentGameResults,
+  startSinglePlayerSession,
+  submitSinglePlayerAnswer,
+} from './services/game-engine-service.js';
 
 export interface BuildAppOptions {
   env: LoadedAppEnv;
@@ -794,6 +809,124 @@ export async function buildApp({
       const parsed = checkAnswerSchema.parse(request.body);
       const result = await checkStudentAnswer(db, questionId, parsed);
       return { ok: true, data: result };
+    }
+  );
+
+  // ---------------------------------------------------------------------------
+  // 7. Phase 5: Core Single-Player Game Engine & Mistake Bank
+  //    (Strictly single-player; multiplayer deferred to Phase 6)
+  // ---------------------------------------------------------------------------
+  app.get(
+    '/api/v1/student/dashboard',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['student']) },
+    async (request) => {
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const summary = await getStudentDashboardSummary(db, actor.sub);
+      return { ok: true, data: summary };
+    }
+  );
+
+  app.get(
+    '/api/v1/student/games',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['student']) },
+    async () => {
+      return { ok: true, data: GAME_CATALOG };
+    }
+  );
+
+  app.post(
+    '/api/v1/student/games/:gameType/sessions',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['student']) },
+    async (request, reply) => {
+      assertCsrfHeaders(request, env.CORS_ORIGINS);
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const { gameType } = z
+        .object({ gameType: z.enum(SINGLE_PLAYER_GAME_TYPES) })
+        .parse(request.params);
+      const parsed = startGameSessionSchema.parse(request.body ?? {});
+      const session = await startSinglePlayerSession(
+        db,
+        actor.sub,
+        gameType as SinglePlayerGameType,
+        parsed
+      );
+      return reply.status(201).send({ ok: true, data: session });
+    }
+  );
+
+  app.get(
+    '/api/v1/student/games/sessions/:sessionId',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['student']) },
+    async (request) => {
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const { sessionId } = z.object({ sessionId: uuidParamSchema }).parse(request.params);
+      const session = await getSinglePlayerSession(db, actor.sub, sessionId);
+      return { ok: true, data: session };
+    }
+  );
+
+  app.post(
+    '/api/v1/student/games/sessions/:sessionId/answers',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['student']) },
+    async (request) => {
+      assertCsrfHeaders(request, env.CORS_ORIGINS);
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const { sessionId } = z.object({ sessionId: uuidParamSchema }).parse(request.params);
+      const parsed = submitGameAnswerSchema.parse(request.body);
+      const feedback = await submitSinglePlayerAnswer(db, actor.sub, sessionId, parsed);
+      return { ok: true, data: feedback };
+    }
+  );
+
+  app.post(
+    '/api/v1/student/games/sessions/:sessionId/complete',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['student']) },
+    async (request) => {
+      assertCsrfHeaders(request, env.CORS_ORIGINS);
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const { sessionId } = z.object({ sessionId: uuidParamSchema }).parse(request.params);
+      const result = await completeSinglePlayerSession(db, actor.sub, sessionId);
+      return { ok: true, data: result };
+    }
+  );
+
+  app.post(
+    '/api/v1/student/games/sessions/:sessionId/abandon',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['student']) },
+    async (request) => {
+      assertCsrfHeaders(request, env.CORS_ORIGINS);
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const { sessionId } = z.object({ sessionId: uuidParamSchema }).parse(request.params);
+      await abandonSinglePlayerSession(db, actor.sub, sessionId);
+      return { ok: true, data: { abandoned: true } };
+    }
+  );
+
+  app.get(
+    '/api/v1/student/games/results',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['student']) },
+    async (request) => {
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const results = await listStudentGameResults(db, actor.sub);
+      return { ok: true, data: results };
+    }
+  );
+
+  app.get(
+    '/api/v1/student/mistakes',
+    { preHandler: requireRoles(env.JWT_SECRET, db, ['student']) },
+    async (request) => {
+      const actor = request.authActor;
+      if (!actor) throw new AppError('ERR_UNAUTHORIZED', 401);
+      const overview = await getStudentMistakeBankOverview(db, actor.sub);
+      return { ok: true, data: overview };
     }
   );
 

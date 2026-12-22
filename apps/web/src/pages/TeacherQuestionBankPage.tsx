@@ -13,7 +13,16 @@ import {
   type TeacherQuestionDto,
   type ValidationStatus,
 } from '@eduquest/shared';
-import { Archive, BookOpen, CheckCircle2, Eye, Pencil, Search, Sparkles, XCircle } from 'lucide-react';
+import {
+  Archive,
+  BookOpen,
+  CheckCircle2,
+  Eye,
+  Pencil,
+  Search,
+  Sparkles,
+  XCircle,
+} from 'lucide-react';
 import {
   Badge,
   Button,
