@@ -46,7 +46,7 @@ export function createPgPoolAdapter(
     ...(sslConfig ? { ssl: sslConfig } : {}),
     max: process.env.VERCEL ? 5 : 15,
     idleTimeoutMillis: 30_000,
-    connectionTimeoutMillis: 5_000,
+    connectionTimeoutMillis: isRemoteSsl ? 15_000 : 5_000,
     statement_timeout: 15_000,
     query_timeout: 15_000,
   });
